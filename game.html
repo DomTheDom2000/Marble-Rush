@@ -157,8 +157,6 @@ dialog p{text-align:left}
  #rail{margin-bottom:7px}
  #rail .orb{transition:left .105s linear,top .105s linear;width:13px;height:13px}
  #rail .orb.front{outline:2px solid white;z-index:2;box-shadow:0 0 0 4px #ffffff45}
- #readout{display:flex;align-items:center;justify-content:space-between;font-weight:700;gap:7px}
- #readout i{display:none}
  #zone{color:#ffdc76;text-align:left}
  #distance{text-align:right}
  #end{box-shadow:0 0 0 150vmax #10233c55,0 16px 50px #122e4659}
@@ -175,7 +173,7 @@ dialog p{text-align:left}
  #flash:not([hidden]){animation:arrive .18s ease-out}
  @keyframes arrive{from{opacity:0;scale:.96}to{opacity:1;scale:1}}
 }
-#browseMaps,#cameraMode,#coming,#roundChip,#seasonRail{display:none}
+#browseMaps,#cameraMode,#roundChip,#seasonRail{display:none}
 @media(min-width:761px){
  #course{padding-left:6px;gap:9px}
  #course #browseMaps{display:block;width:60px;height:34px;padding:0;overflow:hidden;border-radius:10px}
@@ -212,10 +210,6 @@ dialog p{text-align:left}
  #progress{width:min(57vw,660px);padding:8px 20px 11px}
  #rail{margin-right:9px}
  #rail:after{content:'';position:absolute;right:-11px;top:4px;width:9px;height:24px;background:repeating-conic-gradient(#fdfbf2 0 25%,#213448 25% 50%) 0 0/9px 9px;border-radius:2px}
- #coming{display:inline-flex;align-items:center;gap:5px;color:#e5f6ff;font-size:12px;font-weight:650}
- #coming:not(:empty):before{content:'NEXT';font-size:9px;font-weight:900;letter-spacing:.65px;color:#a6c8dc}
- #coming.road-cue:not(:empty):before{content:none}
- #coming.winning:not(:empty):before{content:'WINNING TIME';color:#ffdc76}
  #cameraMode:disabled{cursor:default;transform:none;filter:none}
  #distance{font-variant-numeric:tabular-nums;color:#c2d7e4;font-size:11px}
  #count{font-size:88px;top:47%;text-align:center;line-height:1;pointer-events:none}
@@ -226,11 +220,30 @@ dialog p{text-align:left}
  #flash:after{margin-right:0}#flash:before{margin-left:0}
 }
 @media(min-width:761px) and (max-width:1040px){
- #coming{display:none}
  #course #browseMaps{width:42px}
  #course,#race{gap:4px}
  #brand{font-size:21px;left:12px}
  #progress{width:53vw}
+}
+#readout{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.3;font-weight:700}
+#zone{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#distance{white-space:nowrap;color:#c2d7e4;font-size:11px;text-align:right}
+#raceCue{margin-top:7px;padding:7px 9px 5px 11px;border-top:1px solid #ffffff25;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#raceCue[hidden]{display:none}
+#cueText{min-width:0;padding-left:9px;border-left:3px solid #66d0c0}
+#raceCue[data-state="ahead"] #cueText{border-color:#97b1c8}
+#raceCue[data-state="finish"] #cueText{border-color:#ffd884}
+#cueTitle{display:block;color:#fff4db;font-size:13px;font-weight:850;line-height:1.2}
+#cueDetail{display:block;color:#cee4ef;font-size:11px;line-height:1.28;margin-top:3px}
+#cueDetail:empty,#cueDistance:empty{display:none}
+#cueDistance{padding:3px 8px;border-radius:20px;background:#ffffff16;color:#e0f0f8;font-size:11px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:1041px){
+ #cueText{display:flex;align-items:baseline;gap:8px}
+ #cueTitle{flex-shrink:0}#cueDetail{margin:0}
+}
+@media(max-width:760px){
+ #progress{background:#142e46ed;padding:7px 12px 9px;bottom:max(10px,env(safe-area-inset-bottom))}
+ #raceCue{padding:6px 2px 2px 0;margin-top:5px}
 }
 .pick.selected{position:relative}
 .pick button.release{position:absolute;top:-7px;right:-6px;background:#fff;border:1px solid #d5e0e7;height:21px;width:21px;border-radius:50%;font-size:16px;box-shadow:0 2px 4px #223a5230;justify-content:center;line-height:1;z-index:1}
@@ -245,9 +258,8 @@ dialog p{text-align:left}
 .garageLink svg{width:17px;height:17px;stroke:#77e6ce}
 #garageResults{margin-bottom:0}
 #garage{width:min(920px,95vw);padding:24px;text-align:left}
-#garage header,.garageSub,#garageTop,#garageTeams button,.upgrade,.upgrade strong{display:flex;align-items:center}
+#garage header,.garageSub,#garageTop,#garageTeams button{display:flex;align-items:center}
 #garage header{gap:14px;margin-bottom:16px}
-#garageMode{border-radius:9px;background:#d9f3ea;color:#006756;font-size:12px;padding:6px 10px}
 #garageClose{margin-left:auto;background:#e8eff3;width:34px;height:34px;border-radius:50%;font-size:22px}
 #garageLayout{display:grid;grid-template-columns:30% 1fr;gap:22px}
 .garageSub{justify-content:space-between;color:#546a7c;font-size:12px;padding:0 8px 7px}
@@ -277,31 +289,19 @@ dialog p{text-align:left}
 #ledger div{text-align:center;color:#476679;font-size:12px}
 #ledger div+div{border-left:1px solid #c1d5df}
 #ledger b{display:block;margin-top:2px;color:#007662;font-size:15px}
-.upgrade{gap:14px;padding:12px 0;border-bottom:1px solid #e0e8ec}
-.upgrade svg{color:#147c73;background:#e1f3eb;width:38px;height:38px;border-radius:12px;padding:7px;flex-shrink:0}
-.upgrade div{flex:1}
-.upgrade strong{justify-content:space-between}
-.upgrade small{font-size:12px;color:#49687b}
-.upgrade p{font-size:12px;line-height:1.35;margin:3px 0 6px}
-.levels{display:flex;gap:4px}
-.levels span{flex:1;height:6px;border-radius:4px;background:#e1e9ed}
-.levels .filled{background:#06ac8a}
-.upgrade button{width:97px;color:white;background:#06786c;font-size:14px;font-weight:900;padding:12px 4px;border-radius:12px}
-.upgrade button:disabled{background:#e8eef2;color:#566c7c;cursor:default;transform:none}
+#garageStyle{margin-top:13px;padding:13px 15px;border:1px solid #dfe9ed;border-radius:14px;background:#f6fafb}
+#garageStyle>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#garageStyle h3{margin:0;color:#16364d;font-size:15px}
+#garageLook{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0 0}
+#garageLook>div{padding:7px 8px;background:#e8f1f3;border-radius:9px;min-width:0}
+#garageLook dt{font-size:11px;color:#51697b}
+#garageLook dd{margin:2px 0 0;color:#17364a;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+@media(max-width:525px){#garageLook{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #garageNote{font-size:12px;color:#136965;margin-top:13px}
 #garage footer{font-size:12px;color:#51697b;line-height:1.5;margin-top:17px;background:#f6f1df;padding:11px 15px;border-radius:12px}
-@media(min-width:761px) and (max-height:790px){#panel{padding:16px}.pick{height:51px}#garage{padding:16px}.upgrade{padding:8px 0}#garageTeams button{padding:6px}}
-@media(max-width:760px){#garageLayout{display:block}#garageTeams{display:flex;overflow:auto;margin-bottom:10px}#garageTeams button{min-width:170px}.upgrade svg{display:none}#garageHero{display:none}#garage{padding:14px}}
-#autoPanel{padding:10px 12px;border-radius:13px;background:#edf3f6;margin:9px 0 0}
-#autoControls,#autoControls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#autoControls label{margin-right:auto;cursor:pointer;font-size:14px;font-weight:850}
-#autoInvest{appearance:none;cursor:pointer;background:#899cab;border-radius:14px;width:38px;height:22px;margin:0;padding:3px}
-#autoInvest:checked{background:#008873}
-#autoInvest:before{content:'';display:block;background:white;width:16px;height:16px;border-radius:50%;box-shadow:0 1px 3px #18364666;transition:transform .15s}
-#autoInvest:checked:before{transform:translateX(16px)}
-#autoHint{font-size:12px;line-height:1.35;color:#415d70;margin-top:6px}
-#garageTeams .automated strong:after{content:'AUTO';display:block;text-align:right;font-size:9px;letter-spacing:1px;color:#007562}
-@media(min-width:761px){#garage{padding:18px 22px}#garage .upgrade{padding:8px 0}#garageTop{padding:10px 14px}#garage footer{margin-top:11px}}
+@media(min-width:761px) and (max-height:790px){#panel{padding:16px}.pick{height:51px}#garage{padding:16px}#garageTeams button{padding:6px}}
+@media(max-width:760px){#garageLayout{display:block}#garageTeams{display:flex;overflow:auto;margin-bottom:10px}#garageTeams button{min-width:170px}#garageHero{display:none}#garage{padding:14px}}
+@media(min-width:761px){#garage{padding:18px 22px}#garageTop{padding:10px 14px}#garage footer{margin-top:11px}}
 #champions:has(#championHistory:not([hidden])){
  width:min(1090px,94vw);padding:0 0 15px;background:#0c182d;color:#fff9e6;border:1px solid #e6bf74;
  box-shadow:0 22px 80px #02091899,inset 0 0 0 5px #ffffff06;scrollbar-color:#b39866 #101f36}
@@ -435,13 +435,34 @@ dialog p{text-align:left}
 #styleTabs button{border-radius:11px;padding:10px 6px;font-size:14px;background:#edf3f5}
 #styleTabs button[aria-pressed=true]{background:#15334b;color:white}
 #styleCatalog{grid-template-columns:repeat(2,1fr);margin:14px 0}
-#styleCatalog button{border-radius:14px;padding:12px 10px;border:2px solid #e6edf2;justify-content:flex-start;text-align:left;gap:11px;min-height:80px}
+#styleCatalog button{border-radius:14px;padding:8px 10px;border:2px solid #e6edf2;justify-content:flex-start;text-align:left;gap:9px;min-height:61px;min-width:0}
+#styleCatalog button>div{min-width:0;overflow-wrap:anywhere;line-height:1.13}
+#styleCatalog button b{font-size:13px}
+#styleCatalog :is(.orb,.styleGlyph){width:34px;height:34px;flex-shrink:0}
 #styleCatalog button[aria-pressed=true]{background:#ecfcf7;border-color:#00a087}
 #styleCatalog small{margin-top:4px}
 .styleGlyph{display:grid;place-items:center;background:linear-gradient(145deg,#294967,#10263b);color:#92ffe6;font-size:26px;width:40px;height:40px;border-radius:12px}
 #styleAction{background:#007965;color:white;border-radius:12px;width:100%;padding:13px;font-weight:850}
 #styleAction:disabled{background:#e5edf1;color:#53687d;cursor:default}
-#styleStatus{font-size:13px;margin:10px 0 0;min-height:39px}
+#styleStatus{font-size:12px;margin:9px 0 0}
+@media(max-width:680px){
+ #styleShop{padding:14px}
+ #styleShop header{margin-bottom:10px;gap:9px}
+ #styleLayout{grid-template-columns:1fr;gap:10px}
+ #styleStage{min-height:150px;padding:13px 10px;text-align:left}
+ #styleStage #styleBase{letter-spacing:.8px;max-width:48%}
+ #styleTeam{font-size:22px;max-width:50%}
+ #styleCanvas{width:min(207px,64%);left:auto;right:0;top:51%;transform:translateY(-50%)}
+ #styleStage:after{left:54%;width:35%;height:9%;bottom:8%}
+ #styleTabs,#styleCatalog{gap:5px}
+ #styleTabs button{font-size:12px;padding:8px 4px}
+ #styleCatalog{margin:8px 0}
+ #styleCatalog button{min-height:49px;padding:5px 7px;gap:7px}
+ #styleCatalog :is(.orb,.styleGlyph){width:27px;height:27px;font-size:19px;border-radius:8px}
+ #styleCatalog .orb{border-radius:50%}
+ #styleCatalog small{font-size:11px;margin-top:3px}
+ #styleAction{padding:10px}
+}
 #winningMarble,#championList .orb canvas{position:absolute;height:auto;transform:translate(-50%,-50%);left:50%;pointer-events:none}
 #winningMarble{top:36.25%;width:31%}
 #championList .orb:has(canvas){position:relative;background:none;box-shadow:none}
@@ -500,7 +521,7 @@ dialog p{text-align:left}
 <section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><div id="tally"></div><div id="options"></div><div id="teamActions"><button id="editTeams">Edit teams</button><button id="clearTeams">Reset all names</button></div><div id="summary"></div><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
 <div id="count" hidden></div><div id="race" hidden><b id="roundChip"></b><span id="time"></span><button id="speed" style="width:44px" title="Cycle playback speed">1×</button><button id="pause" title="Pause"></button><button id="quit" title="Return to picks">×</button></div>
 <section id="board" class="card" hidden><h2>Live standings</h2><div id="positions"></div><button id="cameraMode" title="Return to the lead marble"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></svg><span>Auto camera</span></button></section>
-<div id="progress" hidden><div id="rail"><svg viewBox="0 0 720 32" preserveAspectRatio="none" aria-label="Course elevation"><path id="slopeFill"/><path id="slopeLine"/></svg></div><div id="readout"><b id="zone"></b><i> · </i><span id="coming"></span><span id="distance"></span></div></div>
+<div id="progress" hidden><div id="rail"><svg viewBox="0 0 720 32" preserveAspectRatio="none" aria-label="Course elevation"><path id="slopeFill"/><path id="slopeLine"/></svg></div><div id="readout"><b id="zone"></b><span id="distance"></span></div><div id="raceCue" hidden><div id="cueText"><strong id="cueTitle"></strong><small id="cueDetail"></small></div><span id="cueDistance"></span></div></div>
 <div id="flash" hidden></div>
 <section id="end" class="card" hidden><div id="endHead"></div><h1 id="winner"></h1><p id="subtitle"></p><div class="seg" id="resultTabs"><button id="raceTab">Race results</button><button id="totalTab">Season points</button><button id="podiumTab" hidden>Podium</button></div><div id="podium" hidden></div><div id="results"></div><button class="garageLink" id="garageResults" hidden>Team garage</button><button class="casinoLink" id="casinoResults" hidden></button><button class="go" id="again">Next course →</button><button class="championLink" id="finalChampions" hidden>Champions</button><small id="saveStatus"></small></section>
 <dialog id="casino" aria-labelledby="casinoTitle">
@@ -520,23 +541,20 @@ dialog p{text-align:left}
 <footer>Returns include your stake. Teams outside the top three pay nothing.<br><span id="casinoFoot"></span></footer>
 </dialog>
 <dialog id="garage" aria-labelledby="garageHeading">
-<header><h1 id="garageHeading">Team garage</h1><span id="garageMode"></span><button id="ownershipMapButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 12h4M16 5h-4v14h4"/></svg>Team ownership map</button><button id="ownershipButton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Shared ownership</button><button id="styleButton" aria-haspopup="dialog">✦ Cosmetics</button><button id="garageClose" aria-label="Close garage">×</button></header>
+<header><h1 id="garageHeading">Team garage</h1><button id="ownershipMapButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 12h4M16 5h-4v14h4"/></svg>Team ownership map</button><button id="ownershipButton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Shared ownership</button><button id="garageClose" aria-label="Close garage">×</button></header>
 <div id="garageLayout">
 <section><div class="garageSub">Teams <span>Balance · AOM</span></div><div id="garageTeams"></div></section>
 <section>
 <div id="garageTop"><div id="garageHero"></div><div><small id="garageColor"></small><h2 id="garageTitle"></h2></div><div id="funds"><small id="fundLabel">Available AOM</small><strong id="balance"></strong></div></div>
 <div id="ledger"><div>Last race<b id="lastRacePrize"></b></div><div>Season prize<b id="lastPrize"></b></div><div>Last interest<b id="earned"></b></div><div>Next interest<b id="projected"></b></div></div>
-<div id="autoPanel">
-<div id="autoControls">
-<label><input type="checkbox" role="switch" id="autoInvest">Auto-invest</label>
+<div id="garageStyle">
+ <div><h3>Equipped look</h3><button id="styleButton" aria-haspopup="dialog">Customize marble</button></div>
+ <dl id="garageLook"></dl>
 </div>
-<div id="autoHint" aria-live="polite"></div>
-</div>
-<div id="upgradeRows"></div>
 <div id="garageNote" role="status"></div>
 </section>
 </div>
-<footer><b>Arab Oil Money (AOM)</b> · Each race pays <b id="raceRates"></b> AOM by finish position. DNFs earn zero. Unspent cash earns 2% before payouts. After race 8, teams also earn <b>1,200 / 1,000 / 900 / 800 / 700 / 600 / 500 / 400</b> AOM in championship order. Single races use stock marbles.</footer>
+<footer><b>AOM buys cosmetics.</b> Each race pays <b id="raceRates"></b> AOM by finish position. DNFs earn zero. Unspent cash earns 2% before payouts. After race 8, teams also earn <b>1,200 / 1,000 / 900 / 800 / 700 / 600 / 500 / 400</b> AOM in championship order. Single races use stock marbles.</footer>
 </dialog>
 <dialog id="styleShop" aria-labelledby="styleTitle">
 <header><h1 id="styleTitle">Cosmetics</h1><div><small id="styleWallet"></small><b id="styleCash"></b></div><button id="styleClose" aria-label="Close cosmetics">×</button></header>
@@ -559,7 +577,7 @@ dialog p{text-align:left}
 <strong>Child teams</strong>
 <div id="childTeams"></div>
 <div id="poolSummary"><span id="poolSize"></span><b id="poolMoney"></b></div>
-<p>Teams share the highest existing level of each upgrade. One purchase upgrades every car. Leaving teams keep their upgrades and take an equal share of the wallet. <b id="poolExit"></b></p>
+<p>Cosmetic purchases draw from the shared wallet and belong to the selected marble. Leaving teams keep their cosmetics and take an equal share of the wallet. <b id="poolExit"></b></p>
 <div id="poolActions"><button id="poolCancel">Cancel</button><button id="poolSave">Save ownership</button></div>
 </dialog>
 <dialog id="gallery" aria-labelledby="galleryTitle"><header><h1 id="galleryTitle">Choose a map</h1><button id="galleryClose" aria-label="Close map gallery">×</button></header><div id="mapGrid"></div><small>Changing scenery keeps the same course layout.</small></dialog>
@@ -627,7 +645,7 @@ dialog p{text-align:left}
 <small id="championStorage"></small>
 </dialog>
 <dialog id="cupInfo"><h1>Season standings</h1><p>All eight colors score 12, 9, 7, 5, 4, 3, 2 or 1 point by finish position. A DNF earns zero. Ties go to the most wins, then seconds, then lower places and finally the lowest total time.</p><div id="cupList"></div><h2>Race calendar</h2><div id="raceHistory"></div><button class="go" id="cupClose">Back to track</button><button id="resetCup">Reset season</button></dialog>
-<dialog id="info" class="card"><h1>How to race</h1><p>Season mode saves eight races on this browser. Garage upgrades and cash follow the marble color. Edit teams between races or use Reset all names to release every color. Gold sparkles mark the defending champion. Repeat winners shine brighter, and back-to-back champions get an extra ring of stars. Tap the trophy for points and the schedule. Single races leave your season untouched.</p><p>Pass the screen around. Pick a color and edit your name. Click × or the chosen marble to release it. All eight race, including any unclaimed colors.</p><p>Each season race earns 2% interest on saved money, then awards 5–50 AOM to each finisher. Final standings pay all eight teams. Shop for performance upgrades after the podium or before race one. Cosmetics are available between races and stay with the individual team, even when it shares a wallet. Auto-invest runs after the final payout and when you close the garage between seasons. Single races use stock marbles and earn nothing.</p><p>The first marble across the line wins the race. The fastest player also gets bragging rights. The camera follows the leader, then the remaining racers. Tap a standing to follow that marble, or tap again for auto.</p><p>Each race stays in one landscape. The season rotates through all eight before repeating. You can override the scenery in the top menu. Ride the air lifts through twin tubes, dodge sliding bumpers and look for double chevrons for speed or a single arrow over two bars for jumps.</p><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Twin bridges split the pack, striped racing lanes accelerate marbles, and skipping stones bounce them sideways. Follow the elevation chart to anticipate climbs and drops. Powered belts help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and play the spring keys. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone into a fast exit. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Conveyors with double chevrons speed you up. Three bars mean slow. Bounce drums launch you diagonally.</p><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Use the speaker to change music and sound effects. Space pauses the race. Tap 1× to cycle through double speed, slow motion and normal speed. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p><button class="go" id="close">Got it</button></dialog>
+<dialog id="info" class="card"><h1>How to race</h1><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Edit teams between races or use Reset all names to release every color. Gold sparkles mark the defending champion. Repeat winners shine brighter, and back-to-back champions get an extra ring of stars. Tap the trophy for points and the schedule. Single races leave your season untouched.</p><p>Pass the screen around. Pick a color and edit your name. Click × or the chosen marble to release it. All eight race, including any unclaimed colors.</p><p>Each season race earns 2% interest on saved money, then awards 5–50 AOM to each finisher. Final standings pay all eight teams. Spend AOM on paint, finishes, liveries and effects in the team garage. Each marble keeps its own collection, including in a shared wallet. Single races use stock looks and earn no AOM.</p><p>The first marble across the line wins the race. The fastest player also gets bragging rights. The camera follows the leader, then the remaining racers. Tap a standing to follow that marble, or tap again for auto.</p><p>Each race stays in one landscape. The season rotates through all eight before repeating. You can override the scenery in the top menu. Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Powered belts help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone into a fast exit. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Watch the belt treads to see which lane is moving forward. The trackside sensors reverse the belts, and twin catapults launch marbles toward the middle.</p><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Use the speaker to change music and sound effects. Space pauses the race. Tap 1× to cycle through double speed, slow motion and normal speed. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p><button class="go" id="close">Got it</button></dialog>
 <script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -13703,21 +13721,23 @@ const circuits=[
  ['Spiral tubes and rapid S-bends','weave',7,3,3]
 ]
 const fairways={mill:'Windmill pass',fort:'Castle drawgates',cradle:'Gravity bells',lock:'Rotating labyrinth',sweeps:'Switchyard',buoys:'Tidal slalom'}
-const headliners={domino:'Domino rush',keys:'Piano springs',relay:'Flip gates',helix:'Double corkscrew',charge:'Power bank'}
+const headliners={domino:'Domino rush',keys:'Chime scoops',relay:'Flip gates',helix:'Double corkscrew',charge:'Power bank'}
 const classics={smash:'Breakaway wall',punch:'Spring punches',ratchet:'Power turnstile',jackpot:'Jackpot bumpers',cyclone:'Cyclone launcher'}
 const spectacles={...classics,...headliners}
+const breakables={glass:'Shatterglass',crates:'Crate Cascade',fuse:'Barrel Fuse',wrecking:'Wrecking Gate'}
 const carnival={
  ...spectacles,
+ ...breakables,
  ...fairways,
- pendulum:'Wrecking ball',beach:'Beach bounce',wheel:'Paddle wheel',jaws:'Snap gates',
- star:'Star spinner',traffic:'Rush hour',magnet:'Magnetic switch',trampoline:'Drum jump',
+ pendulum:'Wrecking ball',beach:'Beach bounce',wheel:'Ferris wheel',jaws:'Snap gates',
+ star:'Star spinner',traffic:'Rush hour',magnet:'Magnetic switch',trampoline:'Twin catapults',
  whirl:'Whirlpool',conveyor:'Express lanes',bowling:'Strike alley',flipper:'Pinball flippers',
  sling:'Magnetic slingshot',drumswing:'Rolling barrels',shutters:'Wave shutters',train:'Serpent crossing',turntable:'Carousel'
 }
 const roadChallenges={
  junction:{name:'Switchback Junction',color:0x42f6b3,hint:'Boost strips switch the fast lane'},
  bank:{name:'Banked Slalom',color:0x6bbaff,hint:'Banked curves and rolling blockers'},
- springworks:{name:'Springworks',color:0xff68ba,hint:'Jump plates send a wave down the lane'},
+ springworks:{name:'Springworks',color:0xff68ba,hint:'Spring arms catch and launch the marbles'},
  pinball:{name:'Pinball Relay',color:0xffb64e,hint:'Bumper hits power the flippers'},
  belts:{name:'Counterflow',color:0x53e8ef,hint:'Pressure strips reverse the belts'}
 }
@@ -13749,7 +13769,7 @@ function course(seed,layout=seed%circuits.length){
  ['neck','Hourglass chute',[0,-.2,-.7,-1.4,-2,-2.4,-2.6,-2.6,-2.6,-2.4,-2,-1.4,-.7,-.2,0]],
  ['snake','Ribbon bends',flat],
  ['pins','Pegboard cascade',flat],
- ['springs','Skipping stones',flat],
+ ['springs','Swing Ferry Crossing',flat],
  ['line','Racing line',flat],
  ['steps','Staircase falls',[0,.7,1.9,3.2,4.5,5.3,5.3,3.5,3.5,1.65,1.65,-.2,-.4,-.2,0]],
  ['bowl','Gravity well',[0,0,-.35,-1.7,-3.3,-4.5,-5,-5.1,-5,-4.5,-3.3,-1.7,-.35,0,0]],
@@ -13897,9 +13917,13 @@ function course(seed,layout=seed%circuits.length){
  let z=t.z+10.5+4.2*i,{x,w}=at(z)
  for(let j=-2+(i%2)*.5;j<=2;j++)obstacles.push({kind:'pin',x:x+j*(w-2.6)/2,z,r:.47})
  }
- if(t.kind==='springs')for(let i=0;i<3;i++){
- let z=t.z+7+i*13
- pads.push({x:at(z).x,z,kind:'skip',w:at(z).w*1.65,dir:t.dir*(i%2?-1:1)})
+ if(t.kind==='springs')for(const [i,d] of [11,29].entries()){
+ const z=t.z+d
+ rides.push({kind:'ferry',z,...at(z),sign:i?t.dir:-t.dir})
+ }
+ if(t.kind==='springworks')for(const [i,d] of [9,20,31].entries()){
+ const z=t.z+d+t.shift,lane=i===1?-t.dir:t.dir
+ rides.push({kind:'springArm',z,...at(z),lane})
  }
  }
  for(let z=-6;z<length+18;z+=3){
@@ -13939,7 +13963,7 @@ function course(seed,layout=seed%circuits.length){
  const deck=themes[layout].slice()
  let fresh=['drumswing','shutters','train','turntable']
  let pair=[fresh.splice(Math.floor(features()*4),1)[0],fresh.splice(Math.floor(features()*3),1)[0]]
- const extras=Object.keys(carnival).filter(k=>!(k in fairways)&&!(k in spectacles)&&k!==signature&&!deck.includes(k)&&!pair.includes(k))
+ const extras=Object.keys(carnival).filter(k=>!(k in fairways)&&!(k in spectacles)&&!(k in breakables)&&k!==signature&&!deck.includes(k)&&!pair.includes(k))
  while(deck.length<(layout===6?11:8))deck.push(...extras.splice(Math.floor(features()*extras.length),1))
  for(let i=deck.length-1;i>0;i--){let j=Math.floor(features()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
  deck.splice(0,0,pair[0]);deck.splice(3,0,pair[1])
@@ -13964,14 +13988,22 @@ function course(seed,layout=seed%circuits.length){
  for(let i=1;i<slots.length&&poolSites.length<7;i++)if(!poolSites.includes(i))poolSites.push(i)
  poolSites.sort((a,b)=>a-b)
  }
- const featuresAt=new Map(),oldDeck=Object.keys(classics),newDeck=Object.keys(headliners)
- // Alternate new machines with returning ones. Keep a little freedom in placement.
+ const featuresAt=new Map()
+ const breakRng=rng(seed^0xb3ec4ab1),returning=breakRng()<.5?'domino':'smash'
+ const breakDeck=shuffleRoad([...shuffleRoad(Object.keys(breakables),breakRng).slice(0,2),returning],breakRng)
+ const oldDeck=Object.keys(classics).filter(k=>k!==returning),newDeck=Object.keys(headliners).filter(k=>k!==returning)
+ // Put a destructible encounter in the early, middle and late parts of the race.
  for(let i=0;i<7;i++){
  const start=Math.floor(i*poolSites.length/7),end=Math.floor((i+1)*poolSites.length/7)
  const site=poolSites[start+Math.floor(golf()*(end-start))]
- const choices=i%2?newDeck:oldDeck
+ const choices=i%3===0?breakDeck:i===1||i===4?newDeck:oldDeck
  featuresAt.set(site,choices.splice(Math.floor(golf()*choices.length),1)[0])
  }
+ // Give layouts without a ferry crossing a dedicated ride on an early straightaway.
+ const carrySlots=slots.map((z,i)=>({z,i})).filter(({i})=>i%2===1&&i%6!==0&&
+ ![4,5,14,22].includes(i)&&!featuresAt.has(i))
+ const carrySlot=rides.some(r=>r.kind==='ferry')?-1:
+ (carrySlots.find(({z})=>z>=34&&z<=185)??carrySlots[0])?.i??-1
  let index=0
  for(let z of sitesFree){
  let show=milestones.indexOf(index++)
@@ -13983,6 +14015,7 @@ function course(seed,layout=seed%circuits.length){
  else if(sectionCount%4===2)type=pick(variety)
  if(sectionCount===5&&layout!==6)type='sling'
  if(sectionCount===4||sectionCount===14||sectionCount===22)type=special.pop()
+ if(sectionCount===carrySlot)type='hop'
  sectionCount++
  prev=type
  let sign=pick([-1,1])
@@ -14026,8 +14059,12 @@ function course(seed,layout=seed%circuits.length){
  }else if(type==='slide'){
  let p={kind:'slide',x,z,r:.83,range:w*.48,freq:1.75+random(),phase:random()*PI}
  obstacles.push(p);sliders.push(p)
- }else if(type==='dash'||type==='hop'){
+ }else if(type==='dash'){
  pads.push({x,z,kind:type,w:w*1.36})
+ }else if(type==='hop'){
+ const kind=((seed>>>6)^layout^Math.floor(z/6))&1?'ferry':'bucket'
+ rides.push({kind,x,z,w,sign})
+ specials.push({z,type:kind})
  }else if(type==='pins'){
  for(let j=0;j<2;j++)for(let i=-1;i<=1-j;i++)post((i+j*.5)*w*.53,j*3,.46)
  }else if(type==='fan'){bar(0,0,w*.95,random()*PI,sign*(1.15+random()*.72))}
@@ -14045,13 +14082,9 @@ function roadLaneX(map,z,lane){
  const {x,w}=map.at(z)
  return x+lane*w
 }
-function springLift(cell,time){
- const age=time-cell.wave
- return age>=0&&age<.54?Math.sin(PI*age/.54)**2:0
-}
-function mountRoadChallenges(map,moving,block,road,rail,now){
+function mountRoadChallenges(map,moving,block,rail,now){
  for(const t of map.challenges){
- t.parts=[];t.cells=[];t.hits=0;t.flash=-10;t.flipAt=Infinity;t.cooldown=0
+ t.parts=[];t.hits=0;t.flash=-10;t.flipAt=Infinity;t.cooldown=0
  t.open=t.dir
  function place(shape,path,axis='y',travel=0,mat){
  return moving(t.parts,shape,path,axis,travel,mat)
@@ -14075,15 +14108,6 @@ function mountRoadChallenges(map,moving,block,road,rail,now){
  return [x,map.surfaceHeight(x,z)+radius*.93,z,-a*2]
  },'z',0,rail)
  roller.radius=radius;roller.travelWidth=w*(bank?.65:.54)
- }
- }else if(t.kind==='springworks'){
- for(const side of roadSides)for(let row=0;row<3;row++){
- const z=t.z+8+row*10+(side===t.dir?0:3)+t.shift
- const {w}=map.at(z),width=w*.72,x=roadLaneX(map,z,side*(row===1?.36:.52))
- const cell={row,side,x,z,width,wave:-10}
- t.cells.push(cell)
- const plate=place(block(width,.32,2.65),time=>[x,-.15+.25*springLift(cell,time),z],'y',0,road)
- Object.assign(plate,{cell,width})
  }
  }else if(t.kind==='pinball'){
  t.power=new Map(roadSides.map(side=>[side,-10]))
@@ -14145,18 +14169,6 @@ function challengeForces(map,t,a,time,height){
  a.roadTriggers.add(t);t.hits++
  if(side===t.open)b.applyImpulse(new C.Vec3(0,0,clamp(24-v.z,4,10)))
  if(time>=t.cooldown){t.flipAt=time+.52;t.cooldown=time+1.23}
- }else if(t.kind==='springworks'){
- for(const cell of t.cells){
- if(Math.abs(p.z-cell.z)>1.38||Math.abs(p.x-cell.x)>cell.width*.5||a.roadTriggers.has(cell))continue
- a.roadTriggers.add(cell);t.hits++;t.flash=time
- const powered=springLift(cell,time)>.22
- if(time-cell.wave>.54){
- for(const next of t.cells){
- if(next.side===cell.side&&next.row>=cell.row&&time-next.wave>.54)next.wave=time+(next.row-cell.row)*.53
- }
- }
- b.applyImpulse(new C.Vec3((x-p.x)*.34,powered?6.8:4.7,clamp(20-v.z,powered?4:1.5,powered?9:5)))
- }
  }else if(t.kind==='belts'){
  if(d>6&&d<35&&Math.abs(offset)>w*.16){
  const fast=side===t.open,target=fast?23:6.5
@@ -14168,7 +14180,315 @@ function challengeForces(map,t,a,time,height){
  }
  }
 }
-function simulation(map,order,teams=null){
+function fracture(ride,p,time){
+ if(p.brokenAt!==Infinity)return
+ p.brokenAt=time
+ p.b.collisionFilterMask=0
+ p.debrisAt=p.b.position.clone()
+ ride.brokenCount++
+}
+function wreckingAngle(ride,time){
+ const u=clamp((time-ride.swingAt)/.86,0,1)
+ return ride.sign*1.13*(2*u*u*(3-2*u)-1)
+}
+function mountBreakable(ride,map,add,block,rail,now){
+ const {kind,x,z,w,sign}=ride
+ ride.breaking=[];ride.brokenCount=0
+ function piece(shape,path,details,axis='y',travel=0){
+ const p=add(shape,path,axis,travel,rail)
+ Object.assign(p,{brokenAt:Infinity,crackedAt:Infinity},details)
+ ride.breaking.push(p)
+ return p
+ }
+ function contact(p,onHit){
+ p.b.collisionResponse=false
+ p.b.addEventListener('collide',({body:b})=>{
+ if(p.brokenAt===Infinity&&b.velocity.z>.65)onHit(b,now())
+ })
+ }
+ if(kind==='glass'){
+ // Stagger the windows so a gap in the first row can lead into a pane in the second.
+ for(let row=0;row<2;row++)for(let lane=0;lane<4;lane++){
+ const q=z+(row?2.45:-1.95),a=map.at(q),width=a.w*.31,height=1.85
+ const at=a.x+(lane-1.5)*a.w*.416+(row?1:-1)*sign*a.w*.075
+ const pane=piece(block(width,height,.15),()=>[at,height*.5,q],{width,height,role:'pane'})
+ contact(pane,(b,time)=>{
+ const impact=b.velocity.z
+ if(impact>=11.5||pane.crackedAt!==Infinity){
+ fracture(ride,pane,time)
+ b.velocity.z*=.83
+ }else{
+ pane.crackedAt=time
+ b.velocity.z=-clamp(impact*.22,1.55,2.5)
+ b.velocity.x+=(Math.sign(b.position.x-at)||sign)*.95
+ b.angularVelocity.x=b.velocity.z/R
+ b.angularVelocity.z=-b.velocity.x/R
+ }
+ })
+ }
+ }else if(kind==='crates'){
+ for(const lane of [-1,0,1]){
+ const side=lane||sign,q=z+lane*sign*1.83,a=map.at(q),at=a.x+lane*a.w*.46
+ const size=lane===0?1.24:1.43,stack={start:Infinity}
+ const base=piece(block(size,size,size),()=>[at,size*.5,q],{size,stack,tier:0,role:'crate'})
+ contact(base,(b,time)=>{
+ stack.start=time
+ fracture(ride,base,time)
+ b.velocity.z*=.72
+ })
+ for(let tier=1;tier<=(lane===0?1:2);tier++){
+ const height=size*(tier+.5)
+ const top=piece(block(size,size,size),time=>{
+ const u=clamp((time-stack.start-(tier-1)*.095)/.76,0,1)
+ return [at+side*.88*u*u,mix(height,.7,u*u),q+(1.15+tier*.67)*u,1.42*u]
+ },{size,stack,tier,role:'crate'},'x',3)
+ top.b.collisionFilterMask=0
+ }
+ }
+ }else if(kind==='fuse'){
+ for(let i=0;i<5;i++){
+ const q=z-3.1+i*1.48,a=map.at(q),r=.61
+ const at=a.x+sign*a.w*[-.51,-.26,.04,.32,.54][i]
+ const drum=piece(new C.Cylinder(r,r,1.33,16),()=>[at,.665,q],
+ {r,due:Infinity,role:'drum',i})
+ contact(drum,(b,time)=>{
+ b.velocity.z*=.84
+ for(const other of ride.breaking){
+ if(other.brokenAt===Infinity)other.due=Math.min(other.due,time+Math.abs(other.i-i)*.19)
+ }
+ })
+ }
+ }else{
+ ride.swingAt=Infinity;ride.pivot=3.91;ride.chainLength=2.92;ride.ballRadius=.81
+ ride.ball=add(new C.Sphere(ride.ballRadius),time=>{
+ const angle=wreckingAngle(ride,time)
+ return [x+ride.chainLength*Math.sin(angle),ride.pivot-ride.chainLength*Math.cos(angle),z+.53,angle]
+ },'z',0,rail)
+ for(let lane=-1;lane<=1;lane++){
+ const at=x+lane*1.62,width=1.53,height=1.98
+ const gate=piece(block(width,height,.36),()=>[at,height*.5,z+.65],{width,height,role:'gate'})
+ contact(gate,(b,time)=>{
+ if(ride.swingAt===Infinity)ride.swingAt=time
+ fracture(ride,gate,time)
+ b.velocity.z*=.72
+ })
+ }
+ }
+}
+function tickBreakable(ride,time,racers){
+ if(ride.kind==='crates'){
+ for(const p of ride.breaking){
+ if(!p.tier||p.brokenAt!==Infinity)continue
+ const age=time-p.stack.start-(p.tier-1)*.095
+ if(age>=.76)fracture(ride,p,time)
+ else if(age>=.085)p.b.collisionFilterMask=-1
+ }
+ }else if(ride.kind==='fuse'){
+ for(const p of ride.breaking){
+ if(time<p.due||p.brokenAt!==Infinity)continue
+ fracture(ride,p,time)
+ for(const a of racers){
+ if(a.finish!=null)continue
+ const b=a.b,x=b.position.x-p.b.position.x,z=b.position.z-p.b.position.z
+ if(x*x+z*z>3.25||b.position.y>1.55)continue
+ b.applyImpulse(new C.Vec3(clamp(x*2,-3,3),2.65,4.6))
+ }
+ }
+ }else if(ride.kind==='wrecking'){
+ if(ride.swingAt===Infinity&&racers.some(a=>{
+ const p=a.b.position,d=ride.z-p.z
+ return a.finish==null&&d>3.5&&d<5.4&&p.y<1.6&&Math.abs(p.x-ride.x)<ride.w-.47
+ }))ride.swingAt=time
+ if(time<ride.swingAt||time-ride.swingAt>1)return
+ const weight=ride.ball.b.position
+ for(const p of ride.breaking){
+ const gate=p.b.position
+ if(Math.abs(weight.x-gate.x)<p.width*.5+ride.ballRadius*.85&&weight.y<gate.y+p.height*.5+.64){
+ fracture(ride,p,time)
+ }
+ }
+ }
+}
+
+const ferrisCount=5
+function ferrisAngle(wheel,index,time){
+ return wheel.phase+time*wheel.speed+index*2*PI/ferrisCount
+}
+function ferrisPose(wheel,angle){
+ return {y:wheel.hubY-wheel.hanger-wheel.radius*Math.cos(angle),z:wheel.z-wheel.radius*Math.sin(angle)}
+}
+function makeFerrisWheel(map,ride){
+ const radius=2.62,hanger=.86
+ let left=-Infinity,right=Infinity
+ for(let d=-3;d<=3;d+=.75){
+ const {x,w}=map.at(ride.z+d)
+ left=Math.max(left,x-w)
+ right=Math.min(right,x+w)
+ }
+ const x=(left+right)*.5,width=Math.max(2.6,right-left-.72)
+ const count=Math.floor((width-1.11)/1.27)+1
+ const seats=Array.from({length:count},(_,i)=>x+(i-(count-1)*.5)*1.27)
+ return {
+ x,z:ride.z,width,radius,hanger,hubY:map.heightAt(ride.z)+radius+hanger+.13,
+ boardZ:ride.z-1.68,leaveAngle:2*PI-.47,phase:ride.phase,speed:1.41+ride.freq*.045,seats,
+ gondolas:Array.from({length:ferrisCount},()=>({riders:Array(count).fill(null)}))
+ }
+}
+function queueFerrisRiders(ride,racers,time){
+ const wheel=ride.ferris
+ const waiting=[]
+ for(const a of racers){
+ if(a.finish!=null||a.wheelSeat||a.waitingScoop||a.scoopSeat||a.ferrisRidden?.has(ride))continue
+ const p=a.b.position
+ if(!a.waitingWheel&&p.z>=ride.z-4.9&&p.z<=ride.z+1.25){
+ a.waitingWheel=ride
+ a.queuedAt=time
+ }
+ if(a.waitingWheel!==ride||p.y>wheel.hubY-wheel.hanger-wheel.radius+1.38)continue
+ if(time-a.queuedAt>.94||p.z>=wheel.boardZ-.55)waiting.push(a)
+ }
+ if(!waiting.length)return
+ waiting.sort((a,b)=>a.queuedAt-b.queuedAt||b.b.position.z-a.b.position.z)
+ for(const [index,gondola] of wheel.gondolas.entries()){
+ const angle=ferrisAngle(wheel,index,time)%(2*PI)
+ if(angle<.18||angle>.59)continue
+ for(const a of waiting){
+ let seat=-1,distance=Infinity
+ for(let i=0;i<wheel.seats.length;i++){
+ const d=Math.abs(wheel.seats[i]-a.b.position.x)
+ if(!gondola.riders[i]&&d<distance){seat=i;distance=d}
+ }
+ if(seat<0)break
+ const b=a.b
+ gondola.riders[seat]=a
+ a.wheelSeat={wheel,index,seat,from:b.position.clone(),boarded:time,
+ leaveAt:time+(wheel.leaveAngle-angle)/wheel.speed,mask:b.collisionFilterMask}
+ a.waitingWheel=null
+ if(!a.ferrisRidden)a.ferrisRidden=new Set()
+ a.ferrisRidden.add(ride)
+ // While a marble is seated, its gondola supplies its motion.
+ b.collisionFilterMask=0
+ a.idle=0
+ }
+ }
+}
+function guideRiderToQueue(b,x,z){
+ const p=b.position,v=b.velocity
+ const remaining=z-p.z
+ const approach=Math.min(13,Math.sqrt(Math.max(0,86*remaining)))
+ const desired=remaining<.34?remaining*9:Math.min(approach,remaining*8)
+ b.force.z+=clamp((desired-v.z)*17-10.5,-220,100)
+ b.force.x+=clamp(23*(x-p.x)-8*v.x,-63,63)
+}
+function carryFerrisRider(a,time){
+ const {b,wheelSeat}=a
+ const {wheel,index,seat,from,boarded,leaveAt,mask}=wheelSeat
+ const pose=ferrisPose(wheel,ferrisAngle(wheel,index,Math.min(time,leaveAt)))
+ const u=clamp((time-boarded)/.28,0,1),blend=u*u*(3-2*u)
+ b.position.set(mix(from.x,wheel.seats[seat],blend),mix(from.y,pose.y+.037+R,blend),mix(from.z,pose.z,blend))
+ b.velocity.set((b.position.x-b.previousPosition.x)/STEP,(b.position.y-b.previousPosition.y)/STEP,(b.position.z-b.previousPosition.z)/STEP)
+ b.angularVelocity.scale(.86,b.angularVelocity)
+ if(time<leaveAt)return
+ wheel.gondolas[index].riders[seat]=null
+ a.wheelSeat=null
+ b.collisionFilterMask=mask
+ b.velocity.set(0,-1.15,10.6)
+ b.angularVelocity.set(b.velocity.z/R,0,0)
+}
+
+const scoopNames={
+ bucket:'Bucket hoist',ferry:'Swing ferry',springArm:'Spring catapult',
+ trampoline:'Twin catapults',keys:'Chime scoops'
+}
+function mountScoops(map,ride){
+ const hoist=ride.kind==='bucket',ferry=ride.kind==='ferry',launch=!hoist&&!ferry
+ const lanes=ride.kind==='keys'?[-1,0,1]:ride.kind==='trampoline'?[-1,1]:[ride.lane??0]
+ const duration=hoist?1.12:ferry?1.19:.64,reset=launch?.43:.66
+ let left=-Infinity,right=Infinity
+ for(let d=-3;d<=4;d++){
+ const a=map.at(ride.z+d)
+ left=Math.max(left,a.x-a.w)
+ right=Math.min(right,a.x+a.w)
+ }
+ const span=right-left
+ ride.scoops=lanes.map(lane=>{
+ const slide=ferry?ride.sign*1.52:0,type=hoist?'hoist':ferry?'ferry':'catapult'
+ const width=launch?Math.max(1.48,span*(ride.kind==='keys'?.255:.405))-.29:span-Math.abs(slide)-.78
+ const center=(left+right)*.5+(launch?lane*span*(ride.kind==='keys'?.305:.242):0)-slide*.5
+ const count=Math.max(1,1+Math.floor((width-1.08)/1.27))
+ const seats=Array.from({length:count},(_,i)=>(i-(count-1)*.5)*1.27)
+ return {
+ ride, type, lane, x:center,z:ride.z,y:map.heightAt(ride.z),width,slide,seats,duration,reset,
+ full:!launch,exit:launch?2.16:3.26,lift:hoist?1.94:ferry?1.49:1.04,
+ releaseX:launch?-lane*1.18:ferry?ride.sign*.72:0,
+ started:-Infinity,boardingAt:Infinity
+ }
+ })
+}
+function scoopPose(unit,time){
+ const age=time-unit.started
+ const raw=age<=unit.duration?clamp(age/unit.duration,0,1):clamp(1-(age-unit.duration)/unit.reset,0,1)
+ const u=raw*raw*(3-2*raw),launch=unit.type==='catapult'
+ return {
+ x:unit.x+unit.slide*u,
+ y:unit.y+.14+(launch?unit.lift*u:.16*u+unit.lift*Math.sin(PI*u)),
+ z:mix(unit.z-1.56,unit.z+unit.exit,u),
+ angle:launch?-.32*u:0
+ }
+}
+function queueScoopRiders(ride,racers,time,map){
+ for(const unit of ride.scoops){
+ const waiting=[]
+ for(const a of racers){
+ if(a.finish!=null||a.wheelSeat||a.waitingWheel||a.scoopSeat||a.scoopsRidden?.has(ride))continue
+ const p=a.b.position,road=map.at(p.z),center=unit.x+road.x-ride.x
+ if(!a.waitingScoop&&p.z>=unit.z-4.45&&p.z<=unit.z-.54&&
+ (unit.full||Math.abs(p.x-center)<=unit.width*.5+.11)){
+ a.waitingScoop=unit
+ a.scoopQueuedAt=time
+ }
+ if(a.waitingScoop!==unit||p.y>unit.y+1.47)continue
+ if(p.z>=unit.z-2.17||time-a.scoopQueuedAt>.9)waiting.push(a)
+ }
+ if(!waiting.length||time-unit.started<unit.duration+unit.reset)continue
+ if(unit.boardingAt===Infinity)unit.boardingAt=time+.15
+ if(time<unit.boardingAt&&waiting.length<unit.seats.length)continue
+ unit.started=time
+ unit.boardingAt=Infinity
+ waiting.sort((a,b)=>a.scoopQueuedAt-b.scoopQueuedAt||b.b.position.z-a.b.position.z)
+ const seats=unit.seats.slice()
+ for(const a of waiting.slice(0,seats.length)){
+ const b=a.b
+ const nearest=seats.reduce((best,x,i)=>Math.abs(unit.x+x-b.position.x)<Math.abs(unit.x+seats[best]-b.position.x)?i:best,0)
+ const seat=seats.splice(nearest,1)[0]
+ a.scoopSeat={unit,seat,from:b.position.clone(),mask:b.collisionFilterMask}
+ a.waitingScoop=null
+ if(!a.scoopsRidden)a.scoopsRidden=new Set()
+ a.scoopsRidden.add(ride)
+ b.collisionFilterMask=0
+ a.idle=0
+ }
+ ride.hits++
+ ride.flash=time
+ }
+}
+function carryScoopRider(a,time){
+ const {b,scoopSeat}=a,{unit,seat,from,mask}=scoopSeat
+ const leave=unit.started+unit.duration,pose=scoopPose(unit,Math.min(time,leave))
+ const u=clamp((time-unit.started)/.24,0,1),blend=u*u*(3-2*u)
+ b.position.set(mix(from.x,pose.x+seat,blend),mix(from.y,pose.y+.035+R,blend),mix(from.z,pose.z,blend))
+ b.velocity.set((b.position.x-b.previousPosition.x)/STEP,(b.position.y-b.previousPosition.y)/STEP,(b.position.z-b.previousPosition.z)/STEP)
+ b.angularVelocity.scale(.86,b.angularVelocity)
+ if(time<leave)return
+ a.scoopSeat=null
+ b.collisionFilterMask=mask
+ const launched=unit.type==='catapult'
+ b.velocity.set(unit.releaseX,launched?4.8:-.82,launched?11.2:10.1)
+ b.angularVelocity.set(b.velocity.z/R,0,-b.velocity.x/R)
+ a.lastScoopLaunch={kind:unit.ride.kind,time}
+}
+
+function simulation(map,order){
  const world=new C.World({gravity:new C.Vec3(0,-18,10.5)})
  world.collisionMatrix=new C.ObjectCollisionMatrix()
  world.collisionMatrixPrevious=new C.ObjectCollisionMatrix()
@@ -14176,10 +14496,12 @@ function simulation(map,order,teams=null){
  world.broadphase.collisionPairs=(w,A,B)=>{
  for(let i=w.bodies.length-1;i>=0;i--){
  let a=w.bodies[i];if(a.type!==C.Body.DYNAMIC)break
+ if(!a.collisionFilterMask)continue
  for(let j=i-1;j>=0&&w.bodies[j].type===C.Body.DYNAMIC;j--){
- let b=w.bodies[j];if(a.position.distanceSquared(b.position)<=4*R*R){A.push(a);B.push(b)}
+ let b=w.bodies[j];if(b.collisionFilterMask&&a.position.distanceSquared(b.position)<=4*R*R){A.push(a);B.push(b)}
  }
  for(let b of chunks.get(Math.floor(a.position.z/12))||[]){
+ if(!b.collisionFilterMask)continue
  if(b.bounds){
  let {lowerBound:l,upperBound:h}=b.bounds,p=a.position
  if(p.x<l.x-R||p.x>h.x+R||p.z<l.z-R||p.z>h.z+R||p.y<l.y-R||p.y>h.y+R)continue
@@ -14254,7 +14576,7 @@ function simulation(map,order,teams=null){
  let b=body(block(p.l,1.22,.45),p.spin?bumper:rail,p.x,.51,p.z,p.angle,p.spin?C.Body.KINEMATIC:C.Body.STATIC)
  if(p.spin){b.angularVelocity.y=p.spin;p.body=b}
  }}
- const mechanisms=[],bells=[]
+ const mechanisms=[],bells=[],breakableRides=[],ferrisRides=[],scoopRides=[]
  // Drive kinematic bodies by velocity, so contact transfers momentum to the marble.
  function moving(parts,shape,path,axis='y',travel=0,mat=bumper){
  let [cx,cy,cz,angle=0]=path(0)
@@ -14265,12 +14587,18 @@ function simulation(map,order,teams=null){
  mechanisms.push(part);parts.push(part)
  return part
  }
- mountRoadChallenges(map,moving,block,road,rail,()=>time)
+ mountRoadChallenges(map,moving,block,rail,()=>time)
  for(let ride of map.rides){
  const {kind,x,z,w,phase,freq,sign}=ride
  ride.parts=[];ride.hits=0;ride.flash=undefined;ride.played=undefined;ride.sounded=undefined
  function add(...args){return moving(ride.parts,...args)}
- if(kind==='domino'){
+ if(kind in scoopNames){
+ mountScoops(map,ride)
+ scoopRides.push(ride)
+ }else if(kind in breakables){
+ mountBreakable(ride,map,add,block,rail,()=>time)
+ breakableRides.push(ride)
+ }else if(kind==='domino'){
  // Three independently triggered chains. Each slab falls around its lower edge.
  for(let lane=-1;lane<=1;lane++){
  const chain={start:Infinity}
@@ -14290,25 +14618,6 @@ function simulation(map,order,teams=null){
  tile.struck=time;ride.hits++
  })
  }
- }
- }else if(kind==='keys'){
- // Pressure keys ripple outward. A trailing marble meets a different keyboard.
- ride.keyWidth=(w-.45)*2/7
- for(let j=0;j<7;j++){
- const key={start:-5}
- const plate=add(block(ride.keyWidth-.06,1.32,2.3),t=>{
- const age=t-key.start
- const u=Math.min(1,Math.max(0,age/.56))
- return [x+(j-3)*ride.keyWidth,-.63+1.22*Math.sin(PI*u)**2,z]
- },'y',0,rail)
- plate.key=key
- plate.b.addEventListener('collide',({body:b})=>{
- if(time-(b.keyHit??-1)<.45)return
- b.keyHit=time;ride.hits++;plate.struck=time
- for(const [k,other] of ride.parts.entries()){
- if(time-other.key.start>.65)other.key.start=time+Math.abs(j-k)*.08
- }
- })
  }
  }else if(kind==='relay'){
  // The leading marble trips the sensor. One lane rises as the other drops.
@@ -14472,10 +14781,8 @@ function simulation(map,order,teams=null){
  return [x+j*w*.42+.44*Math.sin(a),1.26+2.55*Math.abs(Math.sin(a)),z,j*t*2.7]
  },'x')
  }else if(kind==='wheel'){
- for(let i=0;i<4;i++)add(block(w*.97,.57,.53),t=>{
- let a=phase+i*PI/2-t*freq
- return [x,2.24+1.94*Math.cos(a),z+1.94*Math.sin(a),a]
- },'x',4.1)
+ ride.ferris=makeFerrisWheel(map,ride)
+ ferrisRides.push(ride)
  }else if(kind==='jaws'){
  for(let j of [-1,1])add(block(w*1.25,1.3,.68),t=>[x+j*w*(.81+.42*(1+Math.sin(t*freq+phase))),.64,z], 'y',0,rail)
  }else if(kind==='star'){
@@ -14514,7 +14821,7 @@ function simulation(map,order,teams=null){
  }}
  let racers=order.map((id,i)=>{
  let b=body(new C.Sphere(R),marble,(i-3.5)*1.48,R,0,0,C.Body.DYNAMIC)
- return {id,b,levels:teams?.[id]?.levels,best:0,idle:0,assists:0,finish:null,pad:null,lane:0,lifts:0,roadTriggers:new Set()}
+ return {id,b,best:0,idle:0,assists:0,finish:null,pad:null,lane:0,lifts:0,roadTriggers:new Set()}
  })
  // Match the exact straight 3 m sections used by the road mesh and rail bodies.
  // Cannon resolves ordinary contacts. Catch deep penetrations after a squeeze or
@@ -14562,6 +14869,9 @@ function simulation(map,order,teams=null){
  let time=0,finished=[]
  function step(){
  for(const t of map.challenges)tickRoadChallenge(t,time,racers)
+ for(const ride of breakableRides)tickBreakable(ride,time,racers)
+ for(const ride of ferrisRides)queueFerrisRiders(ride,racers,time)
+ for(const ride of scoopRides)queueScoopRiders(ride,racers,time,map)
  for(let bob of bells){
  bob.speed+=(-18/bob.len*Math.sin(bob.angle)-.29*bob.speed+.49*Math.cos(time*2.06+bob.drive))*STEP
  bob.angle+=bob.speed*STEP
@@ -14609,9 +14919,17 @@ function simulation(map,order,teams=null){
  p.body.velocity.x=(desired-p.body.position.x)/STEP
  }
  for(let a of racers){
- if(a.finish!=null)continue
+ if(a.finish!=null||a.wheelSeat||a.scoopSeat)continue
  let b=a.b,p=b.position,v=b.velocity
- if(time<a.freeUntil){
+ if(a.waitingWheel){
+ const w=a.waitingWheel.ferris
+ guideRiderToQueue(b,clamp(p.x,w.seats[0],w.seats.at(-1)),w.boardZ)
+ }
+ if(a.waitingScoop){
+ const s=a.waitingScoop
+ guideRiderToQueue(b,clamp(p.x,s.x+s.seats[0],s.x+s.seats.at(-1)),s.z-1.56)
+ }
+ if(time<a.freeUntil&&!a.waitingWheel&&!a.waitingScoop){
  let lane=map.at(p.z)
  b.force.x+=Math.max(-66,Math.min(66,32*(lane.x+a.aim*lane.w-p.x)-8*v.x))
  }
@@ -14620,17 +14938,6 @@ function simulation(map,order,teams=null){
  // Add downforce after crests and on flat approaches, leaving the lift tubes alone.
  const onLift=map.lifts.some(l=>p.z>=l.z&&p.z<l.z+13+l.len)
  const ground=map.surfaceHeight(p.x,p.z),height=p.y-ground
- if(a.levels&&!onLift&&height<R+.22){
- const [accel,,top,driver]=a.levels
- // Taper launch assistance away as the high-speed drag reduction takes over.
- if(v.z>=0)b.force.z+=accel*.46*Math.max(0,1-v.z/12)+top*.022*Math.max(0,v.z-9)
- if(driver&&v.z>3&&time>1){
- const now=map.at(p.z),ahead=map.at(p.z+Math.min(7,.42*v.z))
- const error=ahead.x-now.x-.28*v.x+.18*(now.x-p.x)
- b.force.x+=driver*.36*Math.max(-3,Math.min(3,error))
- }
- }
- a.incoming=v.z
  if(!onLift&&height>R+.12)b.force.y-=13+Math.max(0,v.y)*2.1
  let t=map.section(p.z)
  if(t){
@@ -14745,11 +15052,6 @@ function simulation(map,order,teams=null){
  }else if(ride.kind==='conveyor'){
  let lane=(p.x-map.at(p.z).x)*ride.sign
  b.force.z+=lane>0?19:-Math.min(16,Math.max(0,v.z-5)*3)
- }else if(ride.kind==='trampoline'&&a.pad!==ride&&p.y<.85){
- let j=Math.sign(dx)||1
- if(Math.hypot(dx-j*ride.w*.37,dz)<ride.w*.32){
- a.pad=ride;b.applyImpulse(new C.Vec3(-j*6,5.6,2))
- }
  }
  }
  for(let zone of map.zones){
@@ -14759,8 +15061,7 @@ function simulation(map,order,teams=null){
  for(let pad of map.pads){
  if(a.pad===pad||Math.abs(pad.z-p.z)>1.65||Math.abs(pad.x-p.x)>pad.w*.5||p.y>1.3)continue
  a.pad=pad
- if(pad.kind==='skip'){b.applyImpulse(new C.Vec3(pad.dir*5,5.6,Math.max(0,14-v.z)));continue}
- b.applyImpulse(new C.Vec3(0,pad.kind==='hop'?5.4:0,Math.max(1,Math.min(9,21-v.z))))
+ b.applyImpulse(new C.Vec3(0,0,Math.max(1,Math.min(9,21-v.z))))
  }
  }
  world.step(STEP);time+=STEP
@@ -14768,9 +15069,16 @@ function simulation(map,order,teams=null){
  for(let a of racers){
  if(a.finish!=null)continue
  let b=a.b,p=b.position
+ if(a.wheelSeat){
+ carryFerrisRider(a,time)
+ if(a.wheelSeat)continue
+ }
+ if(a.scoopSeat){
+ carryScoopRider(a,time)
+ if(a.scoopSeat)continue
+ }
  contain(b)
- // Absorb a fraction of reverse recoil, without pushing through the obstacle.
- if(a.levels?.[1]&&a.incoming>0&&b.velocity.z<0)b.velocity.z*=1-.085*a.levels[1]
+ if(a.waitingWheel||a.waitingScoop){a.idle=0;continue}
  if(p.z>=map.length){
  a.finish=time-STEP*(p.z-map.length)/(p.z-b.previousPosition.z);crossed.push(a);world.removeBody(b);continue
  }
@@ -15128,7 +15436,7 @@ function animateGust(g,sign,time){
  })
 }
 function courseFeatures(){
- const {paint,edge,frame,alt}=kits[map.biome]
+ const {paint,edge,frame,alt}=kits[map.biome],finish=obstacleFinishes[map.biome]
  function impeller(parent,r,color){
  for(let j=0;j<7;j++){
  let t=group(parent);t.rotation.y=j*PI*2/7
@@ -15150,7 +15458,10 @@ function courseFeatures(){
  }
  movers.push({g,p:zone})
  for(let j of [-1,1]){
- let fan=group(root,x+j*(w+.45),1.2,z);fan.rotation.z=PI/2
+ const fx=x+j*(w+.45)
+ box(finish.deck,fx,.13,z,.73,.26,1.58)
+ box(finish.metal,fx,.55,z,.31,.89,.54)
+ let fan=group(root,fx,1.2,z);fan.rotation.z=PI/2
  let blades=group(fan);rotors.push(blades)
  part(fan,cyl,frame,0,0,0,1.1,.35,1.1)
  if(j<0)fan.rotation.z=-PI/2
@@ -15160,33 +15471,8 @@ function courseFeatures(){
  }
 
  
- for(let pad of map.pads){
- if(pad.kind==='skip'){
- for(let j of [-1,0,1]){
- let cx=pad.x+j*pad.w/3,r=pad.w/6-.04
- disc(frame,cx,.056,pad.z,r,.128)
- disc(edge,cx,.128,pad.z,r*.9,.065)
- disc(alt,cx,.173,pad.z,r*.79,.041)
- roadMark('turn',cx,.209,pad.z,r*.82,pad.dir*PI/2)
- }
- continue
- }
- const jump=pad.kind==='hop',color=jump?alt:paint
- const {x,z,w}=pad
- // One large enamel emblem, flanked by biome-specific rivets and pinstripes.
- deco.trim(root,frame,x,.036,z,w+.14,.088,3.54)
- deco.trim(root,color,x,.083,z,w-.19,.06,3.26)
- for(let s of [-1,1]){
- box(edge,x,.126,z+s*1.46,w-.6,.019,.066)
- for(let f of [-1,1])deco.badge(root,x+s*(w/2-.42),.134,z+f*1.08,.208)
- let span=(w-3.54)*.5
- for(let f of [-1,1])box(frame,x+s*(1.46+span*.5),.124,z+f*.19,span,.024,.094)
- }
- disc(frame,x,.132,z,1.36,.046)
- disc(edge,x,.159,z,1.25,.019)
- disc(frame,x,.172,z,1.18,.018)
- roadMark(jump?'jump':'speed',x,.19,z,jump?1.12:1.16)
- }
+ floorPadLights.length=0
+ for(const pad of map.pads)floorPowerPad(pad)
  for(let l of map.lifts){
  let {x,z,h,len}=l
  box(frame,x,.024,z+6.5,12.68,.09,13)
@@ -15196,7 +15482,7 @@ function courseFeatures(){
  let cx=x+side*3.1,c=side===1?alt:paint
  for(let i=0;i<3;i++){
  let cz=z+2.2+i*4.27
- disc(c,cx,.095,cz,2.05,.08);disc(0x1e2b3c,cx,.15,cz,1.9,.05)
+ disc(c,cx,.095,cz,2.05,.08);disc(finish.deck,cx,.15,cz,1.9,.05)
  let fan=group(root,cx,.21,cz)
  impeller(fan,1.85,c);rotors.push(fan)
  for(let j=0;j<8;j++){
@@ -15207,7 +15493,7 @@ function courseFeatures(){
  winds.push({o,h,offset:j*.25+i*.12})
  }}
  let geo=new T.CylinderGeometry(2.83,2.83,len,40,1,true);geo.userData.road=true
- let glass=new T.Mesh(geo,glassMat);glass.rotation.x=PI/2;glass.position.set(cx,h,z+13+len/2);root.add(glass)
+ let glass=new T.Mesh(geo,obstacleGlass(map.biome,true));glass.rotation.x=PI/2;glass.position.set(cx,h,z+13+len/2);root.add(glass)
  for(let i=0;i<=4;i++){
  let zz=z+13+i*len/4
  let hoop=part(root,pipeRing,i%2?white:c,cx,h,zz)
@@ -15234,12 +15520,11 @@ function courseFeatures(){
  for(let j of [-1,1])box(c,cx+j*2.83,h,z+13+len/2,.095,.15,len)
  box(c,cx,h-2.88,z+13+len/2,1.3,.11,len)
  if(l.mode==='Turbo tubes')for(let i=1;i<12;i++)for(let s of [-1,1]){
- box(white,cx+s*.225,h-2.8,z+13+i*len/12,.14,.05,.61,-s*.91)
+ box(finish.trim,cx+s*.225,h-2.8,z+13+i*len/12,.103,.038,.61)
  }
  }}
 }
 const pipeRing=new THREE.TorusGeometry(2.86,.105,8,40)
-const glassMat=new THREE.MeshPhongMaterial({color:0x71e5fc,transparent:true,opacity:.19,depthWrite:false,side:THREE.DoubleSide,shininess:85})
 
 </script><script>
 'use strict';
@@ -15270,7 +15555,7 @@ function defenderTier(){
  }
  return 1
 }
-// Save the award and the final standings together, including on legacy save upgrades.
+// Save the award and the final standings together, including for older saves.
 function recordChampion(){
  if(cup.recorded||cup.races.length!==8)return
  const {id,total}=cupScores()[0]
@@ -15566,7 +15851,7 @@ function displayResult(podium=false){
  $('endHead').textContent=(seasonMode?'Race '+n+' / 8  ·  ':'')+map.title
  $('finalChampions').hidden=!final
  $('garageResults').hidden=!seasonMode
- $('garageResults').textContent=final?'Team garage · Spend prize money':'Team balances'
+ $('garageResults').textContent=final?'Team garage · Customize':'Team garage'
  
  $('resultTabs').hidden=!seasonMode
  podium=podium&&final
@@ -15737,13 +16022,20 @@ const raceAudio=(()=>{
  voice(effects,t,.045,level*.48,2.38*f,1.9*f,'sine',pan,.001)
  hiss(effects,t,.043,level*.61,2800,1100)
  }
+ function breakSound(kind,pitch){
+ if(!ready(kind,.085))return
+ const t=ctx.currentTime,glass=kind==='pane'
+ hiss(effects,t,glass?.21:.14,.12,glass?6100:1650,glass?2600:560,.001)
+ voice(effects,t,glass?.22:.18,.14,pitch,pitch*.54,glass?'sine':'triangle',0,.001)
+ if(glass)voice(effects,t+.022,.16,.057,pitch*1.89,pitch*1.42)
+ }
  function whoosh(kind){
  if(!ready(kind,.26))return
  const t=ctx.currentTime
  if(kind==='splash'){
  hiss(effects,t,.57,.17,2500,320,.033)
  for(let i=0;i<4;i++)voice(effects,t+.09*i,.16,.069,260+50*i,620+60*i)
- }else if(kind==='skip'||kind==='hop'||kind==='trampoline')voice(effects,t,.38,.136,275,1330,'triangle')
+ }else if(kind==='scoop')voice(effects,t,.38,.136,275,1330,'triangle')
  else if(kind==='lift'){
  hiss(effects,t,1.38,.18,260,2650,.51)
  for(let i=0;i<3;i++)voice(effects,t+i*.125,.54,.069,330*2**(i/3),580*2**(i/3),'sine',0,.055)
@@ -15846,7 +16138,7 @@ const raceAudio=(()=>{
  document.addEventListener('visibilitychange',pauseState)
  display()
  }
- return {setup,reset,unlock,pauseState,ping,clack,whoosh,launch,update,win,end}
+ return {setup,reset,unlock,pauseState,ping,clack,breakSound,whoosh,launch,update,win,end}
 })()
 
 </script><script>
@@ -15859,24 +16151,14 @@ function fairwayArt(ride,p,g,i,k){
  const m=part(parent,cyl,color,x,y,z,r,h,r)
  m.rotation.x=PI/2
  }
- function pennant(y,side){
- part(g,cyl,frame,0,y+.54,0,.054,1.3,.054)
- deco.ball(g,edge,0,y+1.18,0,.115)
- for(let j=0;j<4;j++)trim(g,j===1?edge:alt,side*(j+.5)*.24,y+.86,.052*Math.sin(j),.25,.56-j*.124,.072)
- }
- function truss(y){
- for(let side of [-1,1]){
- const x=side*(w+.15)
- trim(base,frame,x,y*.5,0,.33,y,.47)
- for(let h of [1,y-.52])trim(base,paint,x,h,0,.59,.63,.64)
- deco.badge(base,x,y+.17,0,.4)
- }
- trim(base,frame,0,y,0,w*2+.4,.28,.28)
- trim(base,edge,0,y+.152,0,w*2,.044,.21)
+ const finish=obstacleFinishes[map.biome]
+ function finial(y){
+ puck(g,frame,y+.13,.116,.27)
+ deco.ball(g,finish.trim,0,y+.3,0,.144)
  }
  if(kind==='mill'){
  if(!i){
- truss(3.76)
+ obstacleFrame(ride,3.76,0,k)
  wheel(base,frame,0,3.76,0,.67,.67)
  wheel(base,edge,0,3.76,.39,.56,.14)
  wheel(base,alt,0,3.76,.5,.38,.16)
@@ -15889,16 +16171,17 @@ function fairwayArt(ride,p,g,i,k){
  for(let n=0;n<4;n++)trim(g,edge,0,.12+n*.41,side*.261,.72,.28,.04)
  trim(g,edge,0,-.8,side*.267,.13,1.31,.04)
  }
- trim(g,edge,0,1.62,0,1.06,.14,.56)
+ // Keep the cap's outer face above the blade to avoid z-fighting.
+ trim(g,edge,0,1.67,0,1.06,.14,.56)
  }else{
- part(g,cyl,0xffe8c1,0,0,0,.78,3.32,1)
+ part(g,cyl,finish.body,0,0,0,.78,3.32,1)
  for(let y of [-1.17,1.3])puck(g,paint,y,.99,.22)
  for(let n=0;n<6;n++){
  let col=group(g);col.rotation.y=n*PI/3
  trim(col,frame,0,.22,.886,.29,.71,.12)
  }
  part(g,pine,alt,0,2.14,0,1.14,1.29,1.14)
- pennant(2.6,i===4?-1:1)
+ finial(2.6)
  }
  }else if(kind==='fort'){
  if(i%2===0){
@@ -15912,7 +16195,7 @@ function fairwayArt(ride,p,g,i,k){
  trim(post,frame,0,.62,.87,.15,.55,.09)
  }
  deco.badge(g,0,1.77,0,.66)
- pennant(1.86,i?-1:1)
+ finial(1.86)
  }else{
  const width=w*.49
  trim(g,frame,0,0,0,width,1.94,.48)
@@ -15921,15 +16204,9 @@ function fairwayArt(ride,p,g,i,k){
  deco.badge(g,0,.01,.33,.51).rotation.x=PI/2
  }
  }else if(kind==='cradle'){
- if(!i)truss(4.86)
- const x=p.b.position.x-ride.x
- wheel(base,paint,x,4.86,0,.34,.54)
- wheel(base,edge,x,4.86,.315,.18,.1)
- for(let s of [-1,1])part(g,cyl,frame,s*.28,2.34,0,.058,3.05,.058)
- deco.ball(g,i%2?alt:paint,0,0,0,.96)
- for(let y of [-.26,0,.26])deco.band(g,y===0?frame:edge,y,y===0?.97:.93)
- puck(g,edge,.91,.44,.12)
- deco.badge(g,0,.97,0,.39)
+ if(!i)obstacleFrame(ride,4.86,0,k)
+ attachSuspension(ride,p,4.86,0,.96,k,true)
+ obstacleBall(g,.96,k)
  }else if(kind==='lock'){
  const center=i===parts.length-1,r=center?.84:.5
  puck(g,frame,0,r,center?2.36:1.88)
@@ -15970,8 +16247,386 @@ function fairwayArt(ride,p,g,i,k){
 'use strict';
 // Moving graphics use the same positions and angles as the Cannon bodies.
 const rideRing=new THREE.TorusGeometry(1,.048,7,32)
-const beachPanels=Array.from({length:8},(_,i)=>new THREE.SphereGeometry(1.26,6,16,i*Math.PI/4,Math.PI/4))
 const rubber=new THREE.SphereGeometry(1,20,12)
+const shardShape=new THREE.BufferGeometry()
+shardShape.setAttribute('position',new THREE.Float32BufferAttribute([-.52,-.43,0,.49,-.29,.034,-.13,.53,0],3))
+shardShape.computeVertexNormals()
+const shardMaterials=new Map()
+function shardFinish(color){
+ if(!shardMaterials.has(color))shardMaterials.set(color,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.27,metalness:.1}))
+ return shardMaterials.get(color)
+}
+function linkBar(parent,color,x,y,z,X,Y,Z,r){
+ const v=new T.Vector3(X-x,Y-y,Z-z)
+ const rod=part(parent,cyl,color,(x+X)*.5,(y+Y)*.5,(z+Z)*.5,r,v.length(),r)
+ rod.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())
+ return rod
+}
+// The frames borrow the map's construction materials and sit outside the racing lanes.
+function obstacleFrame(ride,y,z,kit){
+ const id=map.biome,finish=obstacleFinishes[id],q=ride.z+z,{x,w}=map.at(q)
+ const frame=group(ride.art,x-ride.x,0,z),span=w+.44
+ for(const side of roadSides){
+ const px=side*span
+ if(id===1||id===2||id===3||id===4||id===6){
+ const post=group(frame,px,0,0)
+ deco.puck(post,finish.body,y*.48,.223,y)
+ deco.puck(post,kit.frame,.13,.355,.27)
+ for(const h of id===3||id===6?[.76,.86,y-.48,y-.36]:[.6,y-.29])deco.puck(post,finish.trim,h,.244,.09)
+ if(id===6){
+ for(const [dx,dz] of [[-.17,.13],[.19,-.12],[.2,.22]])deco.ball(post,kit.paint,dx,.32,dz,.16,.053,.13)
+ }
+ if(id!==3&&id!==6)linkBar(frame,finish.body,px,y-.89,0,px-side*.84,y-.045,0,.097)
+ }else{
+ const postColor=id===0?finish.metal:id===5?kit.paint:0xb39b7c
+ deco.trim(frame,postColor,px,y*.5,0,.38,y,.52)
+ deco.trim(frame,kit.frame,px,.19,0,.69,.38,.77)
+ for(const h of [y-.27,y-1.09])deco.trim(frame,finish.trim,px,h,0,.51,.14,.63)
+ if(id===0)for(let i=0;i<3;i++)deco.trim(frame,i%2?kit.frame:finish.trim,px,.58+i*.225,.28,.3,.105,.052).rotation.z=.44
+ if(id===7)for(let i=1;i<5;i++)deco.trim(frame,finish.body,px,y*i/5,.268,.34,.058,.043)
+ }
+ }
+ const sakura=id===5,beam=sakura?kit.paint:id===0?finish.metal:finish.body
+ deco.trim(frame,beam,0,y+.045,0,2*span+.58,.34,.5)
+ if(sakura){
+ deco.trim(frame,kit.frame,0,y+.34,0,2*span+1.11,.16,.64)
+ for(const side of roadSides)deco.trim(frame,kit.frame,side*(span+.47),y+.38,0,.57,.17,.65).rotation.z=side*.16
+ }else{
+ deco.trim(frame,id===1?kit.edge:finish.trim,0,y+.239,0,2*span+.67,.08,.51)
+ }
+}
+const suspensionDown=new THREE.Vector3(0,-1,0),suspensionDirection=new THREE.Vector3()
+function attachSuspension(ride,p,y,z,r,kit,paired=false){
+ const x=paired?p.b.position.x:ride.x,finish=obstacleFinishes[map.biome]
+ const joint=group(ride.art,x-ride.x,y,z)
+ const hub=part(joint,cyl,finish.metal,0,0,0,.27,.54,.27)
+ hub.rotation.x=PI/2
+ const tether=group(joint)
+ const distance=Math.hypot(p.b.position.x-x,p.b.position.y-y,p.b.position.z-(ride.z+z))
+ const reach=distance-r*.79
+ const separation=paired?.234:0
+ for(const dx of paired?[-separation,separation]:[0]){
+ part(tether,cyl,finish.metal,dx,-reach*.51,0,paired?.047:.065,reach*1.04,paired?.047:.065)
+ for(let i=1;i<=5;i++){
+ const link=part(tether,rideRing,i%2?finish.trim:kit.frame,dx,-reach*i/6,0,paired?.080:.113,.16,.6)
+ link.rotation.y=i%2?.97:.1
+ }
+ }
+ deco.puck(tether,kit.frame,-reach,.17,.148)
+ p.suspension={tether,x,y,z:ride.z+z}
+ syncSuspension(p)
+}
+function syncSuspension(p){
+ const {tether,x,y,z}=p.suspension,b=p.b.position
+ suspensionDirection.set(b.x-x,b.y-y,b.z-z).normalize()
+ tether.quaternion.setFromUnitVectors(suspensionDown,suspensionDirection)
+}
+function obstacleBall(g,r,kit){
+ const id=map.biome,finish=obstacleFinishes[id]
+ deco.ball(g,finish.body,0,0,0,r)
+ if(id===3||id===5||id===6){
+ for(let j=0;j<5;j++){
+ const y=r*(j-2)*.269,rr=Math.sqrt(r*r-y*y)
+ deco.band(g,j===2?finish.trim:finish.metal,y,rr, .54)
+ }
+ }else{
+ for(const z of [-.47,.47]){
+ const radius=r*Math.sqrt(1-z*z)
+ part(g,rideRing,finish.trim,0,0,z*r,radius,radius,.81)
+ }
+ for(let i=0;i<6;i++){
+ const a=i*PI/3
+ deco.ball(g,finish.metal,.7*r*Math.cos(a),.7*r*Math.sin(a),r*.718,r*.066,r*.066,r*.043)
+ }
+ }
+ deco.puck(g,kit.frame,r*.94,r*.19,r*.13)
+ deco.puck(g,finish.trim,r*1.005,r*.103,r*.055)
+}
+
+function breakableDecoration(ride,kit){
+ const {x,z,art:base}=ride,finish=obstacleFinishes[map.biome]
+ if(ride.kind==='fuse'){
+ for(let i=1;i<ride.breaking.length;i++){
+ const a=ride.breaking[i-1].b.position,b=ride.breaking[i].b.position
+ linkBar(base,finish.deck,a.x-x,.052,a.z-z,b.x-x,.052,b.z-z,.116)
+ linkBar(base,finish.trim,a.x-x,.106,a.z-z,b.x-x,.106,b.z-z,.029)
+ }
+ }else if(ride.kind==='wrecking'){
+ obstacleFrame(ride,ride.pivot,.53,kit)
+ attachSuspension(ride,ride.ball,ride.pivot,.53,ride.ballRadius,kit)
+ ride.sensors=trackTripLight(z-4.45)
+ }
+}
+function breakableArt(ride,p,g,i,kit){
+ const finish=obstacleFinishes[map.biome]
+ if(p===ride.ball){obstacleBall(g,ride.ballRadius,kit);return}
+ const {role,width,height,size,r}=p,{frame,edge}=kit
+ const color=role==='pane'?finish.glass:role==='crate'?finish.body:role==='drum'?kit.paint:finish.trim
+ const shell=p.shell=group(g)
+ const at=p.b.position
+ if(role==='pane'){
+ const glass=part(shell,cube,color,0,0,0,width-.024,height,.137)
+ glass.material=obstacleGlass(map.biome);glass.castShadow=false
+ for(const side of roadSides){
+ deco.trim(shell,finish.metal,side*(width*.5-.07),0,0,.133,height,.2)
+ deco.trim(shell,finish.trim,0,side*(height*.5-.065),0,width,.124,.2)
+ const glare=part(shell,cube,edge,-width*.145,0,side*.074,.076,height*.8,.02)
+ glare.rotation.z=-.44;glare.castShadow=false
+ }
+ p.cracks=group(shell)
+ for(const side of roadSides)for(const [sx,sy,ex,ey] of [
+ [0,-.17,-.37,.27],[0,-.17,.32,.5],[0,-.17,.4,-.36],[0,-.17,-.19,-.82],
+ [-.37,.27,-.47,.67],[.32,.5,.22,.85],[.4,-.36,.5,-.69],[.32,.5,.49,.59]
+ ])linkBar(p.cracks,edge,sx*width,sy,side*.087,ex*width,ey,side*.087,.018)
+ p.cracks.visible=false
+ box(frame,at.x,.022,at.z,width+.19,.044,.48)
+ }else if(role==='crate'){
+ deco.trim(shell,finish.deck,0,0,0,size,size,size)
+ for(let plank=-1;plank<=1;plank++){
+ const shade=plank===0?color:finish.metal
+ for(const side of roadSides){
+ deco.trim(shell,shade,plank*size*.29,0,side*.482*size,size*.275,size*.86,.058)
+ deco.trim(shell,shade,side*.482*size,0,plank*size*.29,.058,size*.86,size*.275)
+ }
+ deco.trim(shell,shade,0,size*.482,plank*size*.29,size*.86,.058,size*.278)
+ }
+ for(const side of roadSides){
+ deco.trim(shell,frame,0,0,side*size*.515,.16,size*1.12,.071).rotation.z=side*.79
+ deco.trim(shell,finish.trim,0,0,side*size*.554,.067,size*1.1,.033).rotation.z=side*.79
+ for(const y of [-.37,.37])deco.trim(shell,finish.deck,0,y*size,side*size*.517,size*.96,.117,.072)
+ }
+ if(!p.tier)box(frame,at.x,.026,at.z,size*1.18,.052,size*1.19)
+ }else if(role==='drum'){
+ deco.puck(shell,frame,0,r,1.31)
+ deco.puck(shell,color,0,r*1.015,.97)
+ for(const y of [-.48,.21,.53])deco.puck(shell,y<0?frame:finish.trim,y,r*1.025,.108)
+ p.lamp=deco.puck(shell,finish.live,.665,r*.49,.14)
+ for(let j=0;j<4;j++){
+ const a=j*PI*.5
+ const stripe=deco.trim(shell,kit.alt,Math.sin(a)*r,-.125,Math.cos(a)*r,.18,.53,.06)
+ stripe.rotation.set(0,a,.42)
+ }
+ p.ring=part(g,rideRing,finish.trim,0,-.555,0)
+ p.ring.rotation.x=PI/2;p.ring.visible=false
+ p.ring.castShadow=false
+ disc(frame,at.x,.029,at.z,r*1.26,.058)
+ }else{
+ deco.trim(shell,frame,0,0,0,width,height,.36)
+ deco.trim(shell,color,0,.035,0,width-.11,height-.133,.389)
+ for(const s of roadSides){
+ deco.trim(shell,kit.alt,0,-.12,s*.217,.21,1.65,.043).rotation.z=.62
+ deco.trim(shell,edge,0,.16,s*.229,.15,1.65,.041).rotation.z=.62
+ for(const side of roadSides)deco.ball(shell,frame,side*width*.38,.7,s*.216,.065,.065,.036)
+ }
+ box(frame,at.x,.023,at.z,width-.07,.046,.53)
+ }
+ const random=rng(map.seed^Math.floor(ride.z*200+i*831))
+ p.fragments=Array.from({length:role==='pane'?11:8},(_,j)=>{
+ const glass=role==='pane',color2=glass?color:j%3?color:edge
+ const mesh=part(root,glass?shardShape:cube,color2,0,0,0)
+ if(glass)mesh.material=shardFinish([finish.glass,edge,finish.trim][j%3])
+ mesh.visible=false
+ mesh.castShadow=false
+ const sx=glass?.18+random()*.29:role==='crate'?.34+random()*.4:.23+random()*.26
+ return {mesh,sx,sy:(glass?.64:.3)*sx+random()*.06,sz:glass?1:.09+random()*.15,
+ x:(random()-.5)*(width??size??1),y:(random()-.5)*(height??size??1)*.84,
+ vx:(random()-.5)*(glass?8:6),vy:1.75+random()*3.8,vz:1.1+random()*4.6,
+ spin:(random()-.5)*16}
+ })
+}
+function syncBreakable(ride){
+ const time=sim.time,near=Math.abs(camZ-ride.z)<22
+ const pitches={pane:1240,crate:168,drum:117,gate:255}
+ const finish=obstacleFinishes[map.biome]
+ if(ride.sensors){
+ const color=ride.brokenCount===ride.breaking.length?finish.idle:ride.swingAt<Infinity?finish.live:finish.trim
+ for(const lamp of ride.sensors)lamp.material=roadSignal(color)
+ }
+ for(const p of ride.breaking){
+ const broken=p.brokenAt!==Infinity,elapsed=time-p.brokenAt
+ p.shell.visible=!broken
+ if(p.cracks){
+ p.cracks.visible=!broken&&p.crackedAt!==Infinity
+ if(p.cracks.visible&&p.crackHeard!==p.crackedAt){
+ if(near&&time-p.crackedAt<.23)raceAudio.ping(890,.09)
+ p.crackHeard=p.crackedAt
+ }
+ }
+ if(p.lamp&&p.due!==Infinity&&!broken)p.lamp.material=roadSignal(finish.live)
+ if(p.ring){
+ p.ring.visible=broken&&elapsed<.39
+ if(p.ring.visible){
+ const radius=p.r+4.4*elapsed
+ p.ring.scale.set(radius,radius,Math.max(.25,1.6*(1-elapsed/.39)))
+ }
+ }
+ if(!broken||p.debrisHidden)continue
+ if(elapsed>2.65){
+ for(const f of p.fragments)f.mesh.visible=false
+ p.debrisHidden=true
+ continue
+ }
+ if(p.breakHeard!==p.brokenAt){
+ if(near&&elapsed<.23)raceAudio.breakSound(p.role,pitches[p.role])
+ p.breakHeard=p.brokenAt
+ }
+ const origin=p.debrisAt
+ for(const f of p.fragments){
+ const startY=Math.max(.08,origin.y+f.y)
+ const land=(f.vy+Math.sqrt(f.vy*f.vy+36*startY))/18
+ const t=Math.min(land,elapsed)
+ const scale=clamp(1-(elapsed-land-.45)/.72,0,1)
+ const m=f.mesh
+ m.visible=scale>.01
+ if(!m.visible)continue
+ m.position.set(origin.x+f.x+f.vx*t,Math.max(.063,startY+f.vy*t-9*t*t),origin.z+f.vz*t)
+ m.rotation.set(f.spin*t,f.spin*t*.72,f.x*4+f.spin*t*.31)
+ m.scale.set(f.sx*scale,f.sy*scale,f.sz*scale)
+ }
+ }
+}
+
+function buildFerrisWheel(ride,kit){
+ const {ferris:w,art:base}=ride
+ const finish=obstacleFinishes[map.biome],dx=w.x-ride.x,r=w.radius
+ const hub=group(base,dx,w.hubY,0),rimX=w.width*.5+.14
+ w.rotor=group(hub)
+ const shaft=part(hub,cyl,finish.metal,0,0,0,.172,2*rimX+.58,.172)
+ shaft.rotation.z=PI/2
+ for(const side of roadSides){
+ const x=side*rimX
+ const hoop=part(w.rotor,rideRing,finish.metal,x,0,0,r,r,1.66)
+ hoop.rotation.y=PI/2
+ const inner=part(w.rotor,rideRing,finish.trim,x+side*.048,0,0,r-.16,r-.16,1.08)
+ inner.rotation.y=PI/2
+ const bearing=part(hub,cyl,kit.frame,x+side*.16,0,0,.35,.37,.35)
+ bearing.rotation.z=PI/2
+ const cap=part(hub,cyl,finish.trim,x+side*.37,0,0,.206,.12,.206)
+ cap.rotation.z=PI/2
+ for(let i=0;i<ferrisCount;i++){
+ const a=i*2*PI/ferrisCount,y=-r*Math.cos(a),z=-r*Math.sin(a)
+ linkBar(w.rotor,finish.body,x,0,0,x,y,z,.082)
+ const joint=part(w.rotor,cyl,kit.edge,x,y,z,.165,.20,.165)
+ joint.rotation.z=PI/2
+ }
+ for(const d of [-2.26,2.26]){
+ const p=map.at(ride.z+d),fx=p.x+side*(p.w+.25)-ride.x
+ deco.trim(base,finish.deck,fx,.19,d,.59,.38,.84)
+ linkBar(base,kit.frame,fx,.36,d,dx+x+side*.21,w.hubY,0,.185)
+ linkBar(base,finish.trim,fx+side*.19,.39,d,dx+x+side*.39,w.hubY-.11,0,.05)
+ }
+ }
+ for(const [i,gondola] of w.gondolas.entries()){
+ const g=gondola.view=group(base,dx,0,0),color=i%2?kit.alt:kit.paint
+ // Each car hangs from the rim and keeps its floor horizontal as the wheel turns.
+ deco.trim(g,finish.deck,0,-.076,0,w.width,.189,1.5)
+ deco.trim(g,finish.body,0,.016,0,w.width-.12,.039,1.36)
+ for(const side of roadSides){
+ const gx=side*(w.width*.5-.09)
+ deco.trim(g,color,gx,.248,0,.185,.493,1.43)
+ linkBar(g,finish.metal,gx,.33,-.57,side*rimX,w.hanger,0,.054)
+ linkBar(g,finish.metal,gx,.33,.57,side*rimX,w.hanger,0,.054)
+ deco.ball(g,finish.trim,gx,.524,0,.105)
+ deco.trim(g,color,0,.076,side*.671,w.width-.27,.101,.102)
+ }
+ for(const x of w.seats){
+ const offset=x-w.x
+ deco.trim(g,finish.trim,offset,.043,-.55,.62,.027,.077)
+ deco.trim(g,kit.frame,offset,.042,0,.053,.025,.69)
+ }
+ }
+ for(const z of [-2.13,2.85]){
+ const p=map.at(w.z+z)
+ box(finish.deck,p.x,.03,w.z+z,p.w*1.89,.06,.38)
+ for(const side of roadSides){
+ const x=p.x+side*(p.w-.47)
+ disc(kit.frame,x,.117,w.z+z,.172,.24)
+ disc(z<0?finish.trim:finish.live,x,.256,w.z+z,.125,.082)
+ }
+ }
+}
+function syncFerrisWheel(ride,time){
+ const w=ride.ferris
+ w.rotor.rotation.x=ferrisAngle(w,0,time)
+ for(const [i,gondola] of w.gondolas.entries()){
+ const pose=ferrisPose(w,ferrisAngle(w,i,time))
+ gondola.view.position.y=pose.y
+ gondola.view.position.z=pose.z-ride.z
+ }
+}
+
+const scoopLinkAxis=new THREE.Vector3(0,1,0),scoopLinkDirection=new THREE.Vector3()
+function buildScoopArt(ride,kit){
+ const finish=obstacleFinishes[map.biome]
+ for(const unit of ride.scoops){
+ const {x,y,z,width,type}=unit,launch=type==='catapult',ferry=type==='ferry'
+ const view=unit.view=group(root),connections=unit.connections=[]
+ const rim=type==='hoist'?kit.paint:kit.alt
+ deco.trim(view,finish.deck,0,-.076,0,width,.19,1.96)
+ deco.trim(view,finish.body,0,.01,0,width-.11,.048,1.79)
+ for(const dz of [-.83,.82])deco.trim(view,rim,0,.097,dz,width-.10,.14,.12)
+ for(const s of roadSides){
+ const px=s*(width*.5-.092)
+ deco.trim(view,rim,px,.27,0,.187,.48,1.87)
+ deco.trim(view,finish.trim,px,.536,0,.115,.083,1.68)
+ }
+ for(const sx of unit.seats){
+ deco.trim(view,finish.metal,sx,.044,0,.20,.033,1.39)
+ for(const dz of [-.56,.56])deco.trim(view,finish.trim,sx,.06,dz,.37,.036,.087)
+ }
+ if(!launch)obstacleFrame(ride,y+(ferry?3.48:3.98),0,kit)
+ for(const side of roadSides){
+ const local=side*(width*.5-.09)
+ const pivotX=x+local+(launch?side*.225:unit.slide*.5)
+ const pivotY=y+(launch?.53:ferry?3.49:3.99),pivotZ=z+(launch?.60:0)
+ if(launch){
+ const stand=group(root,pivotX,y,pivotZ)
+ deco.puck(stand,finish.deck,.12,.32,.24)
+ deco.puck(stand,finish.metal,.37,.20,.41)
+ for(let i=0;i<5;i++)deco.band(stand,i%2?finish.trim:kit.frame,.21+i*.067,.177,.48)
+ if(ride.kind==='keys')deco.ball(stand,rim,0,.70,0,.174,.222,.174)
+ }else{
+ const pulley=part(root,cyl,finish.metal,pivotX,pivotY,pivotZ,.253,.34,.253)
+ pulley.rotation.z=PI/2
+ }
+ const light=deco.ball(root,finish.trim,pivotX,pivotY+.194,pivotZ+.215,.10,.10,.10)
+ const rod=part(root,cyl,finish.metal,0,0,0,launch?.086:.055,1,launch?.086:.055)
+ connections.push({pivotX,pivotY,pivotZ,local,light,rod})
+ }
+ }
+}
+function syncScoopArt(ride,time){
+ const finish=obstacleFinishes[map.biome]
+ for(const unit of ride.scoops){
+ const p=scoopPose(unit,time)
+ unit.view.position.set(p.x,p.y,p.z);unit.view.rotation.x=p.angle
+ const active=time-unit.started<unit.duration
+ for(const {pivotX,pivotY,pivotZ,local,light,rod} of unit.connections){
+ const x=p.x+local,y=p.y+.33*Math.cos(p.angle),z=p.z+.33*Math.sin(p.angle)
+ scoopLinkDirection.set(x-pivotX,y-pivotY,z-pivotZ)
+ rod.position.set((x+pivotX)*.5,(y+pivotY)*.5,(z+pivotZ)*.5)
+ rod.scale.y=scoopLinkDirection.length()
+ rod.quaternion.setFromUnitVectors(scoopLinkAxis,scoopLinkDirection.normalize())
+ light.material=roadSignal(active?finish.live:finish.trim)
+ }
+ }
+ if(time-(ride.flash??-10)<.16&&ride.sounded!==ride.flash){
+ if(Math.abs(camZ-ride.z)<16)raceAudio.ping(ride.kind==='keys'?660:ride.kind==='ferry'?482:390,.23)
+ ride.sounded=ride.flash
+ }
+}
+function trackTripLight(z){
+ const finish=obstacleFinishes[map.biome],k=kits[map.biome],{x,w}=map.at(z),y=map.heightAt(z)
+ const lights=[]
+ for(const side of roadSides){
+ const anchor=group(root,x+side*(w-.31),y,z)
+ deco.puck(anchor,k.frame,.104,.18,.208)
+ deco.puck(anchor,finish.metal,.292,.106,.251)
+ lights.push(deco.ball(anchor,finish.trim,0,.435,0,.115))
+ }
+ return lights
+}
+
 function attractions(){
  const kit=kits[map.biome],{paint,edge,frame:ink,alt}=kit
  const rose=alt,sky=paint,purple=paint,yellow=edge,orange=paint
@@ -15986,9 +16641,11 @@ function attractions(){
  for(let ride of map.rides){
  let {kind:k,x,z,w,parts,sign}=ride
  ride.art=group(root,x,0,z);let base=ride.art
+ if(k in breakables)breakableDecoration(ride,kit)
  for(let [i,p] of parts.entries()){
  let g=p.view=group(root)
- if(k in spectacles)spectacleArt(ride,p,g,i,kit)
+ if(k in breakables)breakableArt(ride,p,g,i,kit)
+ else if(k in spectacles)spectacleArt(ride,p,g,i,kit)
  else if(k in fairways)fairwayArt(ride,p,g,i,kit)
  else if(k==='drumswing'){
  let len=w*.48
@@ -16021,49 +16678,16 @@ function attractions(){
  deco.badge(base,0,.09,0,.64)
  }
  }else if(k==='pendulum'){
- if(map.biome===0){
- deco.ball(g,ink,0,0,0,1.02)
- ring(g,paint,0,0,0,1.018)
- for(let j=0;j<8;j++)ball(g,white,.88*Math.sin(j*PI/4),.43,.88*Math.cos(j*PI/4),.082)
- deco.badge(g,0,.91,0,.49)
- }else{
- let bob=deco.motif(g,0,-.965,0,1.02,1.88)
- bob.rotation.x=.22
- }
- p.chain=group(base,0,4.77,0)
- for(let j=0;j<9;j++){
- let link=part(p.chain,rideRing,j%2?edge:ink,0,-.18-j*.324,0,.141,.217,.59)
- link.rotation.y=j%2?1.12:-.24
- }
- for(let side of [-1,1]){
- let sx=side*(w+.15)
- deco.trim(base,ink,sx,2.35,0,.34,4.7,.42)
- for(let yy of [1.32,4.31])deco.trim(base,paint,sx,yy,0,.52,.56,.58)
- deco.badge(base,sx,4.88,0,.39)
- }
- deco.trim(base,ink,0,4.77,0,2*w+.42,.21,.23)
- deco.trim(base,edge,0,4.89,0,2*w,.05,.101)
- part(base,cyl,paint,0,4.77,0,.314,.54,.314).rotation.x=PI/2
- part(base,cyl,edge,0,4.77,.283,.174,.07,.174).rotation.x=PI/2
+ obstacleFrame(ride,4.77,0,kit)
+ attachSuspension(ride,p,4.77,0,1.02,kit)
+ obstacleBall(g,1.02,kit)
  }else if(k==='beach'){
- beachPanels.forEach((geo,n)=>part(g,geo,n%2?white:palette[(n/2+i)%4],0,0,0))
- for(let s of [-1,1])deco.badge(g,0,s*1.225,0,.38).rotation.x=s===1?0:PI
- }else if(k==='wheel'){
- deco.trim(g,i%2?sky:rose,0,0,0,w*.97,.57,.53)
- deco.trim(g,ink,0,.21,.24,w*.88,.09,.09)
- for(let j of [-1,1])deco.trim(g,edge,j*w*.31,0,0,.14,.587,.55)
- for(let s of [-1,1])part(g,cube,white,s*w*.37,0,0,.31,.59,.56)
- if(!i){
- axle(base,ink,0,2.24,0,.145,w*1.12)
- for(let s of [-1,1]){
- part(base,cube,ink,s*w*.535,1.1,0,.18,2.2,.23)
- let side=group(base,s*w*.5,2.24,0)
- let rim=part(side,rideRing,yellow,0,0,0,1.96,1.96,1.96)
- rim.rotation.y=PI/2
- axle(side,orange,0,0,0,.37,.45)
- deco.badge(side,s*.264,0,0,.41).rotation.z=-s*PI/2
- }}
- for(let s of [-1,1])part(g,cube,yellow,s*w*.49,-.97,0,.13,1.94,.12)
+ obstacleBall(g,1.26,kit)
+ const {x:cx,z:cz}=p.b.position,finish=obstacleFinishes[map.biome]
+ disc(finish.deck,cx,.024,cz,1.47,.043)
+ disc(finish.trim,cx,.049,cz,1.355,.018)
+ disc(finish.body,cx,.069,cz,1.276,.025)
+ deco.badge(base,cx-x,.096,cz-z,.43)
  }else if(k==='jaws'){
  let side=i?1:-1
  p.side=side
@@ -16084,7 +16708,7 @@ function attractions(){
  let color=i?rose:sky
  deco.trim(g,color,0,-.03,0,2.1,.58,1.06)
  deco.trim(g,ink,0,-.256,0,2.125,.135,1.08)
- deco.trim(g,0x243953,0,.37,0,1.29,.418,1.01)
+ deco.trim(g,obstacleFinishes[map.biome].glass,0,.37,0,1.29,.418,1.01)
  deco.trim(g,color,0,.58,0,.91,.137,1.04)
  deco.badge(g,0,.684,0,.346)
  for(let j of [-1,1])deco.trim(g,edge,j*.81,.264,0,.389,.036,.23)
@@ -16104,7 +16728,7 @@ function attractions(){
  for(let j=-4;j<=4;j++)box(map.biome===0?white:ink,x+j*w*.204,.051,z,.62,.028,.138)
  }
  }else if(k==='bowling'){
- part(g,deco.pin,white)
+ part(g,deco.pin,obstacleFinishes[map.biome].trim,0,0,0)
  for(let j of [0,.126])part(g,cyl,paint,0,.17+j,0,.218,.088,.218)
  part(g,cyl,edge,0,-.661,0,.381,.08,.381)
  }else if(k==='flipper'){
@@ -16115,21 +16739,11 @@ function attractions(){
  deco.badge(g,side*w*.235,.526,0,.288)
  }
  }
- if(k==='charge')chargeArt(ride,kit)
+ if(ride.scoops)buildScoopArt(ride,kit)
+ else if(k==='wheel')buildFerrisWheel(ride,kit)
+ else if(k==='charge')chargeArt(ride,kit)
  else if(k==='cyclone')cycloneArt(ride,kit)
- else if(k==='trampoline'){
- for(let j of [-1,1]){
- let cx=x+j*w*.37,r=w*.32
- disc(ink,cx,.07,z,r,.14);disc(alt,cx,.149,z,r*.95,.03)
- ring(base,edge,cx-x,.172,0,r*.943)
- ring(base,white,cx-x,.17,0,r*.78)
- deco.badge(base,cx-x,.202,0,r*.351)
- for(let i=0;i<12;i++){
- let ang=i*PI/6
- box(ink,cx+r*.89*Math.cos(ang),.18,z+r*.89*Math.sin(ang),.16,.03,.16)
- }
- }
- }else if(k==='whirl'){
+ else if(k==='whirl'){
  disc(ink,x,.028,z,3.77,.061);ring(base,paint,0,.084,0,3.62)
  let spiral=ride.spiral=group(base)
  for(let j=0;j<3;j++){
@@ -16157,32 +16771,23 @@ function attractions(){
  deco.badge(pole,0,1.21,0,.53)
  }
  }
- roadMark('speed',x,.068,z,1.7)
  }else if(k==='magnet'){
  ride.poles=[]
  for(let s of [-1,1]){
  let cx=s*(w-.58)
  for(let side of [-1,1]){
- deco.trim(base,s<0?0xe42f48:0x187cd1,cx,1.13,side*.76,1.22,.75,.66)
+ deco.trim(base,s<0?alt:paint,cx,1.13,side*.76,1.22,.75,.66)
  part(base,cube,white,cx-s*.68,1.13,side*.76,.34,.79,.69)
  }
- deco.trim(base,s<0?0xe42f48:0x187cd1,cx+s*.64,1.13,0,.55,.75,2.18)
+ deco.trim(base,s<0?alt:paint,cx+s*.64,1.13,0,.55,.75,2.18)
  deco.badge(base,cx+s*.63,1.553,0,.349)
  part(base,cyl,ink,cx,.49,0,.39,.91,.39)
  let trails=group(base)
- for(let j=0;j<3;j++)for(let dir of [-1,1])part(trails,cube,s<0?0xe42f48:0x187cd1,s*(1.16+j*.86),.083,dir*.285,.18,.045,.94).rotation.y=dir*s*.8
+ for(let j=0;j<3;j++)for(let dir of [-1,1])part(trails,cube,s<0?alt:paint,s*(1.16+j*.86),.083,dir*.285,.18,.045,.94).rotation.y=dir*s*.8
  ride.poles.push(trails)
  }
  }else if(k==='conveyor'){
- for(let i=-4;i<=4;i++){
- let a=map.at(z+i),width=a.w-1.08
- for(let side of [-1,1]){
- let cx=a.x+side*width*.5,fast=side===sign
- box(ink,cx,.028,z+i,width-.06,.063,1)
- box(fast?paint:alt,cx,.068,z+i,width-.32,.052,.928)
- for(let j of [-1,1])box(edge,cx+j*(width*.5-.25),.093,z+i,.089,.03,.53)
- if(i%3===0)roadMark(fast?'speed':'slow',cx,.115,z+i,1.04)
- }}
+ ride.beltArt=buildBeltArt(z-4.4,z+4.4)
  }
  }
 }
@@ -16217,7 +16822,15 @@ function syncRides(){
  p.view.position.x=ride.x+p.side*(tip+width*.5)
  p.view.scale.x=width/(ride.w*1.25)
  }
- if(p.chain)p.chain.rotation.z=Math.atan2(p.b.position.x-ride.x,4.77-p.b.position.y)
+ if(p.suspension)syncSuspension(p)
+ }
+ if(ride.kind in breakables)syncBreakable(ride)
+ if(ride.ferris)syncFerrisWheel(ride,sim.time)
+ if(ride.scoops)syncScoopArt(ride,sim.time)
+ if(ride.beltArt)syncBeltArt(ride.beltArt,ride.sign,sim.time)
+ if(ride.tripLights){
+ const f=obstacleFinishes[map.biome],color=sim.time-(ride.flash??-10)<.4?f.live:f.trim
+ for(const light of ride.tripLights)light.material=roadSignal(color)
  }
  if(ride.coils)syncCharge(ride)
  if(ride.rotor){
@@ -16245,7 +16858,7 @@ function syncRides(){
 function spectacleArt(ride,p,g,i,kit){
  const {kind,art:base,radius}=ride,{paint,alt,edge,frame}=kit
  const {trim,ball,puck,badge}=deco
- const gold=0xffce39,red=0xf63848
+ const finish=obstacleFinishes[map.biome],gold=finish.trim,red=kit.alt
  const body=i%2?alt:paint
  if(kind==='domino'){
  const shell=[paint,alt,edge][Math.floor(i/4)]
@@ -16260,13 +16873,6 @@ function spectacleArt(ride,p,g,i,kit){
  ball(g,pip,u*.43,y*.52+u*.22,0,.135,.135,.23)
  }
  }
- }else if(kind==='keys'){
- const width=ride.keyWidth
- trim(g,frame,0,0,0,width-.05,1.32,2.3)
- trim(g,i%2?frame:white,0,.57,0,width-.12,.21,2.16)
- trim(g,[red,0xff842d,gold,0x24cd76,0x1bbdeb,0x596cf5,0xd466fc][i],0,.69,-.8,width-.2,.07,.45)
- trim(g,paint,0,.25,0,width-.13,.31,2.32)
- p.pitch=[262,294,330,349,392,440,494][i]
  }else if(kind==='relay'){
  const width=ride.w*.89
  trim(g,frame,0,0,0,width,2.3,.77)
@@ -16277,8 +16883,7 @@ function spectacleArt(ride,p,g,i,kit){
  p.light=ball(g,white,0,0,.46,.32,.32,.1)
  p.indicator=trim(g,white,0,1.16,0,width*.92,.094,.36)
  if(!i){
- const sensor=map.at(ride.z-2.6)
- for(let j=-1;j<2;j++)trim(base,j===0?paint:edge,sensor.x-ride.x,.047,-2.6+j*.21,sensor.w*1.75,.084,.14)
+ ride.tripLights=trackTripLight(ride.z-2.6)
  for(let j of [-1,0,1]){
  const column=group(base,j*ride.w*.97,0,.8)
  puck(column,frame,2.11,.26,4.22)
@@ -16287,6 +16892,14 @@ function spectacleArt(ride,p,g,i,kit){
  }
  }
  }else if(kind==='helix'){
+ if(i===0||i===6){
+ const side=i===0?-1:1
+ for(const n of [i,i+5]){
+ const z=ride.parts[n].b.position.z,a=map.at(z),x=a.x+side*a.w*.46-ride.x
+ trim(base,finish.deck,x,.12,z-ride.z,.49,.24,.63)
+ trim(base,finish.metal,x,.98,z-ride.z,.24,1.88,.28)
+ }
+ }
  ball(g,body,0,0,0,.77)
  for(const j of [-1,1])part(g,rideRing,edge,0,0,j*.22,.743,.743,1.25)
  trim(g,frame,0,1.07,0,.24,.82,.24)
@@ -16321,7 +16934,7 @@ function spectacleArt(ride,p,g,i,kit){
  trim(g,frame,side*.59,0,0,.46,1.72,2.02)
  trim(g,edge,side*.4,0,0,.22,1.82,2.08)
  for(let j=-1;j<=1;j++)ball(g,red,-side*.46,.24,j*.57,.49,.69,.41)
- ball(g,0xcf253e,side*.06,-.22,.92,.49,.48,.35)
+ ball(g,finish.body,side*.06,-.22,.92,.49,.48,.35)
  badge(g,0,.941,0,.38)
  p.spring=group(root,p.mount,.94,p.b.position.z)
  for(let j=0;j<2;j++){
@@ -16388,7 +17001,8 @@ function cycloneArt(ride,kit){
 function syncSpectacle(ride,p){
  const age=sim.time-(p.struck??-10)
  if(p.light){
- const signal=material(p.b.position.y>2.31?0x51ff94:0xff312e)
+ const finish=obstacleFinishes[map.biome]
+ const signal=roadSignal(p.b.position.y>2.31?finish.live:finish.idle)
  p.indicator.material=p.light.material=signal
  }
  if(p.bricks){
@@ -16413,7 +17027,7 @@ function syncSpectacle(ride,p){
  p.wave.scale.set(radius,radius,2.6*(1-age/.32))
  if(p.sounded!==p.struck&&Math.abs(camZ-ride.z)<16){
  p.sounded=p.struck
- raceAudio.ping(p.pitch??(p.bonus?1080:ride.kind==='punch'?155:ride.kind==='smash'?342:690),p.pitch?.38:.14)
+ raceAudio.ping(p.bonus?1080:ride.kind==='punch'?155:ride.kind==='smash'?342:690,.14)
  }
  }
 }
@@ -16430,9 +17044,9 @@ function chargeArt(ride,kit){
  deco.puck(post,edge,2.42,.51,.19)
  coil.lights.push(deco.ball(post,edge,0,2.84,0,.48))
  }
- deco.trim(gate,frame,0,.027,0,w*1.91,.052,1.16)
- for(const j of [-1,1])deco.trim(gate,edge,0,.069,j*.48,w*1.9,.05,.08)
- for(let j=-4;j<=4;j++)coil.lights.push(deco.trim(gate,paint,j*w*.19,.074,0,w*.15,.065,.63))
+ for(const s of roadSides)for(let j=0;j<3;j++){
+ coil.lights.push(deco.ball(gate,paint,s*(w-.24),.83+j*.47,.45,.095))
+ }
  coil.arch=part(gate,rideRing,edge,0,0,0,w-.2,3.55,1.5)
  ride.coils.push(coil)
  }
@@ -16442,7 +17056,8 @@ function syncCharge(ride){
  const burst=age<.52&&!level
  ride.coils.forEach(({arch,lights},i)=>{
  const bright=burst||i<level
- const color=material(bright?(burst?0xf9ffb5:0x42ffe2):0x366680)
+ const finish=obstacleFinishes[map.biome]
+ const color=roadSignal(bright?(burst?finish.live:finish.trim):finish.idle)
  for(const light of lights)light.material=color
  arch.material=color
  arch.scale.z=burst?3.5:bright?1.9:1
@@ -16647,37 +17262,41 @@ function roadMaterial(id){
  return roadFinish
 }
 
-// Road paint uses the same silhouettes at every scale. Local +Z points down-course.
-const roadMarks=(()=>{
- function stencil(...paths){
- const shapes=paths.map(points=>{
- const path=new THREE.Shape()
- points.forEach(([x,z],i)=>i?path.lineTo(x,-z):path.moveTo(x,-z))
- path.closePath()
- return path
- })
- return new THREE.ShapeGeometry(shapes).rotateX(-Math.PI/2)
+const padEffects={
+ dash:{title:'Speed boost',detail:'Added forward speed'},
+ sling:{title:'Slingshot',detail:'Pulled the marble in and launched it forward'}
+}
+const floorPadLights=[]
+function floorPowerPad(pad){
+ const kit=kits[map.biome],finish=obstacleFinishes[map.biome]
+ const {x,z,w}=pad,base=group(root,x,map.heightAt(z),z),lights=[]
+ for(const s of [-1,0,1]){
+ const px=s*w*.33,runner=w*.23
+ deco.trim(base,finish.deck,px,.052,0,runner,.107,3.3)
+ for(let row=0;row<8;row++){
+ const z=-1.31+row*.375
+ deco.trim(base,row%2?finish.body:finish.metal,px,.102,z,runner-.15,.055,.27)
+ if(s)lights.push(deco.trim(base,finish.trim,px+s*(runner*.5-.13),.139,z,.158,.037,.20))
  }
- const tip=z=>[[-.67,z-.38],[0,z],[.67,z-.38],[.67,z-.09],[0,z+.31],[-.67,z-.09]]
- const bar=z=>[[-.48,z],[.48,z],[.48,z+.13],[-.48,z+.13]]
- return {
- speed:stencil(tip(.34),tip(-.24)),
- jump:stencil([[-.7,.07],[0,.77],[.7,.07],[.23,.07],[.23,-.33],[-.23,-.33],[-.23,.07]],bar(-.61),bar(-.84)),
- slow:stencil(bar(-.38),bar(-.07),bar(.24)),
- split:stencil(...[-1,1].map(s=>[
- [.08,-.85],[.35,-.85],[.35,-.4],[1.3,.24],[1.3,-.08],[1.9,.8],[.84,.77],[1.12,.47],[.08,-.25]
- ].map(([x,z])=>[s*x,z]))),
- turn:stencil(tip(0))
  }
-})()
-function roadMark(kind,x,y,z,size,angle=0){
- const k=kits[map.biome],geo=roadMarks[kind]
- // Offset the silhouette evenly so the outline follows bends and arrow tips.
- for(let i=0;i<8;i++){
- const a=i*Math.PI/4,d=.053*size
- batch(geo,k.frame,x+d*Math.cos(a),y,z+d*Math.sin(a),size,1,size,angle)
+ pad.floorLight={lights,at:-Infinity}
+ floorPadLights.push(pad.floorLight)
+}
+function updateFloorPadLights(time){
+ const finish=obstacleFinishes[map.biome],frame=Math.floor(time*15)
+ for(const p of floorPadLights){
+ const active=time-p.at<.33
+ for(const [i,light] of p.lights.entries()){
+ const bright=(i%8-frame%8+8)%8<(active?4:2)
+ light.material=roadSignal(bright?finish.live:finish.trim)
  }
- batch(geo,k.edge,x,y+.012,z,size,1,size,angle)
+ }
+}
+function noteFloorPickup(racer,pad,time){
+ const effect=padEffects[pad.kind]
+ if(!effect)return
+ racer.floorCue={...effect,until:time+1.5}
+ if(pad.floorLight)pad.floorLight.at=time
 }
 
 </script><script>
@@ -16693,6 +17312,29 @@ const kits=[
  {frame:0x283e34,paint:0x578553,edge:0xf4ee98,alt:0xce695c,spark:0xe6ff72},
  {frame:0x203a43,paint:0x277973,edge:0xffda84,alt:0x99394a,spark:0xffe6ac}
 ]
+// Fixture colors pair with the road surface in each district.
+const obstacleFinishes=[
+ {body:0x4e575c,deck:0x373d40,trim:0xc2a251,metal:0x707b7e,live:0xffd485,idle:0x71664e,glass:0xb6bbb4,water:0x45666d},
+ {body:0x698394,deck:0x92acb9,trim:0xe9f3f1,metal:0x9eaeb1,live:0xf0f6dd,idle:0x6a818c,glass:0xb7d3dd,water:0x5e9fb7},
+ {body:0x8c5638,deck:0x754b32,trim:0xd9aa68,metal:0x99713e,live:0xffd49a,idle:0x947756,glass:0xd3ba91,water:0x516e4d},
+ {body:0x9a704a,deck:0xa58359,trim:0xe2cca0,metal:0x76897e,live:0xffe7ac,idle:0x738a7b,glass:0x9ac4b2,water:0x488b7d},
+ {body:0x925439,deck:0x8b523c,trim:0xdbad76,metal:0x785956,live:0xffc984,idle:0x957760,glass:0xdcb18a,water:0x7d7a57},
+ {body:0x984448,deck:0x65535a,trim:0xeac4bb,metal:0x54454c,live:0xffd2ce,idle:0x90676d,glass:0xd6acaf,water:0x718c75},
+ {body:0x66543a,deck:0x543d2f,trim:0xc0ad72,metal:0x5b6b48,live:0xe1dc91,idle:0x727047,glass:0xa3aa74,water:0x647447},
+ {body:0x786656,deck:0x645952,trim:0xcbb377,metal:0x4d786e,live:0xfde5aa,idle:0x8a855d,glass:0xb5bca3,water:0x5a817d}
+]
+const glassFinishes=new Map()
+function obstacleGlass(id,tube=false){
+ const key=id*2+Number(tube)
+ if(!glassFinishes.has(key)){
+ glassFinishes.set(key,new T.MeshPhongMaterial({
+ color:obstacleFinishes[id].glass,transparent:true,opacity:tube?.18:.62,
+ depthWrite:false,side:T.DoubleSide,shininess:62
+ }))
+ }
+ return glassFinishes.get(key)
+}
+
 const deco=(()=>{
  const T=THREE
  const globe=new T.SphereGeometry(1,18,12),ring=new T.TorusGeometry(1,.073,7,28)
@@ -16949,10 +17591,6 @@ function obstacleModels(){
  spinners.push({g,p});deco.paddle(g,l,1.06,.45,p.spin?k.paint:k.alt)
  }else{
  deco.paddle(g,l,1.08,.45,p.kind==='island'?k.paint:k.alt,false)
- if(p.kind==='island'){
- const splitZ=z-4.1
- roadMark('split',map.at(splitZ).x,.04,splitZ,.92,Math.atan((map.at(splitZ+1).x-map.at(splitZ-1).x)*.5))
- }
  }
  }
  }
@@ -17026,10 +17664,10 @@ function animateFlecks(){
 </script><script>
 'use strict';
 // Terrain meshes use the same three-metre samples as the rigid track panels.
-let speedZoom=0,gradeView=0,waterClock={value:0},bubbleFields=[],climbArrows=[],wake=[]
+let speedZoom=0,gradeView=0,waterClock={value:0},bubbleFields=[],wake=[]
 const poolMaterial=new THREE.ShaderMaterial({
  transparent:true,depthWrite:false,side:THREE.DoubleSide,
- uniforms:{clock:waterClock},
+ uniforms:{clock:waterClock,tint:{value:new THREE.Color()},foamTint:{value:new THREE.Color()}},
  vertexShader:`
  varying vec2 xz;
  varying vec2 strip;
@@ -17042,6 +17680,8 @@ const poolMaterial=new THREE.ShaderMaterial({
  varying vec2 xz;
  varying vec2 strip;
  uniform float clock;
+ uniform vec3 tint;
+ uniform vec3 foamTint;
  void main(){
    vec2 p=xz*1.6-vec2(0.,clock*1.9);
    float rip=sin(p.x+sin(p.y*.82+clock))*.4+sin(p.y+sin(p.x*.8-clock))*.42;
@@ -17049,9 +17689,10 @@ const poolMaterial=new THREE.ShaderMaterial({
    float side=abs(strip.x*2.-1.);
    float rim=smoothstep(.92,.995,side+rip*.045);
    float crest=smoothstep(.95,.995,abs(strip.y*2.-1.)+rip*.04);
-   vec3 blue=mix(vec3(.015,.39,.73),vec3(.055,.84,.83),.54+rip*.5);
+   vec3 water=tint*(.85+rip*.23);
    float shine=clamp(foam*.79+rim+crest,0.,1.);
-   gl_FragColor=vec4(mix(blue,vec3(.89,1.,1.),shine),.38+.10*rip+.39*shine);
+   gl_FragColor=vec4(mix(water,foamTint,shine),.38+.10*rip+.39*shine);
+   #include <colorspace_fragment>
  }`
 })
 function terrainMesh(vertices,uv,indices,mat){
@@ -17090,172 +17731,111 @@ function spinDeck(w,k){
  }
  deco.badge(face,0,.086,0,r*.338)
 }
-const challengeSigns=new Map()
-const activeRoad=0x65ffbc,dullRoad=0x315066,cautionRoad=0xff8054,roadChassis=0x162638
 const roadSignals=new Map()
 function roadSignal(color){
  if(!roadSignals.has(color)){
- roadSignals.set(color,new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.3,roughness:.65}))
+ roadSignals.set(color,new T.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.09,roughness:.72}))
  }
  return roadSignals.get(color)
 }
 function challengeStrip(start,end,bounds,color,lift=.038){
  const vertices=[],uv=[],indices=[]
- for(let i=0,n=Math.ceil(end-start);i<=n;i++){
- const z=mix(start,end,i/n),k=vertices.length/3
- for(const x of bounds(z))vertices.push(x,map.surfaceHeight(x,z)+lift,z)
- uv.push(0,z,1,z)
- if(k)indices.push(k-2,k,k+1,k-2,k+1,k-1)
+ const middle=(start+end)*.5,banked=map.section(middle)?.kind==='bank'
+ // Shorter triangles follow the bank instead of cutting through the road.
+ const rows=Math.ceil((end-start)/(banked?.18:1))
+ const [lo,hi]=bounds(middle),columns=banked?Math.max(1,Math.ceil((hi-lo)/.24)):1
+ const stride=columns+1
+ for(let row=0;row<=rows;row++){
+ const z=mix(start,end,row/rows),[left,right]=bounds(z)
+ for(let col=0;col<=columns;col++){
+ const u=col/columns,x=mix(left,right,u),i=vertices.length/3
+ vertices.push(x,map.surfaceHeight(x,z)+lift,z);uv.push(u,z)
+ if(row&&col<columns)indices.push(i-stride,i,i+1,i-stride,i+1,i-stride+1)
+ }
  }
  return terrainMesh(vertices,uv,indices,material(color))
 }
-function challengePortal(t){
- const {name,hint,color}=roadChallenges[t.kind]
- const z=t.z+3,{x,w}=map.at(z),kit=kits[map.biome]
- const portal=group(root,x,0,z)
- for(const side of roadSides){
- const px=side*(w+.15)
- deco.trim(portal,roadChassis,px,1.96,0,.49,3.98,.65)
- deco.trim(portal,color,px,1.95,.337,.15,3.2,.047)
- deco.trim(portal,kit.frame,px,.19,0,.85,.39,.94)
- deco.trim(portal,kit.edge,px,3.87,0,.66,.23,.7)
- }
- deco.trim(portal,roadChassis,0,3.94,0,2*w+.71,.29,.43)
- if(!challengeSigns.has(t.kind)){
- const canvas=document.createElement('canvas')
- canvas.width=768;canvas.height=148
- const ctx=canvas.getContext('2d')
- ctx.fillStyle='#132738';ctx.fillRect(0,0,768,148)
- const accent='#'+color.toString(16).padStart(6,'0')
- ctx.fillStyle=accent;ctx.fillRect(0,0,768,9);ctx.fillRect(0,139,768,9)
- ctx.textAlign='center';ctx.textBaseline='middle'
- ctx.font='900 58px system-ui';ctx.fillStyle='#f6fdff';ctx.fillText(name,384,57,730)
- ctx.font='650 29px system-ui';ctx.fillStyle=accent;ctx.fillText(hint,384,108,730)
- const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace
- challengeSigns.set(t.kind,new T.MeshBasicMaterial({map:texture}))
- }
- for(const side of roadSides){
- const geo=new T.PlaneGeometry(Math.min(8.35,w*1.6),1.59)
- geo.userData.road=true
- const sign=new T.Mesh(geo,challengeSigns.get(t.kind))
- sign.position.set(0,3.92,side*.228);sign.rotation.y=side<0?PI:0;portal.add(sign)
- }
-}
 function buildRoadChallenges(){
+ const kit=kits[map.biome],finish=obstacleFinishes[map.biome]
+ const {deck,body,trim,metal}=finish
  for(const t of map.challenges){
- const {color}=roadChallenges[t.kind],kit=kits[map.biome]
  t.markers=[];t.beltArt=[];t.audioFlash=t.flash
- challengePortal(t)
  for(const p of t.parts){
  const g=p.view=group(root)
  if(t.kind==='junction'){
- deco.trim(g,roadChassis,0,0,0,p.width,1.56,.64)
- deco.trim(g,color,0,.63,0,p.width,.22,.71)
- for(let i=-1;i<=1;i++)deco.trim(g,white,i*p.width*.26,.08,.335,.16,.87,.045).rotation.z=-.49
+ deco.trim(g,deck,0,0,0,p.width,1.56,.64)
+ deco.trim(g,body,0,.62,0,p.width,.21,.69)
+ for(let i=-1;i<=1;i++)deco.trim(g,trim,i*p.width*.26,.08,.335,.12,.87,.045).rotation.z=-.49
  const {x,z}=p.b.position
- p.signal=part(root,rubber,color,x,1.36,z+.22,.15,.15,.15)
+ const lamp=group(root,x-p.side*p.width*.66,0,z)
+ deco.puck(lamp,deck,.12,.19,.24)
+ deco.puck(lamp,metal,.39,.115,.59)
+ p.signal=deco.puck(lamp,trim,.7,.13,.14)
  }else if(t.kind==='bank'||t.kind==='belts'){
  const {radius:r,travelWidth}=p,z=p.b.position.z,x=map.at(z).x
- deco.ball(g,roadChassis,0,0,0,r)
- deco.ball(g,color,0,0,0,r*.955,r*1.02,r*1.02)
- for(const zz of [-.54,0,.54]){
- const cap=Math.sqrt(1-zz**2)*r
- part(g,rideRing,zz?white:kit.frame,0,0,r*zz,cap,cap,1.28)
- }
- for(const s of roadSides)deco.ball(g,white,0,0,s*r,.16,.16,.05)
- challengeStrip(z-.66,z+.66,()=>[x-travelWidth-.48,x+travelWidth+.48],roadChassis)
- for(const s of roadSides)deco.puck(root,color,.10,.19,.16).position.set(x+s*(travelWidth+.34),map.surfaceHeight(x+s*(travelWidth+.34),z)+.17,z)
- }else if(t.kind==='springworks'){
- deco.trim(g,roadChassis,0,0,0,p.width,.32,2.65)
- deco.trim(g,kit.frame,0,.153,0,p.width,0.07,2.61)
- p.signal=deco.trim(g,color,0,.202,0,p.width-.18,.055,2.42)
+ obstacleBall(g,r,kit)
+ challengeStrip(z-.45,z+.45,()=>[x-travelWidth-.33,x+travelWidth+.33],deck)
  for(const side of roadSides){
- deco.trim(g,white,side*p.width*.37,.244,0,.06,.035,2.19)
- deco.trim(g,roadChassis,0,.246,side*.51,p.width*.59,.033,.1)
- }
- for(let j=-1;j<=1;j++){
- const m=part(g,roadMarks.jump,white,j*p.width*.22,.244,.09,.46,1,.46)
- m.castShadow=false
+ const px=x+side*(travelWidth+.31),y=map.surfaceHeight(px,z)
+ const seat=group(root,px,y+.03,z)
+ deco.puck(seat,deck,0,.16,.09)
+ deco.puck(seat,trim,.069,.113,.063)
  }
  }else if(t.kind==='pinball'){
  if(p.radius){
  const r=p.radius
- deco.puck(g,roadChassis,-.59,r,.24)
- deco.puck(g,color,.03,r,1.17)
- deco.puck(g,kit.frame,.63,r*.985,.16)
- p.signal=deco.puck(g,color,.759,r*.85,.15)
- const halo=p.halo=part(g,rideRing,color,0,.86,0);halo.rotation.x=PI/2;halo.castShadow=false
+ deco.puck(g,deck,-.59,r,.24)
+ deco.puck(g,body,.03,r,1.17)
+ deco.puck(g,metal,.63,r*.985,.16)
+ p.signal=deco.puck(g,trim,.759,r*.85,.15)
+ const halo=p.halo=part(g,rideRing,trim,0,.86,0);halo.rotation.x=PI/2;halo.castShadow=false
  }else{
- deco.paddle(g,p.length,.85,.48,color,false)
- deco.puck(root,roadChassis,.32,.54,.64).position.set(p.hinge,.32,p.b.position.z-p.side*p.length*.5*Math.sin(p.angle))
- p.signal=deco.ball(g,white,0,.51,0,.18)
+ deco.paddle(g,p.length,.85,.48,body,false)
+ deco.puck(root,deck,.32,.54,.64).position.set(p.hinge,.32,p.b.position.z-p.side*p.length*.5*Math.sin(p.angle))
+ p.signal=deco.ball(g,trim,0,.51,0,.18)
  }
  }
  }
- if(t.kind==='junction'||t.kind==='bank'||t.kind==='belts'){
  for(const side of roadSides){
  if(t.kind==='junction'){
  const lane=(z,edge)=>{const a=forkLane(map,z,side);return a.x+a.width*edge}
- challengeStrip(t.z+21.8,t.z+29.1,z=>[lane(z,-.45),lane(z,.45)],roadChassis)
- const arrows=[]
- for(let d=22.7;d<29;d+=1.24){
- const z=t.z+d,a=forkLane(map,z,side)
- const m=part(root,roadMarks.speed,color,a.x,.064,z,Math.min(a.width*.49,1.16),1,.83)
- m.rotation.y=Math.atan(forkLane(map,z+.5,side).x-forkLane(map,z-.5,side).x)
- m.castShadow=false;arrows.push(m)
+ challengeStrip(t.z+21.8,t.z+29.1,z=>[lane(z,-.44),lane(z,.44)],deck,.025)
+ const strips=[]
+ for(const offset of [-.395,.395]){
+ strips.push(challengeStrip(t.z+21.93,t.z+29,z=>[lane(z,offset)-.044,lane(z,offset)+.044],trim,.047))
  }
- t.markers.push({side,meshes:arrows})
+ for(let d=22.6;d<29;d+=1.46){
+ const z=t.z+d,a=forkLane(map,z,side)
+ const insert=part(root,cube,metal,a.x,.038,z,a.width*.54,.019,.075)
+ insert.rotation.y=Math.atan(forkLane(map,z+.5,side).x-forkLane(map,z-.5,side).x)
+ insert.castShadow=false
+ }
+ for(const offset of [-.265,.265])addRoadFlow(t.z+22,t.z+29,z=>lane(z,offset),()=>side===t.open)
+ t.markers.push({side,meshes:strips})
  }else if(t.kind==='bank'){
- for(const [offset,width,c] of [[.92,.025,color],[.84,.045,roadChassis],[.74,.024,white]]){
+ for(const [offset,width,c] of [[.92,.012,trim],[.865,.021,deck]]){
  challengeStrip(t.z+1,t.end-1,z=>{
  const x=roadLaneX(map,z,side*offset),w=map.at(z).w*width
  return [x-w,x+w]
- },c,.052)
- }
- }else{
- challengeStrip(t.z+5.5,t.z+35.5,z=>side<0?[roadLaneX(map,z,-.89),roadLaneX(map,z,-.16)]:[roadLaneX(map,z,.16),roadLaneX(map,z,.89)],roadChassis)
- for(const edge of [side*.18,side*.87]){
- challengeStrip(t.z+5.6,t.z+35.4,z=>{
- const x=roadLaneX(map,z,edge)
- return [x-.055,x+.055]
- },color,.052)
- }
- const chevrons=Array.from({length:15},()=>{
- const m=part(root,roadMarks.speed,color,0,.065,0,1.22,1,.84)
- m.castShadow=false
- return m
- })
- t.beltArt.push({side,chevrons})
+ },c,.036)
  }
  }
  }
- if(t.kind==='belts'){
- for(const d of [10,23]){
- const {x,w}=map.at(t.z+d)
- const lights=[]
- box(roadChassis,x,.027,t.z+d,w*1.89,.054,.81)
- for(let i=-5;i<=5;i++){
- const m=part(root,cube,color,x+i*w*.161,.066,t.z+d,w*.092,.025,.51)
- m.castShadow=false;lights.push(m)
- }
- t.markers.push({meshes:lights})
- }
- }
+ if(t.kind==='belts')t.beltArt=buildBeltArt(t.z+5.6,t.z+35.5)
+ if(t.kind==='belts')for(const d of [10,23])t.markers.push({meshes:trackTripLight(t.z+d)})
  }
 }
 function syncRoadChallenges(initial=false){
- const time=sim.time
+ const time=sim.time,finish=obstacleFinishes[map.biome]
  for(const t of map.challenges){
  if(!initial&&(t.z>camZ+78||t.end<camZ-48))continue
- const accent=roadChallenges[t.kind].color
  for(const p of t.parts){
  p.view.position.copy(p.b.position);p.view.quaternion.copy(p.b.quaternion)
- if(t.kind==='junction')p.signal.material=roadSignal(p.lift.open>.82?activeRoad:cautionRoad)
- if(t.kind==='springworks')p.signal.material=roadSignal(springLift(p.cell,time)>.11?0xffdcf8:accent)
+ if(t.kind==='junction')p.signal.material=roadSignal(p.lift.open>.82?finish.live:finish.idle)
  if(t.kind==='pinball'){
  const elapsed=time-p.struck
  const bright=p.halo?elapsed<.42:time-t.power.get(p.side)<3
- p.signal.material=roadSignal(bright?0xfff1a2:accent)
+ p.signal.material=roadSignal(bright?finish.live:finish.trim)
  if(p.halo){
  p.halo.visible=bright
  const radius=p.radius+.5+elapsed*2.7
@@ -17264,41 +17844,83 @@ function syncRoadChallenges(initial=false){
  }
  }
  for(const {side,meshes} of t.markers){
- const state=t.kind==='junction'?(side===t.open?activeRoad:dullRoad):t.flipAt<Infinity?cautionRoad:accent
+ const state=t.kind==='junction'?(side===t.open?finish.live:finish.idle):t.flipAt<Infinity?finish.live:finish.trim
  for(const m of meshes)m.material=roadSignal(state)
  }
- if(t.kind==='belts'){
- for(const {side,chevrons} of t.beltArt){
- const fast=side===t.open
- for(const [i,m] of chevrons.entries()){
- const distance=2*i+(time*(fast?6.6:-4.8)%2+2)%2
- const z=t.z+5.6+distance
- const x=roadLaneX(map,z,side*.525)
- m.position.set(x,.066,z)
- const slope=roadLaneX(map,z+.5,side*.525)-roadLaneX(map,z-.5,side*.525)
- m.rotation.y=Math.atan(slope)+(fast?0:PI)
- m.material=roadSignal(fast?activeRoad:cautionRoad)
- m.scale.z=.82*Math.min(1,distance*2,(30-distance)*2)
- }
- }
- }
+ if(t.kind==='belts')syncBeltArt(t.beltArt,t.open,time)
  if(t.audioFlash!==t.flash){
- if(time>0&&Math.abs(camZ-t.z-19)<19)raceAudio.ping(t.kind==='springworks'?820:t.kind==='pinball'?1050:565,.18)
+ if(time>0&&Math.abs(camZ-t.z-19)<19)raceAudio.ping(t.kind==='pinball'?1050:565,.18)
  t.audioFlash=t.flash
  }
  }
 }
-function currentRoadCue(t){
- if(t.kind==='junction'||t.kind==='belts'){
- return (t.open<0?'Left':'Right')+(t.kind==='junction'?' boost lane':' belt running forward')
+
+function buildBeltArt(start,end){
+ const finish=obstacleFinishes[map.biome],length=end-start
+ return roadSides.map(side=>{
+ const [l,r]=side<0?[-.88,-.135]:[.135,.88]
+ challengeStrip(start,end,z=>[roadLaneX(map,z,l),roadLaneX(map,z,r)],finish.deck,.024)
+ for(const edge of [l,r]){
+ challengeStrip(start,end,z=>{
+ const x=roadLaneX(map,z,edge)
+ return [x-.05,x+.05]
+ },finish.trim,.042)
  }
- return roadChallenges[t.kind].hint
+ const span=length/Math.ceil(length/1.03)
+ const slats=Array.from({length:Math.round(length/span)},(_,i)=>{
+ const m=part(root,cube,i%4===0?finish.trim:i%2?finish.metal:finish.body,0,.057,0,1,.024,.24)
+ m.castShadow=false
+ return m
+ })
+ return {start,length,side,span,slats}
+ })
+}
+function syncBeltArt(lanes,forward,time){
+ for(const {start,length,side,span,slats} of lanes){
+ const speed=side===forward?6.6:-3.8
+ const progress=((time*speed)%span+span)%span
+ for(const [i,m] of slats.entries()){
+ const d=i*span+progress,z=start+d,a=map.at(z),lane=side*.5075
+ const slope=roadLaneX(map,z+.5,lane)-roadLaneX(map,z-.5,lane)
+ m.position.set(a.x+a.w*lane,.057,z)
+ m.rotation.y=Math.atan(slope)
+ m.scale.x=a.w*.698*Math.hypot(1,slope)
+ m.scale.z=.29*Math.min(1,d*4,(length-d)*4)
+ }
+ }
+}
+const roadFlows=[]
+function addRoadFlow(start,end,xAt,isActive=()=>true){
+ const finish=obstacleFinishes[map.biome],length=end-start
+ const lights=Array.from({length:Math.max(3,Math.floor(length/2.5))},()=>{
+ const light=part(root,cube,finish.trim,0,0,start,.13,.024,.61)
+ light.material=roadSignal(finish.live)
+ light.castShadow=false
+ return light
+ })
+ roadFlows.push({start,length,xAt,isActive,lights})
+}
+function syncRoadFlows(time){
+ for(const f of roadFlows){
+ const nearby=camZ>f.start-46&&camZ<f.start+f.length+24&&f.isActive()
+ for(const [i,light] of f.lights.entries()){
+ light.visible=nearby
+ if(!nearby)continue
+ const d=(time*6+i*f.length/f.lights.length)%f.length,z=f.start+d,x=f.xAt(z)
+ light.position.set(x,map.surfaceHeight(x,z)+.082,z)
+ light.rotation.y=Math.atan((f.xAt(z+.3)-f.xAt(z-.3))/.6)
+ light.rotation.x=-Math.atan((map.surfaceHeight(x,z+.25)-map.surfaceHeight(x,z-.25))/.5)
+ light.scale.z=.64*Math.min(1,d*2,(f.length-d)*2)
+ }
+ }
 }
 
 function terrainBuild(){
- speedZoom=gradeView=0;bubbleFields=[];climbArrows=[];wake=[]
+ speedZoom=gradeView=0;bubbleFields=[];wake=[]
  waterClock.value=0
- const kit=kits[map.biome],random=rng(map.seed^0x22da7)
+ const kit=kits[map.biome],finish=obstacleFinishes[map.biome],random=rng(map.seed^0x22da7)
+ poolMaterial.uniforms.tint.value.setHex(finish.water)
+ poolMaterial.uniforms.foamTint.value.setHex(kit.edge)
  function cable(c,x,y,z,X,Y,Z,r){
  let v=new T.Vector3(X-x,Y-y,Z-z),o=part(root,cyl,c,(x+X)/2,(y+Y)/2,(z+Z)/2,r,v.length(),r)
  o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())
@@ -17306,7 +17928,7 @@ function terrainBuild(){
  for(let t of map.terrain){
  if(t.wheels)t.wheels.forEach(w=>spinDeck(w,kit))
  const pool=t.water!==null,climb=t.kind==='climb',jump=t.kind==='jump'
- const color=pool?0x28cfe4:climb?kit.paint:jump?kit.alt:kit.edge
+ const color=pool?finish.water:climb?kit.paint:jump?kit.alt:finish.trim
  if(t.kind==='line'){
  // Inset boost lane follows the same curve as the acceleration field.
  // Keep the biome road texture visible between the two painted boundaries.
@@ -17321,11 +17943,7 @@ function terrainBuild(){
  }
  terrainMesh(vertices,uv,indices,material(c))
  }
- for(let z=t.z+3;z<t.end;z+=9){
- let x=racingLine(map,t,z)
- let a=Math.atan(racingLine(map,t,z+.5)-racingLine(map,t,z-.5))
- roadMark('speed',x,.056,z,.97,a)
- }
+ for(const side of roadSides)addRoadFlow(t.z+2,t.end-2,z=>racingLine(map,t,z)+side*.84)
  }
  if(t.kind==='steps'){
  for(let z=t.z+18;z<t.end-6;z+=6){
@@ -17348,7 +17966,7 @@ function terrainBuild(){
  }
  terrainMesh(verts,uv,idx,poolMaterial)
  // Clusters of bubbles rise along the channel edges, leaving the center clear.
- let n=104,mesh=new T.InstancedMesh(rubber,material(0xb9f9ff),n),particles=[]
+ let n=104,mesh=new T.InstancedMesh(rubber,material(kit.edge),n),particles=[]
  for(let i=0;i<n;i++){
  let z=t.z+6+random()*30,side=i%2?1:-1
  particles.push({x:trackEdge(z,side)-side*(.57+random()**3*3),z,y:map.heightAt(z),r:.029+random()*.071,offset:random(),speed:.43+random()*.43})
@@ -17362,10 +17980,10 @@ function terrainBuild(){
  if(pool){
  let y=t.water+.35
  // A solid retaining wall follows the submerged floor.
- let wall=terrainMesh([x,h-.28,z,X,H-.28,z+3,x,y,z,X,y,z+3],[0,0,1,0,0,1,1,1],s>0?[0,1,2,2,1,3]:[0,2,1,2,3,1],material(0x1e8196))
+ let wall=terrainMesh([x,h-.28,z,X,H-.28,z+3,x,y,z,X,y,z+3],[0,0,1,0,0,1,1,1],s>0?[0,1,2,2,1,3]:[0,2,1,2,3,1],material(finish.water))
  wall.material.side=T.DoubleSide
- cable(0xd0ffff,x,y,z,X,y,z+3,.068)
- if(i%2===0){disc(kit.frame,x,y-.1,z,.23,.48);disc(0x67f7ff,x,y+.183,z,.178,.105)}
+ cable(finish.trim,x,y,z,X,y,z+3,.068)
+ if(i%2===0){disc(kit.frame,x,y-.1,z,.23,.48);disc(finish.live,x,y+.183,z,.178,.105)}
  }
  if(Math.max(h,H)>.8){
  // Bridge struts and cross-bracing appear as the camera rises.
@@ -17393,23 +18011,16 @@ function terrainBuild(){
  }
  }
  if(climb||jump){
- let count=climb?15:10,len=climb?18:12
- for(let j=0;j<count;j++){
- let g=group(root)
- for(let side of [-1,1]){
- let x=side*1.53
- deco.trim(g,kit.frame,x,.026,0,1.56,.078,.92)
- if(j%3===0){
- let scale=jump?.54:.64
- part(g,jump?roadMarks.jump:roadMarks.speed,kit.edge,x,.078,0,scale,1,scale).castShadow=false
- }else for(let f of [-1,1])part(g,cube,color,x+f*.53,.072,0,.18,.018,.48)
- }
- climbArrows.push({g,t,len,offset:j/count})
+ const limit=t.z+(climb?19:14)
+ for(const side of roadSides){
+ const xAt=z=>trackEdge(z,0)+side*2.35
+ challengeStrip(t.z+3,limit,z=>[xAt(z)-.083,xAt(z)+.083],finish.trim,.046)
+ addRoadFlow(t.z+3,limit,xAt)
  }
  }
  }
  for(let i=0;i<COUNT;i++){
- let m=part(root,rideRing,0xb7f8ff,0,0,0);m.rotation.x=PI/2;m.castShadow=false;m.visible=false;wake.push(m)
+ let m=part(root,rideRing,kit.edge,0,0,0);m.rotation.x=PI/2;m.castShadow=false;m.visible=false;wake.push(m)
  }
  profileDraw()
 }
@@ -17426,13 +18037,6 @@ function terrainSync(){
  mesh.setMatrixAt(i,tmp.matrix)
  })
  mesh.instanceMatrix.needsUpdate=true;mesh.frustumCulled=false
- }
- for(let {g,t,len,offset} of climbArrows){
- let z=t.z+len*((clock*.29+offset)%1)
- g.visible=Math.abs(camZ-z)<47
- if(!g.visible)continue
- g.position.set(trackEdge(z,0),map.heightAt(z)+.048,z)
- g.rotation.x=-Math.atan((map.heightAt(z+.28)-map.heightAt(z-.28))/.56)
  }
  for(let a of sim.racers){
  let p=a.b.position,t=map.section(p.z),m=wake[a.id]
@@ -17461,7 +18065,7 @@ const glassColors=new Map()
 function raceGlass(color,finish=0,pattern=0){
  const key=color+'-'+finish+'-'+pattern
  if(!glassColors.has(key)){
- const m=new THREE.MeshStandardMaterial({color,roughness:[.24,.88,.34,.18][finish],map:pattern?liveryMask(pattern):null})
+ const m=new THREE.MeshStandardMaterial({color,roughness:[.24,.88,.34,.18,.38,.27,.39,.73][finish]??.24,map:pattern?liveryMask(pattern):null})
  m.defines={...m.defines,FINISH:finish}
  m.customProgramCacheKey=()=>'marble-'+finish+'-'+!!pattern
  m.onBeforeCompile=shader=>{
@@ -17487,8 +18091,23 @@ function raceGlass(color,finish=0,pattern=0){
  float line=p.y+.17*p.x+.17*sin(p.x*3.);
  outgoingLight*=.32+1.12*smoothstep(-.05,.10,line)+.79*exp(-abs(line+.52)*8.);
  outgoingLight+=vec3(.94,.97,1.)*(.72*exp(-abs(line-.08)*21.)+.5*exp(-abs(line+.76)*19.));
+ #elif FINISH == 4
+ outgoingLight*=.95+.19*lightBox;
+ outgoingLight+=vec3(.27,.19,.12)*rim*.59;
+ #elif FINISH == 5
+ vec3 film=.54+.46*cos(6.283185*(vec3(.0,.32,.68)+dot(n,normalize(vec3(.32,.54,.79)))*.56));
+ outgoingLight=mix(outgoingLight,outgoingLight*.63+film*.53,.29+rim*.43);
+ #elif FINISH == 6
+ float grain=.53+.47*sin(215.*p.y+4.*sin(18.*p.x))*sin(37.*p.y);
+ outgoingLight*=.70+grain*.36;
+ outgoingLight+=vec3(.42,.55,.63)*rim*.48;
+ #elif FINISH == 7
+ float frost=fract(sin(dot(floor(p*95.),vec2(12.9898,78.233)))*43758.5453);
+ outgoingLight=mix(outgoingLight,vec3(.72,.86,.92),.15+.22*rim+.10*frost);
  #endif
- #if FINISH != 1
+ #if FINISH == 4 || FINISH == 7
+ outgoingLight=mix(outgoingLight,vec3(1.),.22*lightBox+.19*pinLight);
+ #elif FINISH != 1
  outgoingLight=mix(outgoingLight,vec3(1.),.65*lightBox+.82*pinLight);
  #endif
  #include <opaque_fragment>`)
@@ -17732,16 +18351,10 @@ function setupGallery(){
 
 </script><script>
 'use strict';
-// Only roots hold cash. Each car keeps its own payout history and live physics array.
+// Only parent teams hold shared funds. Each marble keeps its own cosmetics and payout history.
 function ownerId(id){return cup.teams[id].parent??id}
 function wallet(id){return cup.teams[ownerId(id)]}
 function membersOf(root){return cup.teams.map((_,id)=>id).filter(id=>ownerId(id)===root)}
-function syncLevels(root){
- const source=cup.teams[root]
- for(const id of membersOf(root)){
- if(id!==root)source.levels.forEach((v,k)=>cup.teams[id].levels[k]=v)
- }
-}
 function ownershipPlan(root,children){
  const teams=cup.teams
  if(!teams[root]||ownerId(root)!==root||children.includes(root)||new Set(children).size!==children.length)return
@@ -17750,11 +18363,10 @@ function ownershipPlan(root,children){
  const leaving=old.filter(id=>id!==root&&!children.includes(id))
  const share=Math.floor(teams[root].cash/old.length)
  const cash=teams[root].cash-share*leaving.length+children.reduce((sum,id)=>sum+teams[id].cash,0)
- const levels=teams[root].levels.map((level,k)=>Math.max(level,...children.map(id=>teams[id].levels[k])))
- return {leaving,share,cash,levels}
+ return {leaving,share,cash}
 }
 function setOwnership(root,children){
- if(!garageOpen())return false
+ if(!ownershipOpen())return false
  const plan=ownershipPlan(root,children)
  if(!plan)return false
  for(const id of plan.leaving){
@@ -17766,8 +18378,6 @@ function setOwnership(root,children){
  cup.teams[id].cash=0
  }
  cup.teams[root].cash=plan.cash
- plan.levels.forEach((level,k)=>cup.teams[root].levels[k]=level)
- syncLevels(root)
  saveCup()
  return true
 }
@@ -17781,7 +18391,7 @@ function bindOwnership(){
  $('poolSize').textContent=(ids.length+1)+(ids.length?' teams':' team')
  $('poolMoney').textContent=money(plan.cash)+' AOM'
  $('poolExit').textContent=plan.leaving.length?'Each departing team takes '+money(plan.share)+' AOM.':''
- $('poolSave').disabled=!garageOpen()||(!plan.leaving.length&&ids.length===membersOf(root).length-1)
+ $('poolSave').disabled=!ownershipOpen()||(!plan.leaving.length&&ids.length===membersOf(root).length-1)
  }
  function render(){
  const root=Number(parent.value)
@@ -17791,14 +18401,14 @@ function bindOwnership(){
  const label=document.createElement('label'),check=document.createElement('input'),desc=document.createElement('div')
  check.type='checkbox';check.value=id;check.checked=team.parent===root
  const busy=!check.checked&&(team.parent!=null||membersOf(id).length>1)
- check.disabled=busy||!garageOpen()
+ check.disabled=busy||!ownershipOpen()
  check.onchange=preview
  label.style.setProperty('--team',colors[id])
  desc.append(textNode('b',nameOf(id)),textNode('small',busy?'In group · '+nameOf(ownerId(id)):check.checked?'Shared wallet':money(team.cash)+' AOM'))
  label.append(orb(id),desc,check)
  grid.append(label)
  })
- $('poolRules').textContent=garageOpen()?'Choose child teams. Every team earns its own prizes. The wallet earns 2% interest once and uses the parent’s auto-invest setting.':'Ownership changes unlock after race 8. Each team earns its own prizes for the shared wallet.'
+ $('poolRules').textContent=ownershipOpen()?'Choose child teams. Every team earns its own prizes. The shared wallet earns 2% interest once per race.':'Ownership changes unlock after race 8. Each team earns its own prizes for the shared wallet.'
  renderParentColor()
  preview()
  }
@@ -17874,7 +18484,7 @@ function showOwnershipMap(){
  $('groupsPanel').hidden=!count
  $('independentPanel').hidden=!independent
  $('mapSummary').textContent=cup.teams.length+' teams  ·  '+count+' shared '+(count===1?'wallet':'wallets')+'  ·  '+independent+' independent'
- $('mapGuide').textContent=count?'Each parent shares its wallet and upgrades with the teams connected to it. Select a team to open its garage.':'Every team currently has its own wallet. Choose Shared ownership in the garage to link teams between seasons.'
+ $('mapGuide').textContent=count?'Connected teams share a wallet. Each marble has its own cosmetic collection. Select a team to open its garage.':'Every team currently has its own wallet. Choose Shared ownership in the garage to link teams between seasons.'
  dialog.showModal()
  dialog.scrollTop=0
 }
@@ -17883,45 +18493,65 @@ function showOwnershipMap(){
 'use strict';
 // Shade slots follow the permanent color IDs. Never replace the identity palette.
 const paintFamilies=[
- [['Ruby','#b40b22'],['Scarlet','#ef1515'],['Watermelon','#ff6569']],
- [['Cobalt','#1449c0'],['Sapphire','#1935fa'],['Sky blue','#589bff']],
- [['Amber','#eaa609'],['Lemon','#ffe224'],['Buttercup','#ffda67']],
- [['Emerald','#008352'],['Shamrock','#12bc49'],['Spring','#56ef93']],
- [['Amethyst','#6c21b6'],['Iris','#8038ff'],['Lilac','#bf89ff']],
- [['Ember','#da5509'],['Tangerine','#ff9109'],['Apricot','#ffac64']],
- [['Raspberry','#ce126e'],['Bubblegum','#ff19a1'],['Blush','#ff90c5']],
- [['Lagoon','#009eb9'],['Ice blue','#39e3ff'],['Glacier','#89f4ff']]
+ [['Ruby','#b40b22'],['Scarlet','#ef1515'],['Watermelon','#ff6569'],['Garnet','#78162d'],['Poppy','#ed3d30'],['Carmine','#ca2457'],['Rosewater','#ff9a94']],
+ [['Cobalt','#1449c0'],['Sapphire','#1935fa'],['Sky blue','#589bff'],['Midnight','#192c64'],['Denim','#406488'],['Pacific','#127dc6'],['Cornflower','#8da9f7']],
+ [['Amber','#eaa609'],['Lemon','#ffe224'],['Buttercup','#ffda67'],['Honey','#b98217'],['Citrine','#eac43c'],['Sunflower','#f8c332'],['Vanilla','#f6e5ad']],
+ [['Emerald','#008352'],['Shamrock','#12bc49'],['Spring','#56ef93'],['Pine','#174a34'],['Jade','#329277'],['Seafoam','#89f2bd'],['Chartreuse','#b3dc46']],
+ [['Amethyst','#6c21b6'],['Iris','#8038ff'],['Lilac','#bf89ff'],['Plum','#431d68'],['Orchid','#b147df'],['Mulberry','#8e376e'],['Wisteria','#b2a1e2']],
+ [['Ember','#da5509'],['Tangerine','#ff9109'],['Apricot','#ffac64'],['Burnt orange','#953d18'],['Mandarin','#f47733'],['Papaya','#ffb56a'],['Copper','#b8714c']],
+ [['Raspberry','#ce126e'],['Bubblegum','#ff19a1'],['Blush','#ff90c5'],['Fuchsia','#b82491'],['Mauve','#a85691'],['Guava','#f05295'],['Cotton candy','#ffc0e4']],
+ [['Lagoon','#009eb9'],['Ice blue','#39e3ff'],['Glacier','#89f4ff'],['Deep teal','#12717b'],['Turquoise','#18b9ad'],['Aqua','#72e9dd'],['Polar','#c5f6fa']]
 ]
 const styleCategories=['Paint','Finish','Livery','Effects']
-const styleNames=[[],['Glass','Satin','Pearl','Liquid metal'],['Classic','Twin stripes','Checkered','Voltage'],['None','Bubbles','Stardust','Crystal orbit']]
-const stylePrices=[[0,60,90,120],[0,120,200,350],[0,90,180,275],[0,175,280,420]]
-const styleMarks=[[],['◉','●','◒','◍'],['−','═','▦','ϟ'],['∅','◌','✦','❖']]
+const styleNames=[
+ [],
+ ['Glass','Satin','Pearl','Liquid metal','Ceramic','Iridescent','Brushed alloy','Frosted glass'],
+ ['Classic','Twin stripes','Checkered','Voltage','Spiral ribbons','Honeycomb','Constellation','Terrazzo'],
+ ['None','Bubbles','Stardust','Crystal orbit','Comet tail','Fireflies','Petal drift','Ribbon trail']
+]
+const stylePrices=[
+ [0,60,90,120,65,90,115,145],
+ [0,120,200,350,145,310,250,180],
+ [0,90,180,275,110,165,240,135],
+ [0,175,280,420,340,185,225,370]
+]
+const styleMarks=[
+ [],
+ ['◉','●','◒','◍','◕','✧','◩','◌'],
+ ['−','═','▦','ϟ','≋','⬡','✶','⁙'],
+ ['∅','◌','✦','❖','✴','⁕','❀','∿']
+]
+const defaultStyle=Object.freeze([0,0,0,0])
 function equippedStyle(id){
- return seasonMode&&cup.teams[id].cosmetics?.wear||[0,0,0,0]
+ return seasonMode&&cup.teams[id]?.cosmetics?.wear||defaultStyle
 }
 function teamPaint(id,shade=equippedStyle(id)[0]){
- return shade?paintFamilies[id][shade-1][1]:colors[id]
+ return paintFamilies[id][shade-1]?.[1]??colors[id]
 }
 function cosmeticLabel(id,slot,item){
- return slot?styleNames[slot][item]:item?paintFamilies[id][item-1][0]:names[id]
+ return slot?styleNames[slot][item]??styleNames[slot][0]:paintFamilies[id][item-1]?.[0]??names[id]
 }
 function ownsStyle(id,slot,item){
- return item===0||cup.teams[id].cosmetics?.owned.includes(slot+'-'+item)
+ return item===0||!!cup.teams[id]?.cosmetics?.owned?.includes(slot+'-'+item)
 }
 function equipStyle(id,slot,item){
+ if(!seasonMode||!Number.isInteger(id)||!cup.teams[id]||!Number.isInteger(slot)||!Number.isInteger(item))return false
  const price=stylePrices[slot]?.[item]*100
- if(!seasonMode||!Number.isInteger(item)||!Number.isInteger(slot)||!Number.isFinite(price))return false
+ if(!Number.isFinite(price))return false
  const funds=wallet(id),owned=ownsStyle(id,slot,item)
  if(!owned&&funds.cash<price)return false
- const inventory=cup.teams[id].cosmetics??={owned:[],wear:[0,0,0,0]}
+ const inventory=cup.teams[id].cosmetics??={owned:[],wear:defaultStyle.slice()}
+ inventory.wear??=defaultStyle.slice()
  if(!owned){
  funds.cash-=price
+ inventory.owned??=[]
  inventory.owned.push(slot+'-'+item)
  }
  inventory.wear[slot]=item
  saveCup()
  return true
 }
+
 // One monochrome mask per livery. White ink and the darker trim follow the rolling sphere.
 const liveryMasks=new Map()
 function liveryMask(pattern){
@@ -17938,13 +18568,54 @@ function liveryMask(pattern){
  ctx.fillStyle=(x+y)%2?'#fff':'#000'
  ctx.fillRect(Math.round(512*x/24),104+16*y,22,16)
  }
- }else{
+ }else if(pattern===3){
  for(const [offset,width,color] of [[4,17,'#000'],[0,12,'#fff']]){
  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath()
  for(let x=-64;x<=512;x+=64){
  ctx.lineTo(x,141+offset);ctx.lineTo(x+36,104+offset);ctx.lineTo(x+28,145+offset)
  }
  ctx.stroke()
+ }
+ }else if(pattern===4){
+ for(const [center,phase,color,width] of [[108,0,'#fff',15],[145,1.35,'#050505',13],[153,1.35,'#fff',7]]){
+ ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width
+ for(let x=-8;x<=520;x+=4){
+ const y=center+27*Math.sin(x*2*PI/512+phase)
+ if(x===-8)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+ }
+ ctx.stroke()
+ }
+ }else if(pattern===5){
+ ctx.lineWidth=3
+ for(let row=0;row<5;row++)for(let col=-1;col<=16;col++){
+ const x=col*32+(row%2)*16,y=72+row*27
+ ctx.strokeStyle=(col+row)%2===0?'#151515':'#fff'
+ ctx.beginPath()
+ for(let n=0;n<6;n++){
+ const a=-PI*.5+n*PI/3,px=x+17*Math.cos(a),py=y+18*Math.sin(a)
+ if(!n)ctx.moveTo(px,py);else ctx.lineTo(px,py)
+ }
+ ctx.closePath();ctx.stroke()
+ }
+ }else if(pattern===6){
+ const random=rng(61353)
+ for(let x=14;x<500;x+=39){
+ const y=79+random()*98,dy=11+random()*13
+ ctx.strokeStyle='#c2c2c2';ctx.lineWidth=2;ctx.beginPath()
+ ctx.moveTo(x,y);ctx.lineTo(x+12,y+dy);ctx.lineTo(x+26,y+dy-9);ctx.stroke()
+ for(const [dx,dy2,r] of [[0,0,3.8],[12,dy,2.4],[26,dy-9,3.3]]){
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+dx,y+dy2,r,0,2*PI);ctx.fill()
+ }
+ }
+ }else{
+ const random=rng(84431)
+ for(let i=0;i<99;i++){
+ const x=random()*512,y=31+random()*194,w=5+random()*15,h=5+random()*16
+ ctx.fillStyle=i%3?'#ececec':'#202020'
+ for(const shift of [-512,0,512]){
+ ctx.beginPath();ctx.moveTo(x+shift,y);ctx.lineTo(x+w+shift,y-h*.28)
+ ctx.lineTo(x+w*.58+shift,y+h);ctx.lineTo(x-3+shift,y+h*.68);ctx.closePath();ctx.fill()
+ }
  }
  }
  const texture=new THREE.CanvasTexture(canvas)
@@ -17970,10 +18641,22 @@ function effectMap(kind){
  c.beginPath();c.moveTo(0,-47)
  for(let i=0;i<4;i++){c.quadraticCurveTo(8,-8,47,0);c.rotate(Math.PI/2)}
  c.fill()
- }else{
+ }else if(kind===3){
  c.beginPath();c.moveTo(0,-46);c.lineTo(31,0);c.lineTo(0,46);c.lineTo(-31,0);c.closePath();c.fill()
  c.fillStyle='#34446f88';c.beginPath();c.moveTo(-31,0);c.lineTo(0,46);c.lineTo(31,0);c.lineTo(0,10);c.fill()
  c.fillStyle='#4b569874';c.beginPath();c.moveTo(0,-46);c.lineTo(0,10);c.lineTo(31,0);c.fill()
+ }else if(kind===4){
+ c.beginPath();c.moveTo(-44,2);c.quadraticCurveTo(-3,-8,17,-20)
+ c.quadraticCurveTo(45,-2,20,19);c.quadraticCurveTo(-8,8,-44,2);c.fill()
+ }else if(kind===5){
+ c.beginPath();c.arc(0,0,12,0,2*PI);c.fill()
+ }else if(kind===6){
+ c.beginPath();c.moveTo(-10,36);c.bezierCurveTo(-49,13,-24,-39,19,-37)
+ c.bezierCurveTo(41,-11,36,19,-10,36);c.fill()
+ c.lineWidth=4;c.strokeStyle='#e590a9';c.beginPath();c.moveTo(-13,31);c.quadraticCurveTo(8,4,19,-25);c.stroke()
+ }else{
+ c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(-38,24)
+ c.bezierCurveTo(-20,-47,22,43,38,-24);c.stroke()
  }
  const texture=new THREE.CanvasTexture(canvas)
  texture.colorSpace=THREE.SRGBColorSpace
@@ -17996,6 +18679,8 @@ function dressMarble(ball,id,look,color=teamPaint(id,look[0])){
  aura.userData.kind=effect
  for(let i=0;i<12;i++){
  const tint=new T.Color(color).lerp(new T.Color(0xffffff),i%3===0?.85:i%3===1?.26:0)
+ if(effect===5)tint.set(i%3===0?0xffefb5:0xffc252)
+ if(effect===6)tint.lerp(new T.Color(0xffc7d8),.54)
  const sprite=new T.Sprite(new T.SpriteMaterial({map:effectMap(effect),color:tint,depthWrite:false}))
  aura.add(sprite)
  }
@@ -18011,6 +18696,28 @@ function animateStyle(ball,time,velocity){
  for(let i=0;i<aura.children.length;i++){
  const s=aura.children[i],u=still?.5:(time*(tail?1.65:.56)+i*.38197)%1
  s.visible=!still||i<4
+ if(kind>=4){
+ const t=still?0:time,a=i*2.40+t,wing=Math.sin(a*1.72)
+ if(kind===4||kind===7){
+ const r=.68+u*.36,dx=tail?velocity.x*tail*u:0,dz=tail?velocity.z*tail*u:0
+ s.position.set(Math.cos(a)*r*(tail?.33:1)-dx,.13+wing*.28+u*.12,Math.sin(a)*r*(tail?.35:1)-dz)
+ s.material.rotation=kind===7?Math.sin(a*.79)*.85:wing*.31
+ s.scale.setScalar((kind===4?.42:.38)*Math.sin(PI*u))
+ s.material.opacity=.93-u*.34
+ }else if(kind===5){
+ const r=.70+(i%3)*.10
+ s.position.set(Math.cos(a*.75)*r,.21+.37*Math.sin(a*.85),Math.sin(a*.75)*r)
+ s.scale.setScalar(.24+.08*Math.sin(t*5+i))
+ s.material.opacity=.43+.53*Math.sin(a*.9)**2
+ }else{
+ const r=.62+u*.38
+ s.position.set(Math.cos(a)*r*(tail?.63:1)-(tail?velocity.x*tail*u*.6:0),.64-u*.73+wing*.13,Math.sin(a)*r*.77-(tail?velocity.z*tail*u*.6:0))
+ s.material.rotation=a*.94
+ s.scale.setScalar(.30*Math.sin(PI*u))
+ s.material.opacity=.94-u*.29
+ }
+ continue
+ }
  const a=i*2.4+(still?0:time*(kind===3?1.8:1.04)),r=kind===3?.79:.6+u*.36
  const x=Math.cos(a)*r,z=Math.sin(a)*r
  if(kind===3)s.position.set(x,.44*z+.12*Math.sin(a*2),z)
@@ -18057,7 +18764,7 @@ function bindCosmetics(){
  $('styleWallet').textContent=membersOf(ownerId(id)).length>1?'Shared wallet':'Team wallet'
  action.disabled=wearing||(!owned&&price>funds.cash)
  action.textContent=wearing?'Equipped':owned?'Equip for free':price>funds.cash?'Need '+money(price-funds.cash)+' more AOM':'Buy & equip · '+money(price)+' AOM'
- $('styleStatus').textContent=!storageOK?'Storage unavailable. Keep this tab open.':'Only '+nameOf(id)+' wears this look. Owned items can be swapped for free.'
+ $('styleStatus').textContent=!storageOK?'Storage unavailable. Keep this tab open.':'Owned cosmetics can be swapped for free.'
  for(const [index,button] of Array.from(catalog.children).entries())button.setAttribute('aria-pressed',String(index===item))
  }
  function openSlot(k){
@@ -18089,6 +18796,7 @@ function bindCosmetics(){
  if(phase==='lobby')picker()
  showGarage(id)
  openSlot(slot)
+ catalog.children[item]?.focus({preventScroll:true})
  raceAudio.ping(820,.16)
  }
  function spin(now){
@@ -18103,6 +18811,8 @@ function bindCosmetics(){
  $('styleBase').textContent=names[id]+' collection'
  openSlot(0)
  dialog.showModal()
+ dialog.scrollTop=0
+ tabs.firstElementChild?.focus({preventScroll:true})
  animation=requestAnimationFrame(spin)
  }
  $('styleClose').onclick=()=>dialog.close()
@@ -18167,56 +18877,10 @@ function displayWinningLook(look){
 // Store balances in hundredths. The team index is the permanent marble color slot.
 const racePrizes=[50,40,32,25,20,15,10,5]
 const prizeTable=[1200,1000,900,800,700,600,500,400]
-const upgradeCosts=[250,400,600,850,1200]
-const disciplines=[
- ['Acceleration','Build speed faster from the start and after slowdowns.','M4 17l6-6-3-3 13-4-4 13-3-3-6 6Z'],
- ['Toughness','Lose less ground when a collision knocks you backward.','M12 3 4 6v5q0 7 8 10 8-3 8-10V6ZM8 12l3 3 5-6'],
- ['Top Speed','Reduce drag on fast stretches for a higher cruising speed.','M3 18a10 10 0 1 1 18 0M12 15l5-6M6 13h1m5-7v1m5 7h1'],
- ['Driver','Read bends ahead and steer away from the outer rail.','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 11q9-4 18 0M12 21v-8m-2-2h4v3h-4Z']
-]
 function createTeams(){
- return Array.from({length:8},()=>({cash:0,levels:[0,0,0,0],prize:0,interest:0,place:null}))
+ return Array.from({length:8},()=>({cash:0,prize:0,interest:0,place:null}))
 }
 if(!cup.teams)cup.teams=createTeams()
-// Assign once per color, including teams that previously had a manual strategy.
-function strategy(team){
- if(!team.invest?.randomized){
- const [style,skill]=crypto.getRandomValues(new Uint32Array(2))
- team.invest={enabled:!!team.invest?.enabled,randomized:true,mode:style%2?'focus':'balance',focus:skill%disciplines.length}
- }
- return team.invest
-}
-cup.teams.forEach(strategy)
-function investPlan(team){
- const plan=strategy(team),levels=team.levels.slice(),items=[]
- let cash=team.cash,focus=plan.focus
- while(true){
- const order=levels.map((_,i)=>(focus+i)%levels.length)
- const choices=order.filter(i=>levels[i]<upgradeCosts.length)
- if(!choices.length)return {items,cash,focus,next:null}
- if(plan.mode==='balance')choices.sort((a,b)=>upgradeCosts[levels[a]]-upgradeCosts[levels[b]]||a-b)
- const next=choices[0],cost=upgradeCosts[levels[next]]*100
- if(plan.mode==='focus')focus=next
- if(cost>cash)return {items,cash,focus,next}
- items.push(next);cash-=cost;levels[next]++
- }
-}
-function investAll(){
- if(!garageOpen())return false
- let changed=false
- for(const team of cup.teams){
- if(team.parent!=null||!team.invest?.enabled)continue
- const {items,cash,focus}=investPlan(team)
- if(team.invest.focus!==focus)changed=true
- team.invest.focus=focus
- if(!items.length)continue
- for(const k of items)team.levels[k]++
- team.cash=cash
- syncLevels(cup.teams.indexOf(team))
- changed=true
- }
- return changed
-}
 function settleRace(){
  const race=cup.races.at(-1)
  if(!race||race.paid)return
@@ -18238,39 +18902,14 @@ function settleRace(){
  team.prize=prizeTable[place]*100
  wallet(id).cash+=team.prize
  })
- if(cup.races.length===8)investAll()
  race.paid=true
 }
 const money=cents=>(cents/100).toLocaleString('en-US',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2})
-const garageOpen=()=>seasonMode&&(cup.races.length===0||cup.races.length===8)
+const ownershipOpen=()=>seasonMode&&(cup.races.length===0||cup.races.length===8)
 let garageTeam=0
-function buyUpgrade(id,k){
- const team=wallet(id),cost=upgradeCosts[team.levels[k]]*100
- if(!garageOpen()||!Number.isFinite(cost)||team.cash<cost)return false
- team.cash-=cost
- team.levels[k]++
- syncLevels(ownerId(id))
- saveCup()
- return true
-}
-function investmentPanel(team){
- const enabled=strategy(team).enabled
- $('autoInvest').checked=enabled
- $('projected').textContent=enabled&&garageOpen()?'After spending':'+'+money(Math.round(team.cash*.02))
- $('autoHint').textContent=!enabled?'Choose upgrades yourself or let this team manage its budget.':
- garageOpen()?'The team handles purchases when you close the garage.':'The team will manage its upgrades after race 8.'
-}
-function updateStrategy(){
- const team=wallet(garageTeam),plan=strategy(team)
- plan.enabled=$('autoInvest').checked
- investmentPanel(team)
- for(const id of membersOf(ownerId(garageTeam)))$('garageTeams').querySelector('[data-team="'+id+'"]').classList.toggle('automated',plan.enabled)
- saveCup()
- if(!storageOK)$('garageNote').textContent='Storage unavailable. Keep this tab open.'
-}
 function showGarage(id){
  garageTeam=id
- const selected=wallet(id),individual=cup.teams[id],unlocked=garageOpen()
+ const selected=wallet(id),individual=cup.teams[id]
  const root=ownerId(id),group=membersOf(root)
  const list=$('garageTeams')
  list.replaceChildren()
@@ -18281,7 +18920,6 @@ function showGarage(id){
  ])
  for(const i of order){
  const team=cup.teams[i],button=document.createElement('button')
- button.classList.toggle('automated',!!wallet(i).invest?.enabled)
  button.dataset.team=i;button.setAttribute('aria-pressed',String(i===id))
  button.style.setProperty('--team',colors[i])
  const label=document.createElement('div')
@@ -18305,40 +18943,19 @@ function showGarage(id){
  $('lastRacePrize').textContent=individual.racePrize==null?'—':'+'+money(individual.racePrize)
  $('lastPrize').textContent=individual.place?'+'+money(individual.prize):'—'
  $('earned').textContent='+'+money(selected.interest)
- investmentPanel(selected)
- $('garageMode').textContent=unlocked?'Off-season':'Race '+cup.races.length+' of 8 · Plan upgrades'
- $('garageNote').textContent=!storageOK?'Storage unavailable. Keep this tab open.':unlocked?'Upgrades save immediately and stay with the team color.':'Upgrades unlock after race 8. Balances keep earning interest.'
- const rows=$('upgradeRows')
- rows.replaceChildren()
- disciplines.forEach(([title,desc,icon],k)=>{
- const level=selected.levels[k],cost=upgradeCosts[level]
- const row=document.createElement('div'),detail=document.createElement('div'),bar=document.createElement('div')
- row.className='upgrade'
- row.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'
- const heading=textNode('strong',title)
- heading.append(textNode('small',level+' / 5'))
- bar.className='levels'
- for(let i=0;i<5;i++){const mark=document.createElement('span');if(i<level)mark.className='filled';bar.append(mark)}
- detail.append(heading,textNode('p',desc),bar)
- const btn=textNode('button',cost?(unlocked?'＋ ':'')+money(cost*100):'Maxed')
- btn.dataset.upgrade=k
- btn.disabled=!cost||selected.cash<cost*100||!unlocked
- btn.setAttribute('aria-label',cost?'Upgrade '+title+' for '+cost+' AOM':title+' maxed')
- btn.title=!cost?'Fully upgraded':!unlocked?'Available between seasons':btn.disabled?'Need '+money(cost*100-selected.cash)+' more AOM':'Buy level '+(level+1)+' for '+cost+' AOM'
- btn.onclick=()=>{
- if(!buyUpgrade(id,k))return
- showGarage(id)
- $('garageNote').textContent=title+' upgraded to level '+(level+1)+' for '+cost+' AOM.'+(storageOK?'':' Keep this tab open. Storage unavailable.')
- raceAudio.ping(580+k*70,.18)
- }
- row.append(detail,btn);rows.append(row)
+ const equipped=$('garageLook')
+ equipped.replaceChildren()
+ equippedStyle(id).forEach((item,slot)=>{
+ const entry=document.createElement('div')
+ entry.append(textNode('dt',styleCategories[slot]),textNode('dd',cosmeticLabel(id,slot,item)))
+ equipped.append(entry)
  })
+ $('garageNote').hidden=storageOK
+ $('garageNote').textContent=storageOK?'':'Storage unavailable. Keep this tab open.'
  if(!$('garage').open)$('garage').showModal()
 }
 function bindGarage(){
  bindOwnership()
- $('autoInvest').onchange=updateStrategy
- $('garage').onclose=()=>{if(investAll())saveCup()}
  $('raceRates').textContent=racePrizes.join(' / ')
  $('garageButton').onclick=$('garageResults').onclick=()=>showGarage(cup.races.length===8?cupScores()[0].id:players.keys().next().value??garageTeam)
  $('garageClose').onclick=()=>$('garage').close()
@@ -18640,7 +19257,7 @@ function sparkle(dt){
 }
 function build(){
  if(root){root.traverse(o=>{if(o.isSprite&&o.parent?.userData.kind)o.material.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry?.userData.road)o.geometry.dispose()});scene.remove(root)}
- rotors=[];movers=[];winds=[];camY=0;root=group(scene);spinners=[];balls=[];fx=[]
+ rotors=[];movers=[];winds=[];roadFlows.length=0;camY=0;root=group(scene);spinners=[];balls=[];fx=[]
  let random=rng(map.seed+7)
  ribbon()
  startLights=[];flecks=[];fleckIndex=0;lastImpact=-1;followGrade=true;trackSides();followGrade=false;terrainBuild()
@@ -18669,12 +19286,24 @@ function sync(){
  for(let {o,h,offset} of winds)o.position.y=.53+(h-.53)*((sim.time*1.35+offset)%1)
 
  for(let a of sim.racers){
- if(a.pad!==a.hadPad){if(a.pad&&Math.abs(camZ-a.b.position.z)<14)raceAudio.whoosh(a.pad.kind);a.hadPad=a.pad}
+ if(a.pad!==a.hadPad){
+ if(a.pad){
+ noteFloorPickup(a,a.pad,sim.time)
+ if(Math.abs(camZ-a.b.position.z)<14)raceAudio.whoosh(a.pad.kind)
+ }
+ a.hadPad=a.pad
+ }
+ if(a.lastScoopLaunch!==a.heardScoopLaunch){
+ if(Math.abs(camZ-a.b.position.z)<14)raceAudio.whoosh('scoop')
+ a.heardScoopLaunch=a.lastScoopLaunch
+ }
  if(a.lift!==a.hadLift){if(a.lift&&Math.abs(camZ-a.b.position.z)<14)raceAudio.whoosh("lift");a.hadLift=a.lift}
  let ball=balls[a.id];ball.position.copy(a.b.position);ball.quaternion.copy(a.b.quaternion)
  if(a.finish!=null){let t=sim.time-a.finish;ball.position.z+=t*8;ball.visible=t<.8}
  shadeMarble(ball);updateRibbon(ball,a)
  }
+ updateFloorPadLights(sim.time)
+ syncRoadFlows(sim.time)
  for(let {p,g} of spinners)g.quaternion.copy(p.body.quaternion)
 }
 const nameOf=id=>players.get(id)||names[id]
@@ -18721,6 +19350,7 @@ function ui(){
  $('end').hidden=phase!=='end';$('count').hidden=phase!=='count'&&!paused
  $('count').textContent=paused?'Paused':Math.ceil(countdown)
  $('count').classList.toggle('stopped',paused)
+ if(!['race','count'].includes(phase))renderRaceCue(null)
  $('pause').title=paused?'Resume':'Pause'
  $('speed').className=rate===2?'fast':rate===.5?'slow':''
  icon('pause',paused?'play':'pause')
@@ -18737,13 +19367,13 @@ function newMap(first,stored){
  if(seasonMode){cup.pending={seed,first:map.biome};saveCup()}
  $('track').value=map.biome
  $('browseMaps').innerHTML=panorama(map.biome)
- map.preview=[...map.terrain.map(t=>({z:t.z,name:t.name})),...map.lifts.map(l=>({z:l.z,name:l.mode})),...map.rides.filter(r=>(r.kind in fairways||r.kind in spectacles)&&r.kind!=='buoys').map(r=>({z:r.z,name:carnival[r.kind]})),{z:map.length,name:'Finish line'}].sort((a,b)=>a.z-b.z)
+ map.preview=coursePreview(map)
  $('slopeLine').style.stroke='#'+districts[map.biome][2].toString(16).padStart(6,'0')
  lobby()
 }
 function lobby(){
  editingTeams=false;phase='lobby';rate=1;hold=0;$('speed').textContent='1×';paused=false;follow=null;camZ=camX=accum=resultsDelay=flashTime=0;$('flash').hidden=true
- raceAudio.reset();sim=simulation(map,order,seasonMode?cup.teams:null);rank=sim.racers.slice()
+ raceAudio.reset();sim=simulation(map,order);rank=sim.racers.slice()
  let lastSound=0
  for(let a of sim.racers)a.b.addEventListener('collide',e=>{
  if(Math.abs(camZ-a.b.position.z)>18||sim.time-lastSound<.055)return
@@ -18755,7 +19385,6 @@ function lobby(){
 }
 function start(){
  lockBets()
- if(investAll())saveCup()
  $('positions').dataset.order='';phase='count';countdown=3;prevSecond=3;raceAudio.unlock();raceAudio.ping(490,.25);ui();standings()
 }
 function pause(){
@@ -18788,6 +19417,102 @@ function raceClock(seconds){
  const ticks=Math.round(seconds*100)
  return Math.floor(ticks/6000)+':'+(ticks%6000/100).toFixed(2).padStart(5,'0')
 }
+const effectHints={
+ wind:'Air jets push the marbles across the road',
+ magnet:'The magnetic pull switches sides',
+ junction:'The lit lane gives marbles a speed boost',
+ belts:'The moving belts switch which lane drives forward',
+ conveyor:'One lane drives forward while the other slows marbles',
+ springworks:'Spring arms scoop up and launch marbles',
+ springs:'Swing ferries carry the pack diagonally across the road',
+ bucket:'A hoist lifts a basket and sets it down ahead',
+ ferry:'A suspended basket swings the marbles across',
+ springArm:'A spring arm catches and launches marbles',
+ keys:'Three spring-loaded scoops launch marbles in separate lanes',
+ relay:'Crossing the sensors switches the open gate',
+ wrecking:'Crossing the sensors releases the swinging ball',
+ trampoline:'Two spring arms catch and launch marbles toward the middle',
+ sling:'The field pulls marbles in and launches them forward',
+ pinball:'Bumper hits power the flippers',
+ roulette:'The spinning deck pulls the pack around',
+ discs:'Two spinning decks pull in opposite directions',
+ wheel:'Gondolas carry marbles up and over',
+ charge:'Two marbles bank speed, then the third gets a boost',
+ whirl:'The spinning floor pulls marbles around',
+ cyclone:'Marbles spin around before being launched',
+ line:'Follow the lit line for extra speed',
+ climb:'The lit lanes help marbles up the hill',
+ jump:'Marbles pick up speed before the crest',
+ lift:'The updraft lifts marbles into the tubes',
+ finish:''
+}
+function coursePreview(map){
+ return [
+ ...map.terrain.map(t=>({z:t.z,key:t.kind,name:t.name})),
+ ...map.lifts.map(l=>({z:l.z,key:'lift',name:l.mode})),
+ ...map.zones.map(z=>({z:z.z,key:'wind',name:'Crosswind'})),
+ ...map.pads.map(p=>({z:p.z,key:p.kind,name:padEffects[p.kind].title,pad:p})),
+ ...map.rides.filter(r=>r.kind in effectHints).map(r=>({z:r.z,key:r.kind,name:scoopNames[r.kind]||carnival[r.kind]})),
+ {z:map.length,key:'finish',name:'Finish line'}
+ ].sort((a,b)=>a.z-b.z)
+}
+function raceCueFor(map,focus,time,winning){
+ if(winning)return {title:'Winning time',detail:winning,state:'finish'}
+ if(!focus)return null
+ if(focus.wheelSeat||focus.waitingWheel)return {
+ title:'Ferris wheel',detail:focus.wheelSeat?'Riding over the top':'Waiting to board'
+ }
+ const scoop=focus.scoopSeat?.unit||focus.waitingScoop
+ if(scoop)return {title:scoopNames[scoop.ride.kind],detail:focus.waitingScoop?'Waiting for the scoop':
+ scoop.type==='ferry'?'Swinging across the track':scoop.type==='hoist'?'The basket is lifting the marbles':'The spring arm is about to launch'}
+ const release=focus.lastScoopLaunch
+ if(release&&time-release.time<1.15)return {title:scoopNames[release.kind],detail:release.kind==='ferry'||release.kind==='bucket'?'Back on the track':'Launched up and forward'}
+ const p=focus.b.position,z=p.z,pickup=focus.floorCue
+ if(pickup?.until>time)return pickup
+ const direction=n=>n<0?'Left':'Right'
+ const section=map.section(z)
+ if(section?.kind==='belts'&&z>=section.z+4&&z<section.z+36)return {
+ title:'Reversing belts',detail:section.flipAt<Infinity?'The belts are switching directions':
+ direction(section.open)+' lane drives forward · '+direction(-section.open)+' lane slows marbles'
+ }
+ if(section?.kind==='junction'&&z>=section.z+12&&z<section.z+31)return {
+ title:'Switchback junction',detail:direction(section.open)+' lane is ready to boost'
+ }
+ const wind=map.zones.find(o=>Math.abs(o.z-z)<4.4)
+ if(wind){
+ const strength=wind.sign*Math.cos(time*2.35)
+ return {title:'Crosswind',detail:Math.abs(strength)<.19?'The wind is changing direction':'Air jets pushing '+direction(strength).toLowerCase()}
+ }
+ const ride=map.rides.find(r=>Math.abs(r.z-z)<4.4&&r.kind!=='buoys')
+ if(ride?.kind==='magnet'){
+ const pole=Math.sin(ride.phase+time*ride.freq)
+ return {title:'Magnetic switch',detail:Math.abs(pole)<.15?'The magnetic field is crossing the middle':
+ 'Pulling toward the '+direction(pole).toLowerCase()+' side'}
+ }
+ if(ride?.kind==='conveyor')return {title:'Moving belts',detail:direction(ride.sign)+' lane drives forward · '+direction(-ride.sign)+' lane slows marbles'}
+ if(ride?.kind==='charge')return {title:'Power bank',detail:ride.hits%3===2?'The next marble gets the boost':'Collecting speed for the next boost'}
+ if(ride?.brokenCount)return {title:carnival[ride.kind],detail:ride.brokenCount+' of '+ride.breaking.length+' pieces cleared'}
+ if(ride&&ride.kind in effectHints)return {title:scoopNames[ride.kind]||carnival[ride.kind],detail:effectHints[ride.kind]}
+ const lift=map.lifts.find(l=>z>=l.z&&z<l.z+13+l.len)
+ if(lift)return {title:lift.mode,detail:z<lift.z+13?'The updraft is lifting the marbles':'Rolling through the tubes'}
+ if(section&&effectHints[section.kind]&&section.kind!=='junction'&&section.kind!=='belts'){
+ return {title:section.name,detail:effectHints[section.kind]}
+ }
+ const next=map.preview.find(item=>item.z>z+1&&item.z<=z+32&&item.key!==section?.kind&&(item.pad||item.key in effectHints))
+ if(!next)return null
+ const detail=effectHints[next.key]||(next.key==='dash'?'Adds forward speed':'')
+ return {title:next.name,detail,distance:Math.ceil(next.z-Math.max(0,z)),state:'ahead'}
+}
+function renderRaceCue(cue){
+ $('raceCue').hidden=!cue
+ if(!cue)return
+ $('raceCue').dataset.state=cue.state||'live'
+ for(const [id,value] of [['cueTitle',cue.title],['cueDetail',cue.detail||''],['cueDistance',cue.distance?cue.distance+' m':'']]){
+ const node=$(id)
+ if(node.textContent!==value)node.textContent=value
+ }
+}
+
 function standings(){
  const signature=rank.map(a=>a.id).join('')+'-'+follow+'-'+Array.from(players.keys()).join(',')
  if($('positions').dataset.order!==signature){
@@ -18816,13 +19541,8 @@ function standings(){
  })
  const desktop=innerWidth>760
  const focus=rank.find(r=>r.id===follow)||rank.find(r=>r.finish==null)
- const next=focus&&map.preview.find(item=>item.z>focus.b.position.z+1)
- const section=focus&&map.section(focus.b.position.z)
- const cue=section&&(section.kind in roadChallenges)?currentRoadCue(section):''
- const celebrating=hold>0&&sim.finished.length>0
- $('coming').classList.toggle('winning',celebrating)
- $('coming').classList.toggle('road-cue',!!cue&&!celebrating)
- $('coming').textContent=celebrating?raceClock(sim.finished[0].finish):cue||(next?next.name+' · '+Math.ceil(next.z-Math.max(0,focus.b.position.z))+' m':'')
+ const winning=hold>0&&sim.finished.length?raceClock(sim.finished[0].finish):''
+ renderRaceCue(raceCueFor(map,focus,sim.time,winning))
  $('roundChip').textContent=seasonMode?'Race '+(cup.races.length+1)+' / 8':'Single race'
  $('time').textContent=desktop?raceClock(sim.time):(seasonMode?'R'+(cup.races.length+1)+' · ':'')+sim.time.toFixed(2)+' s'
  $('distance').textContent=sim.finished.length+' / 8 finished'+(desktop?'':follow==null?' · Auto camera':' · Following '+nameOf(follow))
@@ -18890,11 +19610,12 @@ function frameCamera(dt){
  camX+=(x-camX)*smooth
  let lift=map.lifts.find(l=>camZ>=l.z&&camZ<=l.z+13+l.len+9)
  let feature=map.specials.find(f=>Math.abs(camZ-f.z)<6)
- let featureName=feature&&({...carnival,orbit:'Orbit',piston:'Pop-up pistons',wind:'Crosswind',swing:'Swing gate',twins:'Twin rotors',island:'Split lanes',weave:'Slalom'})[feature.type]
+ let featureName=feature&&({...carnival,...scoopNames,orbit:'Orbit',piston:'Pop-up pistons',wind:'Crosswind',swing:'Swing gate',twins:'Twin rotors',island:'Split lanes',weave:'Slalom'})[feature.type]
  let terrain=map.section(camZ)
  const landmark=map.landmarks?.find(p=>Math.abs(p.z-camZ)<10)
  let label=map.title+(feature?.type==='buoys'&&terrain?' · '+terrain.name+' slalom':landmark?' · '+landmark.name:terrain?' · '+terrain.name:lift?' · '+lift.mode:featureName?' · '+featureName:'')
- if($('zone').textContent!==label)$('zone').textContent=label
+ const caption=$('raceCue').hidden?label:map.title
+ if($('zone').textContent!==caption)$('zone').textContent=caption
  let raised=lift?lift.h*Math.max(0,Math.min(1,(camZ-lift.z)/6,(lift.z+22+lift.len-camZ)/9)):0
  // Use a damped speed response so small collisions don't pulse the field of view.
  let racing=phase==='race'&&hold<=0&&!target.finish
@@ -18903,7 +19624,7 @@ function frameCamera(dt){
  speedZoom+=(desired-speedZoom)*(1-Math.exp(-dt*2.9))
  let ground=map.heightAt(camZ+1.5),slope=(map.heightAt(camZ+6)-map.heightAt(camZ-3))/9
  gradeView+=(Math.abs(slope)-gradeView)*(1-Math.exp(-dt*2.7))
- let flight=racing&&!lift?Math.max(0,Math.min(2.4,target.b.position.y-R-map.surfaceHeight(target.b.position.x,target.b.position.z))):0
+ let flight=racing&&!lift?Math.max(0,Math.min(target.wheelSeat?5.8:target.scoopSeat?3.1:2.4,target.b.position.y-R-map.surfaceHeight(target.b.position.x,target.b.position.z))):0
  camY+=(ground+raised+flight*.52-camY)*smooth
  let distance=pre?Math.max(19.9,21.5/Math.max(.25,aspect-(mobile?0:350/w))):Math.max(22,22/aspect)*(1+speedZoom)
  // Leave room for the riverbanks beside the racing line.
@@ -18914,7 +19635,7 @@ function frameCamera(dt){
  // Give tall rides a shallower viewing angle and keep the axle inside the frame.
  let tower=0
  if(!mobile&&!pre)for(const ride of map.rides){
- if(ride.kind!=='mill'&&ride.kind!=='fort'&&ride.kind!=='cradle')continue
+ if(ride.kind!=='mill'&&ride.kind!=='fort'&&ride.kind!=='cradle'&&ride.kind!=='wheel')continue
  const q=Math.max(0,1-Math.abs(ride.z-camZ-1)/14)
  tower=Math.max(tower,q*q*(3-2*q))
  }
