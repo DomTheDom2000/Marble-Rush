@@ -53,6 +53,7 @@ dialog p{text-align:left}
 @media(max-height:680px) and (min-width:761px){#panel{padding:16px;top:55%;width:310px;max-height:calc(100% - 80px)}.pick{height:49px}#summary{margin-top:8px}.go{height:44px;margin-top:8px}#panel p{margin:5px 0 9px}#board{max-height:70vh}}
 @media(max-width:760px){#brand{top:12px;left:12px;font-size:21px}#brand svg{width:32px!important}#tools{top:12px;right:10px;gap:5px}#tools button{width:35px;height:35px;border-radius:12px}#course,#race{top:58px;height:35px;font-size:12px}#panel{top:auto;bottom:10px;left:50%;transform:translateX(-50%);width:min(96vw,460px);padding:13px}#panel p{margin:4px 0 8px;font-size:12px}h1{font-size:21px}#options{grid-template-columns:repeat(4,1fr);gap:4px}.pick{height:68px;flex-direction:column;padding:4px;gap:0;border-radius:12px}.pick button{flex-direction:column;font-size:11px;gap:3px}.pick input{font-size:11px;text-align:center}.orb{width:30px;height:30px}#summary{margin-top:7px;font-size:12px}.go{height:43px;margin:7px 0 3px;font-size:16px}#board{top:105px;left:6px;transform:none;width:108px;padding:5px;border-radius:12px}#board h2,#board small{display:none}.row{font-size:11px;gap:4px;padding:4px}.row .orb{width:15px;height:15px}.row strong{width:13px}#progress{width:91vw}#flash{top:50%;font-size:23px}#count{font-size:66px}}
 #track{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;max-width:170px}
+@media(max-width:360px){#tools{gap:4px}#tools button{width:30px}}
 #course{white-space:nowrap}#zone{color:#ffdc76}
 @media(min-width:761px) and (max-width:960px){#brand{font-size:21px;left:15px}}
  .seg{background:#e8eff3;display:flex;gap:3px;padding:4px;border-radius:13px;margin:0 0 15px}
@@ -87,17 +88,27 @@ dialog p{text-align:left}
 #championForm label,#championForm legend{display:block;font-size:13px;font-weight:800}
 #championForm input:not([type=radio]),#championForm select{display:block;width:100%;margin-top:5px;border:1px solid #cbd9e2;border-radius:11px;padding:10px;background:white;color:inherit;font:inherit;font-size:16px}
 #championForm fieldset{margin:15px 0;padding:0;border:0}
-#pastColors{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
-#pastColors label{cursor:pointer;position:relative;text-align:center;padding:7px 0;background:#eff4f7;border:2px solid transparent;border-radius:13px;font-size:12px}
-#pastColors label:has(:checked){background:#def6ef;border-color:#067d70}
-#pastColors label:has(:focus-visible){outline:2px solid #142d46}
-#pastColors input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
-#pastColors .orb{display:block;width:29px;height:29px;margin:0 auto 5px}
+.pastPalette{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.pastPalette label{cursor:pointer;position:relative;text-align:center;padding:7px 0;background:#eff4f7;border:2px solid transparent;border-radius:13px;font-size:12px}
+.pastPalette label:has(:checked){background:#def6ef;border-color:#067d70}
+.pastPalette label:has(:focus-visible){outline:2px solid #142d46}
+.pastPalette input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.pastPalette .orb{display:block;width:29px;height:29px;margin:0 auto 5px}
+#pastError{color:#aa3624;margin:0 0 10px}
 #pastDetails{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
 #pastActions{display:flex;justify-content:space-between;margin-top:12px}
 #pastActions button{padding:8px;color:#186878;border-radius:10px;font-size:13px}
 #pastActions #pastRemove{color:#aa3624}
 #championForm p{font-size:13px}
+#saveBackup{width:min(440px,94vw);text-align:left}
+#saveBackup header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#backupClose{flex:none;width:36px;height:36px;border-radius:12px;background:#e8eff3;font-size:23px}
+#backupExport{width:100%;padding:11px;border-radius:12px;background:#e0f6ee;color:#075e56;font-weight:850}
+#backupFileLabel{display:block;margin-top:18px;font-weight:850}
+#backupFile{display:block;margin-top:6px;max-width:100%;font-size:14px}
+#backupFile::file-selector-button{border:0;padding:8px 10px;margin-right:8px;border-radius:9px;background:#e8eff3;font:inherit;color:inherit;cursor:pointer}
+#backupStatus{min-height:1.5em;margin:10px 0 0;overflow-wrap:anywhere}
+#backupStatus[data-error=true]{color:#a53622}
 #resultTabs button{white-space:nowrap;padding-inline:3px}
 #resultTabs #podiumTab{flex:.75}
 #results .row{gap:6px;padding:6px}
@@ -196,6 +207,7 @@ dialog p{text-align:left}
  #time{min-width:77px;text-align:center;letter-spacing:.3px}
  #race #speed.fast{background:#ffdc81;color:#684300}
  #race #speed.slow{background:#d7e8ff;color:#185282}
+ #race #speed:disabled{cursor:default;transform:none;filter:none}
  #race #quit{font-size:21px}
  #positions .row{position:relative;justify-content:flex-start;background-color:transparent;width:100%;text-align:left;transition:background .2s;transform:none;font-weight:650}
  #positions .row.mine{background:#e4f6ed}
@@ -313,6 +325,11 @@ dialog p{text-align:left}
 #championHistory button{border:1px solid #ffffff36;background:#ffffff0b;border-radius:12px;color:#fff5da;font-size:14px;padding:10px 15px}
 #championHistory button:hover{background:#ffffff20}
 #championHistory #championsClose{width:40px;height:40px;font-size:24px;padding:0}
+#championTabs{display:flex;gap:6px;padding:0 30px 16px}
+#championTabs button{flex:1;max-width:180px}
+#championTabs button[aria-selected=true]{background:#ffdf91;color:#53370c;border-color:#ffdf91}
+#pairEmblem{position:absolute;left:50%;top:36.25%;transform:translate(-50%,-50%);display:flex;gap:4%}
+#pairEmblem .orb{width:clamp(8px,2.4vw,25px);height:auto;aspect-ratio:1}
 #honour{display:flex;align-items:center;position:relative;isolation:isolate;border-block:1px solid #ffda8066;padding:6px 3% 6px 1%;overflow:hidden;
  background:radial-gradient(ellipse at 16% 85%,#ffb83850,transparent 35%),radial-gradient(ellipse at 35% 20%,#2d547d,transparent 75%),#101e39}
 #honour:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 6deg at 16% 62%,#ffe4a009 0 10deg,transparent 11deg 23deg),linear-gradient(115deg,transparent 13%,#fffff515 14%,transparent 23%);mask-image:linear-gradient(90deg,black,transparent 75%)}
@@ -361,11 +378,9 @@ dialog p{text-align:left}
 #ownershipButton{margin-left:auto;background:#173951;color:white;border-radius:12px;padding:9px 13px;font-size:13px}
 #ownershipButton svg{width:18px;height:18px;stroke:#80ead2}
 #garage #garageClose{margin-left:0}
-#ownership{width:min(565px,94vw);text-align:left}
-#ownership p{font-size:13px;margin:9px 0 15px}
-#parentRow,#poolActions,#poolSummary,#childTeams label{display:flex;align-items:center;gap:10px}
+#parentRow,#poolActions,#childTeams label{display:flex;align-items:center;gap:10px}
 #parentRow,#childTeams{margin:8px 0 15px}
-#ownership .orb{display:block;width:28px;height:28px}
+#ownershipEditor .orb{display:block;width:28px;height:28px}
 #parentTeam{flex:1;font:inherit;color:inherit;background:#edf3f7;border:1px solid #d5e0e6;border-radius:12px;padding:10px}
 #childTeams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #childTeams label{border:2px solid transparent;border-radius:13px;padding:8px;background:#eef3f6;cursor:pointer;font-size:14px}
@@ -375,7 +390,6 @@ dialog p{text-align:left}
 #childTeams small,#childTeams b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #childTeams small{color:#536b7d;margin-top:3px}
 #childTeams input{margin-left:auto;accent-color:#007766;width:18px;height:18px;flex:none}
-#poolSummary{justify-content:space-between;background:#15334b;color:white;padding:13px 15px;border-radius:13px}
 #poolMoney{color:#8df4dc;font-size:20px}
 #poolActions button{padding:12px 18px;background:#ebf1f5;border-radius:12px}
 #poolActions #poolSave{background:#007460;color:white;flex:1}
@@ -384,8 +398,6 @@ dialog p{text-align:left}
 #garageTeams small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #garage header{flex-wrap:wrap;gap:10px}
 #garage #ownershipButton{margin-left:0}
-#ownershipMapButton{margin-left:auto;background:#ddf4ef;color:#075e56;font-size:13px;border-radius:12px;padding:9px 13px}
-#ownershipMapButton svg{width:18px;height:18px}
 #ownershipMap{width:min(980px,95vw);padding:0;text-align:left;background:#f5f8fa}
 #ownershipMap header{display:flex;align-items:center;padding:20px 26px;background:linear-gradient(112deg,#244f66,#11283f);color:white}
 #mapSummary{display:block;color:#a6f2e3;font-size:13px;margin-top:5px}
@@ -509,16 +521,65 @@ dialog p{text-align:left}
 #betCancel{background:#e8eff2;padding:11px;border-radius:10px}
 #removeBettor{font-size:12px;color:#9e3c37;margin:9px auto 0;background:none}
 #casino footer{background:#f4f1e7;color:#526678;text-align:center;font-size:12px;line-height:1.55;padding:12px}
+#championList .championPair{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+#championList .championPair .orb{width:26px;height:26px;margin:0}
+#seasonFormatButton{display:block;width:100%;margin:7px 0 0;padding:7px 10px;background:#e8f4f1;color:#075e56;font-size:12px;border-radius:10px}
+#seasonFormatButton[hidden]{display:none}
+#seasonSetup{width:min(550px,94vw);text-align:left;padding:20px}
+#seasonSetup header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+#closeSeasonSetup{border-radius:50%;width:34px;height:34px;background:#edf3f5;font-size:20px}
+#setupModes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#setupModes button{display:block;border:2px solid #e0eaef;border-radius:12px;text-align:left;padding:9px 10px;background:#f1f6f7}
+#setupModes button[aria-pressed=true]{border-color:#168e80;background:#e7f7f2}
+#setupModes small{display:block;font-size:12px;font-weight:600;color:#476374;margin-top:3px}
+#setupPairs{display:grid;gap:5px;margin:9px 0 12px}
+.setupPair{display:grid;grid-template-columns:49px repeat(2,minmax(0,1fr));align-items:center;gap:6px;padding:5px 6px;border-radius:10px;background:#edf3f6}
+.setupPair label{display:flex;align-items:center;gap:5px;min-width:0}
+.setupPair .orb{width:16px;height:16px;flex-shrink:0}
+.setupPair select{width:100%;min-width:0;font:inherit;color:#17364a;border:1px solid #bdcdd5;border-radius:8px;padding:5px 2px;background:#fff}
+.setupPair b,#pairOptions p{font-size:12px;color:#405d70}
+#pairOptions p{margin:0}
+.pairMark{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pairMark .orb,.row .pairMark .orb{width:17px;height:17px}
+.pairMark .orb+.orb{margin-left:-3px}
+.podiumStep .pairMark .orb{width:24px;height:24px}
+.podiumStep .pairMark{min-width:45px}
+.partnerDot{width:9px;height:9px;border-radius:50%;flex:none;outline:1px solid #ffffff84}
+#ownershipLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,31%);gap:20px;align-items:start}
+#ownershipEditor{border:1px solid #dfe9ed;border-radius:13px;padding:12px;background:#fff}
+#ownershipEditor p{font-size:12px;margin:5px 0;color:#526d7d}
+#ownershipEditor .orb{width:23px;height:23px}
+#ownershipEditor #childTeams{grid-template-columns:1fr}
+#ownershipEditor #poolActions{display:flex;justify-content:flex-end}
+@media(max-width:680px){
+ #seasonSetup{padding:14px}
+ .setupPair{grid-template-columns:38px repeat(2,minmax(0,1fr))}
+ .setupPair .orb{display:none}
+ #ownershipLayout{grid-template-columns:1fr;gap:13px}
+ #ownershipMap header{padding:13px 15px}
+ #ownershipMap main{padding:12px 14px}
+ .row .pairMark .orb{width:13px;height:13px}
+ .partnerDot{width:6px;height:6px}
+}
 </style>
 <body><canvas id="scene"></canvas><div id="labels"></div>
 <div id="brand"><svg viewBox="0 0 50 40" style="width:49px;height:40px;stroke:white;stroke-width:4"><path d="M7 10h19M2 19h19M8 28h20"/><circle cx="31" cy="19" r="15" fill="#ff6428"/><path d="M24 16q2-5 7-5"/></svg><div>MARBLE <em>RUSH</em></div></div>
 <div id="course"><button id="browseMaps" title="Browse all maps" aria-label="Browse all maps" aria-haspopup="dialog"></button><select aria-label="Race scenery" id="track"></select><span>720 m</span><button id="shuffle" title="Generate a new course"></button></div>
-<div id="tools"><button id="sound" title="Audio settings" aria-label="Audio settings" aria-controls="mixPanel" aria-expanded="false"></button><button id="full" title="Fullscreen"></button><button id="help" title="How to play">?</button></div>
+<div id="tools"><button id="backupOpen" title="Save backup" aria-label="Save backup" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M12 3v12m-5-5 5 5 5-5"/></svg></button><button id="sound" title="Audio settings" aria-label="Audio settings" aria-controls="mixPanel" aria-expanded="false"></button><button id="full" title="Fullscreen"></button><button id="help" title="How to play">?</button></div>
+<dialog id="saveBackup" aria-labelledby="backupTitle">
+<header><h1 id="backupTitle">Save backup</h1><button id="backupClose" type="button" aria-label="Close save backup">×</button></header>
+<p>Move your season progress, team names, championship histories, Garage, bets and audio settings to another device.</p>
+<button id="backupExport" type="button">Export save</button>
+<label id="backupFileLabel" for="backupFile">Import a save</label>
+<input id="backupFile" type="file" accept=".json,application/json" aria-describedby="backupStatus">
+<p id="backupStatus" role="status"></p>
+<button class="go" id="backupImport" type="button" hidden>Replace local save</button>
+</dialog>
 <section class="card" id="mixPanel" aria-label="Audio settings" hidden>
 <label for="music">Music<output id="musicLevel"></output></label><input id="music" type="range" min="0" max="100">
 <label for="effects">Sound effects<output id="effectsLevel"></output></label><input id="effects" type="range" min="0" max="100">
 <button id="silence">Mute all</button></section>
-<section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><div id="tally"></div><div id="options"></div><div id="teamActions"><button id="editTeams">Edit teams</button><button id="clearTeams">Reset all names</button></div><div id="summary"></div><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
+<section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><div id="tally"></div><div id="options"></div><div id="teamActions"><button id="editTeams">Edit teams</button><button id="clearTeams">Reset all names</button></div><div id="summary"></div><button id="seasonFormatButton" aria-haspopup="dialog" hidden></button><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
 <div id="count" hidden></div><div id="race" hidden><b id="roundChip"></b><span id="time"></span><button id="speed" style="width:44px" title="Cycle playback speed">1×</button><button id="pause" title="Pause"></button><button id="quit" title="Return to picks">×</button></div>
 <section id="board" class="card" hidden><h2>Live standings</h2><div id="positions"></div><button id="cameraMode" title="Return to the lead marble"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></svg><span>Auto camera</span></button></section>
 <div id="progress" hidden><div id="rail"><svg viewBox="0 0 720 32" preserveAspectRatio="none" aria-label="Course elevation"><path id="slopeFill"/><path id="slopeLine"/></svg></div><div id="readout"><b id="zone"></b><span id="distance"></span></div><div id="raceCue" hidden><div id="cueText"><strong id="cueTitle"></strong><small id="cueDetail"></small></div><span id="cueDistance"></span></div></div>
@@ -541,9 +602,9 @@ dialog p{text-align:left}
 <footer>Returns include your stake. Teams outside the top three pay nothing.<br><span id="casinoFoot"></span></footer>
 </dialog>
 <dialog id="garage" aria-labelledby="garageHeading">
-<header><h1 id="garageHeading">Team garage</h1><button id="ownershipMapButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 12h4M16 5h-4v14h4"/></svg>Team ownership map</button><button id="ownershipButton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Shared ownership</button><button id="garageClose" aria-label="Close garage">×</button></header>
+<header><h1 id="garageHeading">Team garage</h1><button id="ownershipButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></svg>Ownership</button><button id="garageClose" aria-label="Close garage">×</button></header>
 <div id="garageLayout">
-<section><div class="garageSub">Teams <span>Balance · AOM</span></div><div id="garageTeams"></div></section>
+<section><div class="garageSub">Marbles <span>Balance · AOM</span></div><div id="garageTeams"></div></section>
 <section>
 <div id="garageTop"><div id="garageHero"></div><div><small id="garageColor"></small><h2 id="garageTitle"></h2></div><div id="funds"><small id="fundLabel">Available AOM</small><strong id="balance"></strong></div></div>
 <div id="ledger"><div>Last race<b id="lastRacePrize"></b></div><div>Season prize<b id="lastPrize"></b></div><div>Last interest<b id="earned"></b></div><div>Next interest<b id="projected"></b></div></div>
@@ -554,7 +615,7 @@ dialog p{text-align:left}
 <div id="garageNote" role="status"></div>
 </section>
 </div>
-<footer><b>AOM buys cosmetics.</b> Each race pays <b id="raceRates"></b> AOM by finish position. DNFs earn zero. Unspent cash earns 2% before payouts. After race 8, teams also earn <b>1,200 / 1,000 / 900 / 800 / 700 / 600 / 500 / 400</b> AOM in championship order. Single races use stock marbles.</footer>
+<footer><b>AOM buys cosmetics.</b> Each race pays <b id="raceRates"></b> AOM by finish position. DNFs earn zero. Unspent cash earns 2% before payouts. After race 8, season prizes follow the standings. Partners share their pair’s prize evenly. Single races use stock marbles.</footer>
 </dialog>
 <dialog id="styleShop" aria-labelledby="styleTitle">
 <header><h1 id="styleTitle">Cosmetics</h1><div><small id="styleWallet"></small><b id="styleCash"></b></div><button id="styleClose" aria-label="Close cosmetics">×</button></header>
@@ -564,27 +625,33 @@ dialog p{text-align:left}
 </div>
 </dialog>
 <dialog id="ownershipMap" aria-labelledby="mapHeading">
-<header><div><h1 id="mapHeading">Team ownership map</h1><span id="mapSummary"></span></div><button id="mapClose" aria-label="Close ownership map">×</button></header>
-<main><p id="mapGuide"></p>
-<section id="groupsPanel"><h2>Shared ownership</h2><div id="ownershipGroups"></div></section>
-<section id="independentPanel"><h2>Independent teams</h2><div id="independentTeams"></div></section>
-</main></dialog>
-<dialog id="ownership" aria-labelledby="poolHeading">
-<h1 id="poolHeading">Shared ownership</h1>
-<p id="poolRules"></p>
-<label for="parentTeam">Parent team</label>
+<header><div><h1 id="mapHeading">Ownership</h1><span id="mapSummary"></span></div><button id="mapClose" aria-label="Close ownership">×</button></header>
+<main><p id="mapGuide">Linked marbles pool AOM under the owner. Departing marbles take an equal share. Season pairings are set separately.</p>
+<div id="ownershipLayout">
+<div>
+<section id="groupsPanel"><h2>Linked groups</h2><div id="ownershipGroups"></div></section>
+<section id="independentPanel"><h2>Independent marbles</h2><div id="independentTeams"></div></section>
+</div>
+<section id="ownershipEditor" aria-labelledby="ownershipEditorTitle">
+<h2 id="ownershipEditorTitle">Edit links</h2>
+<label for="parentTeam">Owner marble</label>
 <div id="parentRow"><span id="parentOrb"></span><select id="parentTeam"></select></div>
-<strong>Child teams</strong>
 <div id="childTeams"></div>
-<div id="poolSummary"><span id="poolSize"></span><b id="poolMoney"></b></div>
-<p>Cosmetic purchases draw from the shared wallet and belong to the selected marble. Leaving teams keep their cosmetics and take an equal share of the wallet. <b id="poolExit"></b></p>
-<div id="poolActions"><button id="poolCancel">Cancel</button><button id="poolSave">Save ownership</button></div>
-</dialog>
+<div id="poolActions"><button id="poolSave">Save links</button></div>
+<p id="ownershipStatus" role="status"></p>
+</section>
+</div>
+</main></dialog>
 <dialog id="gallery" aria-labelledby="galleryTitle"><header><h1 id="galleryTitle">Choose a map</h1><button id="galleryClose" aria-label="Close map gallery">×</button></header><div id="mapGrid"></div><small>Changing scenery keeps the same course layout.</small></dialog>
 <dialog id="champions" aria-labelledby="championsHeading">
 <div id="championHistory">
 <header><h1 id="championsHeading" tabindex="-1" autofocus>Hall of <span>Champions</span></h1>
 <button id="pastAdd">＋ Add past champion</button><button id="championsClose" aria-label="Back to game">×</button></header>
+<div id="championTabs" role="tablist" aria-label="Championship format">
+<button id="soloChampions" type="button" role="tab" aria-selected="true" aria-controls="championArchive">Individual</button>
+<button id="teamChampions" type="button" role="tab" aria-selected="false" aria-controls="championArchive" tabindex="-1">Team</button>
+</div>
+<div id="championArchive" role="tabpanel" aria-labelledby="soloChampions" tabindex="0">
 <section id="honour">
 <div id="trophyArt">
 <svg viewBox="0 0 300 240" aria-hidden="true">
@@ -626,17 +693,20 @@ dialog p{text-align:left}
 <g class="glints"><use href="#gleam" x="95" y="32"/><use href="#gleam" x="217" y="133"/><use href="#gleam" x="70" y="122"/></g>
 <g class="glints"><use href="#gleam" x="249" y="42"/><use href="#gleam" x="122" y="193"/><use href="#gleam" x="20" y="74"/></g>
 </svg>
-<canvas id="winningMarble" width="208" height="208" hidden aria-hidden="true"></canvas></div>
+<canvas id="winningMarble" width="208" height="208" hidden aria-hidden="true"></canvas><div id="pairEmblem" hidden aria-hidden="true"></div></div>
 <div id="legacy" aria-live="polite"></div><aside id="records"></aside>
 </section>
 <div id="archiveBar"><h2>Season banners</h2><span id="championCaption"></span></div>
 <ol id="championList" aria-label="Season winners"></ol>
 </div>
+</div>
 <form id="championForm" hidden>
 <h2 id="pastTitle">Add past champion</h2>
 <p>Season 1 is the oldest. Past winners appear before automatically recorded champions.</p>
-<label>Champion name<input id="pastName" required maxlength="40" autocomplete="off" placeholder="Team name"></label>
-<fieldset><legend>Champion color</legend><div id="pastColors"></div></fieldset>
+<label>Champion name<input id="pastName" required maxlength="40" autocomplete="off"></label>
+<fieldset><legend id="pastColorLabel">Champion color</legend><div class="pastPalette" id="pastColors"></div></fieldset>
+<fieldset id="pastPartner" hidden disabled><legend>Second marble color</legend><div class="pastPalette" id="pastPartnerColors"></div></fieldset>
+<p id="pastError" role="alert" hidden></p>
 <div id="pastDetails"><label>Season<select id="pastSeason"></select></label>
 <label>Points (optional)<input id="pastPoints" type="number" min="0" step="1" placeholder="Unknown"></label></div>
 <button class="go" type="submit">Save champion</button>
@@ -644,8 +714,17 @@ dialog p{text-align:left}
 </form>
 <small id="championStorage"></small>
 </dialog>
-<dialog id="cupInfo"><h1>Season standings</h1><p>All eight colors score 12, 9, 7, 5, 4, 3, 2 or 1 point by finish position. A DNF earns zero. Ties go to the most wins, then seconds, then lower places and finally the lowest total time.</p><div id="cupList"></div><h2>Race calendar</h2><div id="raceHistory"></div><button class="go" id="cupClose">Back to track</button><button id="resetCup">Reset season</button></dialog>
-<dialog id="info" class="card"><h1>How to race</h1><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Edit teams between races or use Reset all names to release every color. Gold sparkles mark the defending champion. Repeat winners shine brighter, and back-to-back champions get an extra ring of stars. Tap the trophy for points and the schedule. Single races leave your season untouched.</p><p>Pass the screen around. Pick a color and edit your name. Click × or the chosen marble to release it. All eight race, including any unclaimed colors.</p><p>Each season race earns 2% interest on saved money, then awards 5–50 AOM to each finisher. Final standings pay all eight teams. Spend AOM on paint, finishes, liveries and effects in the team garage. Each marble keeps its own collection, including in a shared wallet. Single races use stock looks and earn no AOM.</p><p>The first marble across the line wins the race. The fastest player also gets bragging rights. The camera follows the leader, then the remaining racers. Tap a standing to follow that marble, or tap again for auto.</p><p>Each race stays in one landscape. The season rotates through all eight before repeating. You can override the scenery in the top menu. Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Powered belts help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone into a fast exit. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Watch the belt treads to see which lane is moving forward. The trackside sensors reverse the belts, and twin catapults launch marbles toward the middle.</p><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Use the speaker to change music and sound effects. Space pauses the race. Tap 1× to cycle through double speed, slow motion and normal speed. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p><button class="go" id="close">Got it</button></dialog>
+<dialog id="seasonSetup" aria-labelledby="seasonSetupTitle">
+<header><h1 id="seasonSetupTitle">Season format</h1><button id="closeSeasonSetup" aria-label="Close season setup">×</button></header>
+<div id="setupModes">
+<button id="formatIndividual" type="button">Individual season<small>Each marble scores its own points.</small></button>
+<button id="formatPairs" type="button">Team season<small>Four pairs combine both finishes.</small></button>
+</div>
+<section id="pairOptions" hidden><p>Choose the four pairs. Selecting a marble swaps it into that spot. Pairs lock when race 1 starts.</p><div id="setupPairs"></div></section>
+<button class="go" id="saveSeasonFormat">Save season format</button>
+</dialog>
+<dialog id="cupInfo" aria-labelledby="cupTitle"><h1 id="cupTitle">Season standings</h1><p id="cupScoring"></p><div id="cupList"></div><h2>Race calendar</h2><div id="raceHistory"></div><button class="go" id="cupClose">Back to track</button><button id="resetCup">Reset season</button></dialog>
+<dialog id="info" class="card"><h1>How to race</h1><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Edit teams between races or use Reset all names to release every color. Gold sparkles mark the defending champion. Repeat winners shine brighter, and back-to-back champions get an extra ring of stars. Tap the trophy for points and the schedule. Single races leave your season untouched.</p><p>Pass the screen around. Pick a color and edit your name. Click × or the chosen marble to release it. All eight race, including any unclaimed colors.</p><p>Each season race earns 2% interest on saved money, then awards 5–50 AOM to each finisher. Final standings pay all eight marbles. In a team season, partners combine their points and split their pair’s season prize evenly. Spend AOM on paint, finishes, liveries and effects in the team garage. Owners share an AOM wallet with their linked marbles. Cosmetic collections belong to each marble. Single races use stock looks and earn no AOM.</p><p>The first marble across the line wins the race. The fastest player also gets bragging rights. The camera follows the leader, then the remaining racers. Tap a standing to follow that marble, or tap again for auto.</p><p>Each race stays in one landscape. The season rotates through all eight before repeating. You can override the scenery in the top menu. Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Powered belts help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone into a fast exit. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Watch the belt treads to see which lane is moving forward. The trackside sensors reverse the belts, and twin catapults launch marbles toward the middle.</p><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Use the speaker to change music and sound effects. Space pauses the race. Tap the speed button to cycle through double speed, slow motion and normal speed. After the first three marbles finish, the rest of the race runs at 2×. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p><button class="go" id="close">Got it</button></dialog>
 <script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -15532,64 +15611,180 @@ const awards=[12,9,7,5,4,3,2,1],storageKey='marbleRush.cup.1'
 function freshCup(champions=[],teams=null){
  let calendar=circuits.map((_,i)=>i)
  for(let i=7;i>0;i--){let j=Math.floor(Math.random()*(i+1));[calendar[i],calendar[j]]=[calendar[j],calendar[i]]}
- return {calendar,champions,teams,recorded:false,races:[],roster:[],pending:null,results:false}
+ return {calendar,champions,teams,format:null,pairs:null,recorded:false,races:[],roster:[],pending:null,results:false}
 }
 let cup=freshCup(),seasonMode=true,showTable=false,storageOK=true
 try{
  let saved=JSON.parse(localStorage.getItem(storageKey))
  if(saved&&saved.calendar?.length===8&&saved.races?.length<=8&&Array.isArray(saved.roster))cup=saved
 }catch{storageOK=false}
-if(!Array.isArray(cup.champions))cup.champions=[]
-// The eighth result already contains this season's winner in the archive.
-function defendingMarble(){
- if(!seasonMode)return -1
- const champion=cup.champions.at(cup.recorded?-2:-1)
- return champion?colors.indexOf(champion.color):-1
+const defaultPairs=[[0,1],[2,3],[4,5],[6,7]]
+function validPairs(pairs){
+ if(!Array.isArray(pairs)||pairs.length!==4||pairs.some(pair=>!Array.isArray(pair)||pair.length!==2))return false
+ const ids=pairs.flat()
+ return new Set(ids).size===8&&ids.every(id=>Number.isInteger(id)&&id>=0&&id<8)
 }
-function defenderTier(){
- const id=defendingMarble()
- if(id<0)return 0
+function normalizeCup(state){
+ if(!Array.isArray(state.champions))state.champions=[]
+ if(state.format!=='individual'&&!(state.format==='pairs'&&validPairs(state.pairs))){
+ state.format=state.races.length?'individual':null
+ state.pairs=null
+ }
+}
+normalizeCup(cup)
+function pairSeason(){return seasonMode&&cup.format==='pairs'}
+function seasonEntrants(){
+ return (cup.format==='pairs'?cup.pairs:names.map((_,id)=>[id])).map(members=>({
+ id:members[0],members,name:members.map(nameOf).join(' & ')
+ }))
+}
+function racePartner(id){
+ if(!pairSeason())return null
+ return cup.pairs.find(pair=>pair.includes(id))?.find(member=>member!==id)??null
+}
+function teamMark(members){
+ if(members.length===1)return orb(members[0])
+ const mark=document.createElement('span')
+ mark.className='pairMark'
+ mark.append(...members.map(orb))
+ return mark
+}
+function canSetFormat(){return seasonMode&&!cup.races.length&&!cup.formatLocked}
+function setSeasonFormat(format,pairs){
+ if(!canSetFormat()||(format!=='individual'&&format!=='pairs')||(format==='pairs'&&!validPairs(pairs)))return false
+ cup.format=format
+ cup.pairs=format==='pairs'?pairs.map(pair=>pair.slice()):null
+ saveCup()
+ return true
+}
+function swapPairMember(pairs,pairIndex,slot,id){
+ const old=pairs[pairIndex][slot]
+ if(old===id)return
+ const other=pairs.find(pair=>pair.includes(id))
+ other[other.indexOf(id)]=old
+ pairs[pairIndex][slot]=id
+}
+function bindSeasonSetup(){
+ const dialog=$('seasonSetup'),pairList=$('setupPairs'),individual=$('formatIndividual'),team=$('formatPairs')
+ let format,draft
+ function render(){
+ individual.setAttribute('aria-pressed',String(format==='individual'))
+ team.setAttribute('aria-pressed',String(format==='pairs'))
+ $('pairOptions').hidden=format!=='pairs'
+ if(format!=='pairs')return
+ pairList.replaceChildren()
+ draft.forEach((pair,i)=>{
+ const row=document.createElement('div')
+ row.className='setupPair'
+ row.append(textNode('b','Pair '+(i+1)))
+ pair.forEach((id,j)=>{
+ const label=document.createElement('label'),select=document.createElement('select')
+ label.append(orb(id),select)
+ select.setAttribute('aria-label','Pair '+(i+1)+', marble '+(j+1))
+ for(const [k,color] of names.entries()){
+ const option=document.createElement('option')
+ option.value=k
+ option.textContent=nameOf(k)===color?color:nameOf(k)+' · '+color
+ select.append(option)
+ }
+ select.value=id
+ select.onchange=()=>{
+ swapPairMember(draft,i,j,Number(select.value))
+ render()
+ pairList.children[i].querySelectorAll('select')[j].focus()
+ }
+ row.append(label)
+ })
+ pairList.append(row)
+ })
+ }
+ openSeasonSetup=()=>{
+ if(!canSetFormat()||dialog.open)return
+ format=cup.format??'individual'
+ draft=(cup.pairs??defaultPairs).map(pair=>pair.slice())
+ render()
+ dialog.showModal()
+ }
+ individual.onclick=()=>{format='individual';render()}
+ team.onclick=()=>{format='pairs';render()}
+ $('saveSeasonFormat').onclick=()=>{
+ if(!setSeasonFormat(format,draft))return
+ dialog.close()
+ seasonPanel()
+ }
+ $('closeSeasonSetup').onclick=()=>dialog.close()
+ $('seasonFormatButton').onclick=openSeasonSetup
+}
+let openSeasonSetup=()=>{}
+
+// The just-completed season should not change who defended during it.
+function championMembers(entry){return entry?.members??(entry?[entry]:[])}
+function championKey(entry){return championMembers(entry).map(m=>m.color.toLowerCase()).sort().join('+')}
+const championTabs={individual:'soloChampions',pairs:'teamChampions'}
+let championFormat
+function championArchive(format){
+ return cup.champions.map((entry,index)=>({entry,index})).filter(({entry})=>Boolean(entry.members)===(format==='pairs'))
+}
+function defendingMarbles(){
+ if(!seasonMode)return []
+ const champion=cup.champions.at(cup.recorded?-2:-1)
+ return championMembers(champion).map(m=>colors.indexOf(m.color)).filter(id=>id>=0)
+}
+function defenderTier(id){
+ if(!defendingMarbles().includes(id))return 0
  const history=cup.champions,last=history.length-(cup.recorded?2:1)
  for(let i=last-1;i>=0;i--){
- if(history[i].color===colors[id])return i===last-1?3:2
+ if(championMembers(history[i]).some(m=>m.color===colors[id]))return i===last-1?3:2
  }
  return 1
 }
-// Save the award and the final standings together, including for older saves.
 function recordChampion(){
  if(cup.recorded||cup.races.length!==8)return
- const {id,total}=cupScores()[0]
- cup.champions.push({name:nameOf(id),color:colors[id],colorName:names[id],points:total,look:winningLook(id)})
+ const {name,members,total}=cupScores()[0]
+ const looks=members.map(id=>({name:nameOf(id),color:colors[id],colorName:names[id],look:winningLook(id)}))
+ cup.champions.push(members.length===1?{...looks[0],points:total}:
+ {name,color:looks[0].color,colorName:looks.map(m=>m.colorName).join(' & '),points:total,members:looks})
  cup.recorded=true
 }
 function editPastChampion(index){
  const form=$('championForm'),entry=cup.champions[index]
  if(entry&&!entry.manual)return
+ const isPair=entry?!!entry.members:championFormat==='pairs'
  $('champions').setAttribute('aria-labelledby','pastTitle')
  $('championHistory').hidden=true
  form.hidden=false
  form.reset()
  $('pastName').setCustomValidity('')
- $('pastTitle').textContent=entry?'Edit past champion':'Add past champion'
+ $('pastTitle').textContent=(entry?'Edit past ':'Add past ')+(isPair?'team champion':'individual champion')
  $('pastName').value=entry?.name??''
  $('pastPoints').value=entry?.points??''
  $('pastRemove').hidden=!entry
+ $('pastColorLabel').textContent=isPair?'First marble color':'Champion color'
+ $('pastPartner').hidden=$('pastPartner').disabled=!isPair
+ $('pastError').hidden=true
  const slots=cup.champions.filter(c=>c.manual).length+(entry?0:1)
  $('pastSeason').replaceChildren()
  for(let n=1;n<=slots;n++)$('pastSeason').add(new Option('#'+n,n))
  $('pastSeason').value=entry?index+1:slots
- // Keep old color snapshots available when only correcting a name or score.
+ function paletteFor(container,group,member){
  const palette=names.map((colorName,id)=>({colorName,color:colors[id]}))
- const matches=c=>c.color===entry?.color&&c.colorName===entry?.colorName
- if(entry&&!palette.some(matches))palette.push({colorName:entry.colorName,color:entry.color})
- $('pastColors').replaceChildren()
+ const matches=c=>c.color===member?.color&&c.colorName===member?.colorName
+ if(member&&!palette.some(matches))palette.push({colorName:member.colorName,color:member.color})
+ $(container).replaceChildren()
  palette.forEach((c,i)=>{
  const label=document.createElement('label'),radio=document.createElement('input'),ball=document.createElement('span')
- radio.type='radio';radio.name='pastColor';radio.value=i;radio.required=true;radio.checked=matches(c)
+ radio.type='radio';radio.name=group;radio.value=i;radio.required=true;radio.checked=matches(c)
+ radio.onchange=()=>$('pastError').hidden=true
  ball.className='orb';ball.style.setProperty('--c',c.color)
  label.append(radio,ball,c.colorName)
- $('pastColors').append(label)
+ $(container).append(label)
  })
+ return palette
+ }
+ const saved=championMembers(entry)
+ const first=paletteFor('pastColors','pastColor',saved[0])
+ const second=isPair?paletteFor('pastPartnerColors','pastPartnerColor',saved[1]):[]
+ if(!isPair)$('pastPartnerColors').replaceChildren()
  function commit(record){
  if(entry)cup.champions.splice(index,1)
  const pos=Number($('pastSeason').value)-1
@@ -15598,7 +15793,8 @@ function editPastChampion(index){
  persistCup()
  if(seasonMode&&phase==="lobby")picker()
  openChampions()
- const row=$('championList').children[cup.champions.length-1-pos]
+ const banners=championArchive(championFormat)
+ const row=$('championList').children[banners.length-1-banners.findIndex(({index})=>index===pos)]
  const target=record?row.querySelector('button'):$('pastAdd')
  target.focus()
  target.scrollIntoView({block:'nearest'})
@@ -15611,8 +15807,19 @@ function editPastChampion(index){
  $('pastName').reportValidity()
  return
  }
- const color=palette[form.elements.pastColor.value]
- commit({manual:true,name,...color,points:$('pastPoints').value===''?null:$('pastPoints').valueAsNumber})
+ const color=first[form.elements.pastColor.value]
+ const record={manual:true,name,...color,points:$('pastPoints').value===''?null:$('pastPoints').valueAsNumber}
+ if(isPair){
+ const partner=second[form.elements.pastPartnerColor.value]
+ if(color.color.toLowerCase()===partner.color.toLowerCase()){
+ $('pastError').textContent='Choose two different marble colors.'
+ $('pastError').hidden=false
+ return
+ }
+ record.members=[color,partner].map(member=>({name:member.colorName,...member}))
+ record.colorName=color.colorName+' & '+partner.colorName
+ }
+ commit(record)
  }
  $('pastRemove').onclick=()=>{
  if(entry&&confirm('Remove '+entry.name+' from Champions?'))commit(null)
@@ -15622,8 +15829,8 @@ function editPastChampion(index){
 function championshipRecords(history){
  const totals=new Map(),streaks=new Map(),scores=new Map()
  let previous,run=0
- for(const entry of history){
- const key=entry.color.toLowerCase()
+ for(const {entry} of history){
+ const key=championKey(entry)
  run=key===previous?run+1:1
  previous=key
  totals.set(key,{entry,value:(totals.get(key)?.value||0)+1})
@@ -15638,11 +15845,9 @@ function championshipRecords(history){
  const leaders=Array.from(table.values()).filter(r=>r.value===best)
  const box=document.createElement('div')
  box.append(textNode('strong',label))
- for(const {entry} of leaders){
- const ball=document.createElement('span')
- ball.className='orb'
- ball.style.setProperty('--c',entry.look?.paint||entry.color)
- ball.title=entry.colorName
+ for(const {entry} of leaders)for(const member of championMembers(entry)){
+ const ball=championOrb(member)
+ ball.title=member.colorName
  box.append(ball)
  }
  box.append((leaders.length===1?leaders[0].entry.colorName:leaders.length+' tied')+' · '+best+' '+unit+(best===1?'':'s'))
@@ -15653,8 +15858,44 @@ function championshipRecords(history){
  record('Highest score',scores,'pt')
  return totals
 }
-function openChampions(){
- const dialog=$('champions'),list=$('championList'),history=cup.champions,count=history.length
+function championOrb(member,portraits){
+ const marble=document.createElement('span')
+ marble.className='orb'
+ marble.style.setProperty('--c',member.look?.paint||member.color)
+ if(portraits&&member.look){
+ marble.append(bannerPortrait(member.look,portraits))
+ marble.title=member.look.labels.join(' · ')
+ }
+ return marble
+}
+function championPortrait(entry,portraits){
+ const emblem=$('pairEmblem')
+ emblem.hidden=true
+ emblem.replaceChildren()
+ if(!entry?.members){displayWinningLook(entry?.look);return}
+ displayWinningLook(null)
+ $('classicEmblem').style.display='none'
+ if(entry.members.some(member=>!member.look)){
+ emblem.replaceChildren(...entry.members.map(member=>championOrb(member)))
+ emblem.hidden=false
+ return
+ }
+ const canvas=$('winningMarble'),ctx=canvas.getContext('2d')
+ canvas.hidden=false
+ ctx.clearRect(0,0,canvas.width,canvas.height)
+ const size=canvas.width*.72
+ entry.members.forEach((member,index)=>{
+ ctx.drawImage(bannerPortrait(member.look,portraits),index?canvas.width-size:0,index?canvas.height*.25:0,size,size)
+ })
+}
+function openChampions(format=championFormat??(cup.format==='pairs'?'pairs':'individual')){
+ championFormat=format
+ const dialog=$('champions'),list=$('championList'),history=championArchive(format),count=history.length
+ for(const [key,id] of Object.entries(championTabs)){
+ $(id).setAttribute('aria-selected',String(key===format))
+ $(id).tabIndex=key===format?0:-1
+ }
+ $('championArchive').setAttribute('aria-labelledby',championTabs[format])
  dialog.setAttribute('aria-labelledby','championsHeading')
  $('championForm').hidden=true
  $('championHistory').hidden=false
@@ -15663,25 +15904,24 @@ function openChampions(){
  $('championCaption').textContent=count+' season'+(count===1?'':'s')+' · Select a banner to spotlight its champion'
  $('championStorage').textContent=storageOK?'Saved on this browser':'Storage unavailable · Keep this tab open'
  const portraits=new Map(),totals=championshipRecords(history),hero=$('legacy')
- const season=i=>'Season '+String(i+1).padStart(2,'0')
+ const season=i=>'Season '+String(history[i].index+1).padStart(2,'0')
  let active
  function spotlight(i){
- const entry=history[i]
+ const entry=history[i]?.entry
  $('honour').style.setProperty('--c',entry?.look?.paint||entry?.color||'#efab13')
- displayWinningLook(entry?.look)
+ championPortrait(entry,portraits)
  if(!entry){
- hero.replaceChildren(textNode('strong','Marble Rush  ★  Season 01'),textNode('h2','Who will lift the cup?'),textNode('p','Complete an eight-race season to raise the first banner, or add a past champion.'))
+ const title=format==='pairs'?'Team':'Individual'
+ hero.replaceChildren(textNode('strong',title+' championship'),textNode('h2','No champions yet'),textNode('p','Complete an eight-race '+title.toLowerCase()+' season or add a past champion.'))
  return
  }
  active?.setAttribute('aria-pressed','false')
  active=list.children[count-1-i].firstElementChild
  active.setAttribute('aria-pressed','true')
- const titles=totals.get(entry.color.toLowerCase()).value
- const name=textNode('h2',entry.name),details=document.createElement('p'),ball=document.createElement('span')
+ const titles=totals.get(championKey(entry)).value
+ const name=textNode('h2',entry.name),details=document.createElement('p')
  name.dir='auto'
- ball.className='orb'
- ball.style.setProperty('--c',entry.look?.paint||entry.color)
- details.append(ball,entry.colorName+(entry.points==null?'':'  ·  '+entry.points+' pts')+'  ·  '+titles+' career title'+(titles===1?'':'s'))
+ details.append(...championMembers(entry).map(member=>championOrb(member)),entry.colorName+(entry.points==null?'':'  ·  '+entry.points+' pts')+'  ·  '+titles+' career title'+(titles===1?'':'s'))
  hero.replaceChildren(textNode('strong',(i===count-1?'Reigning champion':'Champion')+'  •  '+season(i)),name,details)
  if(entry.look){
  const labels=entry.look.labels.slice(0,entry.look.wear[3]?4:3)
@@ -15689,14 +15929,13 @@ function openChampions(){
  }
  }
  for(let i=count-1;i>=0;i--){
- const entry=history[i],row=document.createElement('li'),banner=document.createElement('div')
- const marble=document.createElement('span'),name=textNode('b',entry.name)
+ const {entry,index}=history[i],row=document.createElement('li'),banner=document.createElement('div')
+ const name=textNode('b',entry.name)
  name.dir='auto'
- marble.className='orb'
- marble.style.setProperty('--c',entry.look?.paint||entry.color)
- if(entry.look){
- marble.append(bannerPortrait(entry.look,portraits))
- marble.title=entry.look.labels.join(' · ')
+ const marble=entry.members?document.createElement('span'):championOrb(entry,portraits)
+ if(entry.members){
+ marble.className='championPair'
+ marble.append(...entry.members.map(member=>championOrb(member,portraits)))
  }
  banner.style.setProperty('--c',entry.look?.paint||entry.color)
  banner.setAttribute('role','button')
@@ -15708,8 +15947,8 @@ function openChampions(){
  row.append(banner)
  if(entry.manual){
  const edit=textNode('button','Edit')
- edit.setAttribute('aria-label','Edit season '+(i+1)+' champion '+entry.name)
- edit.onclick=()=>editPastChampion(i)
+ edit.setAttribute('aria-label','Edit season '+(index+1)+' champion '+entry.name)
+ edit.onclick=()=>editPastChampion(index)
  row.append(edit)
  }
  list.append(row)
@@ -15727,13 +15966,112 @@ function persistCup(){
  try{localStorage.setItem(storageKey,JSON.stringify(cup));storageOK=true}catch{storageOK=false}
  $('noSave').hidden=storageOK
 }
+const backupFormat='marble-rush-save',backupVersion=1
+function parseSaveBackup(raw){
+ let backup
+ try{backup=JSON.parse(raw)}catch{throw new Error('Could not read the file as JSON.')}
+ if(backup?.format!==backupFormat)throw new Error('Choose a Marble Rush save exported from the game.')
+ if(backup.version!==backupVersion)throw new Error('This backup version is unsupported. Try a newer copy of Marble Rush.')
+ const state=backup.cup
+ const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)
+ const integer=(value,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(value)&&value>=0&&value<=max
+ const marble=id=>integer(id,7)
+ const text=value=>typeof value==='string'&&value.trim().length>0
+ const uniqueIds=ids=>ids.every(marble)&&new Set(ids).size===ids.length
+ const hex=color=>typeof color==='string'&&/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color)
+ const wear=items=>Array.isArray(items)&&items.length===4&&items.every((item,i)=>integer(item,stylePrices[i].length-1))
+ const look=value=>object(value)&&wear(value.wear)&&hex(value.paint)&&Array.isArray(value.labels)&&value.labels.length===4&&value.labels.every(text)
+ const member=value=>object(value)&&text(value.name)&&text(value.colorName)&&hex(value.color)&&(value.look==null||look(value.look))
+ const champion=value=>member(value)&&(value.points==null||integer(value.points))&&
+ (value.members==null||(Array.isArray(value.members)&&value.members.length===2&&value.members.every(member)&&value.members[0].color.toLowerCase()!==value.members[1].color.toLowerCase()))
+ const race=value=>object(value)&&(value.biome==null||integer(value.biome,districts.length-1))&&
+ Array.isArray(value.order)&&value.order.length===8&&value.order.every(result=>object(result)&&
+ (result.finish==null||(Number.isFinite(result.finish)&&result.finish>=0))&&(result.payout==null||integer(result.payout)))&&uniqueIds(value.order.map(result=>result.id))
+ const team=(value,id)=>object(value)&&integer(value.cash)&&integer(value.interest)&&integer(value.prize)&&
+ (value.place==null||integer(value.place,8))&&(value.racePrize==null||integer(value.racePrize))&&
+ (value.parent==null||(marble(value.parent)&&value.parent!==id&&state.teams[value.parent]?.parent==null))&&
+ (value.cosmetics==null||(object(value.cosmetics)&&(value.cosmetics.wear==null||wear(value.cosmetics.wear))&&
+ (value.cosmetics.owned==null||(Array.isArray(value.cosmetics.owned)&&value.cosmetics.owned.every(item=>typeof item==='string'&&/^[0-3]-[1-7]$/.test(item))))))
+ const bettor=value=>object(value)&&text(value.name)&&integer(value.balance)&&
+ (value.bet==null||(object(value.bet)&&marble(value.bet.id)&&integer(value.bet.stake)&&value.bet.stake>0&&
+ (value.bet.payout==null||integer(value.bet.payout))&&(value.bet.place==null||integer(value.bet.place,8))))
+ if(!object(state)||!Array.isArray(state.calendar)||state.calendar.length!==8||!uniqueIds(state.calendar)||
+ !Array.isArray(state.roster)||!state.roster.every(pair=>Array.isArray(pair)&&pair.length===2&&text(pair[1]))||!uniqueIds(state.roster.map(pair=>pair[0]))||
+ !Array.isArray(state.races)||state.races.length>8||!state.races.every(race)||(state.results&&!state.races.length)||
+ !Array.isArray(state.champions)||!state.champions.every(champion)||
+ !Array.isArray(state.teams)||state.teams.length!==8||!state.teams.every(team)||
+ (state.format!=null&&state.format!=='individual'&&(state.format!=='pairs'||!validPairs(state.pairs)))||
+ (state.pending!=null&&(!object(state.pending)||!integer(state.pending.seed,0xffffffff)||!integer(state.pending.first,districts.length-1)))||
+ (state.bettors!=null&&(!Array.isArray(state.bettors)||!state.bettors.every(bettor)))||
+ !object(state.audio)||!integer(state.audio.music,100)||!integer(state.audio.effects,100)||typeof state.audio.mute!=='boolean'){
+ throw new Error('The Marble Rush save is incomplete or damaged.')
+ }
+ normalizeCup(state)
+ initTeamWallets(state)
+ return state
+}
+function bindSaveBackup(){
+ const dialog=$('saveBackup'),picker=$('backupFile'),status=$('backupStatus'),replace=$('backupImport')
+ let incoming
+ function report(message,error=false){
+ status.textContent=message
+ status.dataset.error=String(error)
+ }
+ $('backupOpen').onclick=()=>{
+ incoming=null;picker.value='';replace.hidden=true;report('')
+ dialog.showModal()
+ }
+ $('backupClose').onclick=()=>dialog.close()
+ $('backupExport').onclick=()=>{
+ const snapshot={format:backupFormat,version:backupVersion,cup:{...cup,audio:raceAudio.settings()}}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}))
+ const link=document.createElement('a')
+ link.href=url
+ link.download='marble-rush-save-'+new Date().toLocaleDateString('sv-SE')+'.json'
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+ if(!incoming)report('Backup download started.')
+ }
+ picker.onchange=async()=>{
+ incoming=null;replace.hidden=true;report('')
+ const file=picker.files[0]
+ if(!file)return
+ try{
+ const raw=await file.text()
+ if(!dialog.open||picker.files[0]!==file)return
+ incoming=parseSaveBackup(raw)
+ const teams=incoming.champions.filter(entry=>entry.members).length
+ report(incoming.races.length+' of 8 races completed · '+(incoming.champions.length-teams)+' individual titles · '+teams+' team titles. Importing replaces the save on this device.')
+ replace.hidden=false
+ }catch(error){
+ if(dialog.open&&picker.files[0]===file)report(error.message||'Could not read this save.',true)
+ }
+ }
+ replace.onclick=()=>{
+ if(!incoming)return
+ try{localStorage.setItem(storageKey,JSON.stringify(incoming))}
+ catch{report('This browser could not store the backup. Your current save is unchanged.',true);return}
+ cup=incoming;incoming=null;championFormat=undefined
+ raceAudio.applySettings(cup.audio)
+ dialog.close()
+ resumeCup()
+ if(!$('seasonSetup').open)flash('Save imported',2)
+ }
+}
 function cupScores(races=cup.races){
- let scores=names.map((_,id)=>({id,total:0,places:Array(8).fill(0),time:0,delta:0}))
- for(let race of races)race.order.forEach(({id,finish},i)=>{
- let r=scores[id];r.delta=finish==null?0:awards[i];r.total+=r.delta
- if(finish!=null)r.places[i]++
- r.time+=finish??180
+ const scores=seasonEntrants().map(entry=>({...entry,total:0,places:Array(8).fill(0),time:0,delta:0}))
+ const byMarble=new Map(scores.flatMap(entry=>entry.members.map(id=>[id,entry])))
+ for(const race of races){
+ for(const entry of scores)entry.delta=0
+ race.order.forEach(({id,finish},i)=>{
+ const entry=byMarble.get(id),points=finish==null?0:awards[i]
+ entry.delta+=points;entry.total+=points
+ if(finish!=null)entry.places[i]++
+ entry.time+=finish??180
  })
+ }
  return scores.sort((a,b)=>{
  if(a.total!==b.total)return b.total-a.total
  for(let i=0;i<8;i++)if(a.places[i]!==b.places[i])return b.places[i]-a.places[i]
@@ -15746,10 +16084,10 @@ function cupTable(dest,delta=false){
  const previous=delta&&cup.races.length>1?cupScores(cup.races.slice(0,-1)):[]
  const animate=previous.length&&!last.seenPoints&&!matchMedia('(prefers-reduced-motion: reduce)').matches
  const moves=[]
- cupScores().forEach(({id,total,places,delta:gain},i)=>{
+ cupScores().forEach(({id,members,name,total,places,delta:gain},i)=>{
  const r=document.createElement('div')
- r.className='row'+(players.has(id)?' mine':'')
- r.append(textNode('strong',i+1),orb(id),textNode('b',nameOf(id)))
+ r.className='row'+(members.some(member=>players.has(member))?' mine':'')
+ r.append(textNode('strong',i+1),teamMark(members),textNode('b',name))
  if(previous.length){
  const old=previous.findIndex(p=>p.id===id),change=old-i
  if(change){
@@ -15797,19 +16135,18 @@ function podiumScreen(leaders){
  for(let i=0;i<76;i++){
  const bit=document.createElement('i')
  bit.style.left=random()*100+'%'
- bit.style.background=[...leaders.slice(0,3).map(p=>colors[p.id]),'#ffbf05','#fb7346','#00bd99'][i%6]
+ bit.style.background=[...leaders.slice(0,3).flatMap(p=>p.members.map(id=>colors[id])),'#ffbf05','#fb7346','#00bd99'][i%6]
  bit.style.setProperty('--drift',(random()-.5)*140+'px')
  bit.style.animationDuration=(1.8+random()*1.7)+'s'
  bit.style.animationDelay=random()*1.9+'s'
  confetti.append(bit)
  }
  for(let i of [1,0,2]){
- const {id,total}=leaders[i]
+ const {members,name,total}=leaders[i]
  const step=document.createElement('div')
  step.className='podiumStep place'+(i+1)
- const name=textNode('b',nameOf(id))
  const block=textNode('strong',i+1)
- step.append(name,textNode('small',total+' pts'),orb(id),block)
+ step.append(textNode('b',name),textNode('small',total+' pts'),teamMark(members),block)
  stage.append(step)
  }
 }
@@ -15818,6 +16155,8 @@ function seasonPanel(){
  updateCasinoLinks()
  let n=cup.races.length,mid=seasonMode&&n>0,locked=mid&&!editingTeams
  $('garageButton').hidden=!seasonMode
+ $('seasonFormatButton').hidden=!canSetFormat()
+ $('seasonFormatButton').textContent=cup.format?(pairSeason()?'Team season · Edit pairs':'Individual season · Change format'):'Choose season format'
  $('clearTeams').hidden=locked||!players.size
  $('editTeams').hidden=!mid
  $('editTeams').textContent=editingTeams?'Done':'Edit teams'
@@ -15827,8 +16166,8 @@ function seasonPanel(){
  $('pickHelp').textContent=locked?'Round '+(n+1)+' of 8 · '+map.title:'Choose a color. Use × to release it.'
  $('options').hidden=locked;$('tally').hidden=!locked
  if(locked)cupTable('tally')
- $('summary').textContent=(seasonMode?'Race '+Math.min(n+1,8)+' / 8':'Single race')+'  ·  '+map.title
- if(locked)$('summary').textContent=map.description
+ $('summary').textContent=(seasonMode?(pairSeason()?'Team race ':'Race ')+Math.min(n+1,8)+' / 8':'Single race')+' · '+map.title
+ if(locked&&!pairSeason())$('summary').textContent=map.description
  const rail=$('seasonRail')
  rail.hidden=!seasonMode;rail.replaceChildren()
  if(seasonMode)for(let i=0;i<8;i++){
@@ -15836,7 +16175,7 @@ function seasonPanel(){
  segment.className=i<n?'complete':i===n?'current':''
  rail.append(segment)
  }
- $('go').textContent=(seasonMode?'Start race '+Math.min(8,n+1):players.size?'Start race':'Watch a race')+'  ▶'
+ $('go').textContent=(seasonMode?(cup.format?'Start race '+Math.min(8,n+1):'Choose season format'):players.size?'Start race':'Watch a race')+'  ▶'
  $('shuffle').title=seasonMode?'Regenerate this round’s layout':'Generate a different track'
  $('noSave').hidden=storageOK||!seasonMode
 }
@@ -15854,6 +16193,7 @@ function displayResult(podium=false){
  $('garageResults').textContent=final?'Team garage · Customize':'Team garage'
  
  $('resultTabs').hidden=!seasonMode
+ $('totalTab').textContent=pairSeason()?'Team points':'Season points'
  podium=podium&&final
  $('podiumTab').hidden=!final
  $('podiumTab').classList.toggle('on',podium)
@@ -15865,17 +16205,25 @@ function displayResult(podium=false){
  if(podium){
  const leaders=cupScores()
  $('endHead').textContent='Season complete · 8 races'
- $('winner').textContent=nameOf(leaders[0].id)+' wins the cup!'
+ $('winner').textContent=leaders[0].name+(pairSeason()?' win the cup!':' wins the cup!')
  $('subtitle').textContent='Final podium'
  podiumScreen(leaders)
  }else if(seasonMode&&showTable){
- let leaders=cupScores(),leader=leaders[0],player=leaders.find(r=>players.has(r.id))
- $('winner').textContent=nameOf(leader.id)+(final?' wins the cup!':' leads')
- $('subtitle').textContent=player&&player!==leader?(final?'Player champion · ':'Top player · ')+nameOf(player.id)+' · '+player.total+' pts':leader.total+' points · '+leader.places[0]+(leader.places[0]===1?' win':' wins')
+ const leaders=cupScores(),leader=leaders[0],player=leaders.find(r=>r.members.some(id=>players.has(id)))
+ $('winner').textContent=leader.name+(final?(pairSeason()?' win the cup!':' wins the cup!'):(pairSeason()?' lead':' leads'))
+ $('subtitle').textContent=pairSeason()?leader.total+' team points':player&&player!==leader?
+ (final?'Player champion · ':'Top player · ')+player.name+' · '+player.total+' pts':
+ leader.total+' points · '+leader.places[0]+(leader.places[0]===1?' win':' wins')
  cupTable('results',true)
+ }else{
+ if(pairSeason()&&rank[0].finish!=null){
+ const leader=cupScores([cup.races.at(-1)])[0]
+ $('winner').textContent=leader.name+' win the round!'
+ $('subtitle').textContent=leader.total+' team points · '+nameOf(rank[0].id)+' crossed first'
  }else{
  $('winner').textContent=rank[0].finish!=null?nameOf(rank[0].id)+' wins!':'Time limit reached'
  $('subtitle').textContent=best?'Top player · '+nameOf(best.id)+' in '+best.finish.toFixed(3)+' s':'Final standings'
+ }
  rows('results',false)
  if(seasonMode)Array.from($('results').children).forEach((row,i)=>{
  const payout=cup.races.at(-1).order[i].payout
@@ -15884,7 +16232,7 @@ function displayResult(podium=false){
  badge.className='racePay'
  row.append(badge)
  }
- row.append(textNode('em','+'+(rank[i].finish==null?0:awards[i])+' pts'))
+ row.append(textNode('em','+'+(rank[i].finish==null?0:awards[i])+(pairSeason()?' team pts':' pts')))
  })
  }
  $('saveStatus').textContent=seasonMode?(storageOK?'Season saved on this browser':'Storage unavailable · Keep this tab open'):'Single race · Season unchanged'
@@ -15897,7 +16245,7 @@ function resumeCup(){
  newMap(saved?.first,saved?.seed)
  if(cup.results){
  rank=cup.races.at(-1).order;phase='end';showTable=true;ui();displayResult(cup.races.length===8)
- }
+ }else if(!cup.format)openSeasonSetup()
 }
 function nextRound(){
  if(!seasonMode){newMap();return}
@@ -15905,24 +16253,41 @@ function nextRound(){
  cup.results=false;cup.pending=null;newMap()
 }
 function resetCup(){
- const bettors=nextBettors()
- cup=freshCup(cup.champions,cup.teams);cup.bettors=bettors;cup.roster=[...players];seasonMode=true;newMap()
+ const bettors=nextBettors(),audio=cup.audio
+ cup=freshCup(cup.champions,cup.teams);cup.bettors=bettors;cup.audio=audio;cup.roster=[...players];seasonMode=true;newMap()
+ openSeasonSetup()
 }
 function openCup(){
+ $('cupTitle').textContent=pairSeason()?'Team standings':'Season standings'
+ $('cupScoring').textContent=(pairSeason()?'Both partners’ finish points count toward the team. ':'')+
+ 'Finishers score 12, 9, 7, 5, 4, 3, 2 or 1 point, with zero for a DNF. Ties use best finishes, then total time.'
  cupTable('cupList')
  $('raceHistory').replaceChildren()
  cup.calendar.forEach((_,i)=>{
  let r=cup.races[i],line=document.createElement('div')
  line.className='history'
  const title=r?(districts[r.biome]?.[0]??'Completed race'):i===cup.races.length?map.title:'To be drawn'
- line.append(textNode('b',(i+1)+' · '+title),textNode('span',r?(r.order[0].finish==null?'DNF':nameOf(r.order[0].id)):i===cup.races.length?'Up next':'—'))
+ const winner=r&&r.order[0].finish!=null?(pairSeason()?cupScores([r])[0].name:nameOf(r.order[0].id)):'DNF'
+ line.append(textNode('b',(i+1)+' · '+title),textNode('span',r?winner:i===cup.races.length?'Up next':'—'))
  $('raceHistory').append(line)
  })
  $('resetCup').hidden=!cup.races.length
  $('cupInfo').showModal()
 }
 function bindCup(){
- $('championsOpen').onclick=$('finalChampions').onclick=openChampions
+ bindSeasonSetup()
+ $('championsOpen').onclick=()=>openChampions()
+ $('finalChampions').onclick=()=>openChampions(pairSeason()?'pairs':'individual')
+ for(const [format,id] of Object.entries(championTabs)){
+ $(id).onclick=()=>openChampions(format)
+ $(id).onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return
+ e.preventDefault()
+ const next=e.key==='Home'?'individual':e.key==='End'?'pairs':format==='pairs'?'individual':'pairs'
+ openChampions(next)
+ $(championTabs[next]).focus()
+ }
+ }
  $('pastAdd').onclick=()=>editPastChampion()
  $('pastName').oninput=()=>$('pastName').setCustomValidity('')
  $('pastCancel').onclick=()=>{openChampions();$('pastAdd').focus()}
@@ -15943,8 +16308,8 @@ function bindCup(){
 'use strict';
 // All sounds are synthesized locally. The audio clock runs independently of playback speed.
 const raceAudio=(()=>{
- const key='marbleRush.mix.1',mix={music:42,effects:72,mute:false}
- try{let s=JSON.parse(localStorage.getItem(key));if(s){
+ const mix={music:42,effects:72,mute:false}
+ try{let s=cup.audio??JSON.parse(localStorage.getItem('marbleRush.mix.1'));if(s){
  for(let k of ['music','effects'])if(Number.isFinite(s[k]))mix[k]=Math.max(0,Math.min(100,s[k]))
  mix.mute=s.mute===true
  }}catch{}
@@ -16111,8 +16476,6 @@ const raceAudio=(()=>{
  if(rolling){rolling.src.stop();rolling=null}
  if(champion)win(true)
  }
- function setup(){
- let panel=$('mixPanel')
  function display(){
  icon('sound',mix.mute||!(mix.music||mix.effects)?'mute':'sound')
  $('silence').textContent=mix.mute?'Unmute all':'Mute all'
@@ -16120,13 +16483,20 @@ const raceAudio=(()=>{
  $(k).value=mix[k];$(k+'Level').textContent=mix[k]+'%'
  }
  levels()
- try{localStorage.setItem(key,JSON.stringify(mix))}catch{}
  }
+ function settings(){return {...mix}}
+ function applySettings(value){
+ for(const key of ['music','effects','mute'])mix[key]=value[key]
+ display()
+ }
+ function storeMix(){cup.audio=settings();persistCup();display()}
+ function setup(){
+ let panel=$('mixPanel')
  function open(on){panel.hidden=!on;$('sound').setAttribute('aria-expanded',String(on))}
  $('sound').onclick=()=>{unlock();open(panel.hidden)}
- $('silence').onclick=()=>{mix.mute=!mix.mute;display()}
+ $('silence').onclick=()=>{mix.mute=!mix.mute;storeMix()}
  for(let k of ['music','effects']){
- $(k).oninput=()=>{mix[k]=Number($(k).value);mix.mute=false;display()}
+ $(k).oninput=()=>{mix[k]=Number($(k).value);mix.mute=false;storeMix()}
  $(k).onchange=()=>{
  if(!ctx||paused||mix.mute)return
  if(k==='effects')ping(660)
@@ -16138,7 +16508,7 @@ const raceAudio=(()=>{
  document.addEventListener('visibilitychange',pauseState)
  display()
  }
- return {setup,reset,unlock,pauseState,ping,clack,breakSound,whoosh,launch,update,win,end}
+ return {setup,reset,unlock,pauseState,ping,clack,breakSound,whoosh,launch,update,win,end,settings,applySettings}
 })()
 
 </script><script>
@@ -18351,22 +18721,22 @@ function setupGallery(){
 
 </script><script>
 'use strict';
-// Only parent teams hold shared funds. Each marble keeps its own cosmetics and payout history.
+// Ownership controls cosmetic wallets. Season partnerships are independent.
 function ownerId(id){return cup.teams[id].parent??id}
 function wallet(id){return cup.teams[ownerId(id)]}
 function membersOf(root){return cup.teams.map((_,id)=>id).filter(id=>ownerId(id)===root)}
 function ownershipPlan(root,children){
  const teams=cup.teams
- if(!teams[root]||ownerId(root)!==root||children.includes(root)||new Set(children).size!==children.length)return
+ if(!teams[root]||ownerId(root)!==root||children.includes(root)||new Set(children).size!==children.length)return null
  const old=membersOf(root)
- if(children.some(id=>!teams[id]||(!old.includes(id)&&membersOf(id).length!==1)))return
+ if(children.some(id=>!teams[id]||(!old.includes(id)&&(ownerId(id)!==id||membersOf(id).length!==1))))return null
  const leaving=old.filter(id=>id!==root&&!children.includes(id))
  const share=Math.floor(teams[root].cash/old.length)
- const cash=teams[root].cash-share*leaving.length+children.reduce((sum,id)=>sum+teams[id].cash,0)
- return {leaving,share,cash}
+ const balance=teams[root].cash-share*leaving.length+children.reduce((sum,id)=>sum+teams[id].cash,0)
+ return {leaving,share,balance}
 }
 function setOwnership(root,children){
- if(!ownershipOpen())return false
+ if(!seasonMode)return false
  const plan=ownershipPlan(root,children)
  if(!plan)return false
  for(const id of plan.leaving){
@@ -18377,68 +18747,22 @@ function setOwnership(root,children){
  cup.teams[id].parent=root
  cup.teams[id].cash=0
  }
- cup.teams[root].cash=plan.cash
+ cup.teams[root].cash=plan.balance
  saveCup()
  return true
 }
 function bindOwnership(){
- $('ownershipMapButton').onclick=showOwnershipMap
- $('mapClose').onclick=()=>$('ownershipMap').close()
- const dialog=$('ownership'),parent=$('parentTeam'),grid=$('childTeams')
- const children=()=>Array.from(grid.querySelectorAll('input:checked'),el=>Number(el.value))
- function preview(){
- const root=Number(parent.value),ids=children(),plan=ownershipPlan(root,ids)
- $('poolSize').textContent=(ids.length+1)+(ids.length?' teams':' team')
- $('poolMoney').textContent=money(plan.cash)+' AOM'
- $('poolExit').textContent=plan.leaving.length?'Each departing team takes '+money(plan.share)+' AOM.':''
- $('poolSave').disabled=!ownershipOpen()||(!plan.leaving.length&&ids.length===membersOf(root).length-1)
- }
- function render(){
- const root=Number(parent.value)
- grid.replaceChildren()
- cup.teams.forEach((team,id)=>{
- if(id===root)return
- const label=document.createElement('label'),check=document.createElement('input'),desc=document.createElement('div')
- check.type='checkbox';check.value=id;check.checked=team.parent===root
- const busy=!check.checked&&(team.parent!=null||membersOf(id).length>1)
- check.disabled=busy||!ownershipOpen()
- check.onchange=preview
- label.style.setProperty('--team',colors[id])
- desc.append(textNode('b',nameOf(id)),textNode('small',busy?'In group · '+nameOf(ownerId(id)):check.checked?'Shared wallet':money(team.cash)+' AOM'))
- label.append(orb(id),desc,check)
- grid.append(label)
- })
- $('poolRules').textContent=ownershipOpen()?'Choose child teams. Every team earns its own prizes. The shared wallet earns 2% interest once per race.':'Ownership changes unlock after race 8. Each team earns its own prizes for the shared wallet.'
- renderParentColor()
- preview()
- }
- function renderParentColor(){
- $('parentOrb').replaceChildren(orb(Number(parent.value)))
- }
- $('ownershipButton').onclick=()=>{
- parent.replaceChildren()
- cup.teams.forEach((team,id)=>{
- if(team.parent==null)parent.add(new Option(nameOf(id)+(nameOf(id)===names[id]?'':' · '+names[id]),id))
- })
- parent.value=ownerId(garageTeam)
- render()
- dialog.showModal()
- }
- parent.onchange=render
- $('poolCancel').onclick=()=>dialog.close()
- $('poolSave').onclick=()=>{
- const root=Number(parent.value)
- if(!setOwnership(root,children()))return
- dialog.close()
- showGarage(root)
- }
-}
-
-// Rebuild from the current roster on each visit, including after edits and payouts.
-function showOwnershipMap(){
- const dialog=$('ownershipMap'),groups=$('ownershipGroups'),solos=$('independentTeams')
+ const dialog=$('ownershipMap'),parent=$('parentTeam'),grid=$('childTeams')
+ const groups=$('ownershipGroups'),solos=$('independentTeams')
+ const checked=()=>Array.from(grid.querySelectorAll('input:checked'),el=>Number(el.value))
+ function drawMap(root,children){
  groups.replaceChildren()
  solos.replaceChildren()
+ const draft=cup.teams.map((_,id)=>{
+ if(children.includes(id))return root
+ const owner=ownerId(id)
+ return owner===root?id:owner
+ })
  function teamNode(id,role){
  const node=document.createElement('button'),details=document.createElement('span')
  node.className='ownerNode '+role
@@ -18448,45 +18772,89 @@ function showOwnershipMap(){
  name.dir='auto'
  details.append(name)
  if(nameOf(id)!==names[id])details.append(textNode('small',names[id]))
- if(role!=='child')details.append(textNode('strong',money(wallet(id).cash)+' AOM'))
  node.append(orb(id),details)
- node.title='Open '+nameOf(id)+' garage'
+ const editor=ownerId(id)
+ node.title='Edit links for '+nameOf(editor)
  node.onclick=()=>{
- dialog.close()
- showGarage(id)
- $('garageTeams').querySelector('[aria-pressed=true]').focus()
+ if(Number(parent.value)===editor)return
+ parent.value=editor
+ renderChoices()
  }
  return node
  }
- cup.teams.forEach((team,id)=>{
- if(team.parent!=null)return
- const kids=membersOf(id).filter(other=>other!==id)
+ draft.forEach((owner,id)=>{
+ if(owner!==id)return
+ const kids=draft.flatMap((p,j)=>p===id&&id!==j?[j]:[])
  if(!kids.length){
  solos.append(teamNode(id,'independent'))
  return
  }
- const tree=document.createElement('section'),branches=document.createElement('ul')
+ const tree=document.createElement('section'),branches=document.createElement('ul'),lead=teamNode(id,'parent')
  tree.className='ownerTree'
- tree.style.setProperty('--line','color-mix(in srgb,'+colors[id]+' 65%,#42627a)')
- tree.setAttribute('aria-label','Parent team '+nameOf(id))
- const root=teamNode(id,'parent')
- root.prepend(textNode('em','Parent'))
- branches.setAttribute('aria-label','Child teams of '+nameOf(id))
+ tree.style.setProperty('--line',colors[id])
+ lead.prepend(textNode('em','Owner'))
  for(const child of kids){
  const branch=document.createElement('li')
  branch.append(teamNode(child,'child'))
  branches.append(branch)
  }
- tree.append(root,branches)
+ tree.append(lead,branches)
  groups.append(tree)
  })
  const count=groups.childElementCount,independent=solos.childElementCount
  $('groupsPanel').hidden=!count
  $('independentPanel').hidden=!independent
- $('mapSummary').textContent=cup.teams.length+' teams  ·  '+count+' shared '+(count===1?'wallet':'wallets')+'  ·  '+independent+' independent'
- $('mapGuide').textContent=count?'Connected teams share a wallet. Each marble has its own cosmetic collection. Select a team to open its garage.':'Every team currently has its own wallet. Choose Shared ownership in the garage to link teams between seasons.'
+ $('mapSummary').textContent=count+' linked group'+(count===1?'':'s')+' · '+independent+' independent'
+ }
+ function preview(){
+ const root=Number(parent.value),ids=checked(),existing=membersOf(root).filter(id=>id!==root)
+ const changed=ids.length!==existing.length||ids.some(id=>!existing.includes(id))
+ const plan=ownershipPlan(root,ids)
+ $('poolSave').disabled=!changed||!plan
+ $('ownershipStatus').textContent=changed&&plan?'Wallet after saving · '+money(plan.balance)+' AOM'+
+ (plan.leaving.length?' · '+money(plan.share)+' AOM per departing marble':''):''
+ drawMap(root,ids)
+ }
+ function renderChoices(){
+ const root=Number(parent.value)
+ $('parentOrb').replaceChildren(orb(root))
+ grid.replaceChildren()
+ cup.teams.forEach((team,id)=>{
+ if(id===root)return
+ const label=document.createElement('label'),check=document.createElement('input'),desc=document.createElement('div')
+ check.type='checkbox';check.value=id;check.checked=team.parent===root
+ const busy=!check.checked&&(team.parent!=null||membersOf(id).length>1)
+ check.disabled=busy
+ check.onchange=preview
+ label.style.setProperty('--team',colors[id])
+ desc.append(textNode('b',nameOf(id)),textNode('small',busy?'Linked with '+nameOf(ownerId(id)):names[id]))
+ label.append(orb(id),desc,check)
+ grid.append(label)
+ })
+ preview()
+ }
+ function selectOwner(root){
+ parent.replaceChildren()
+ cup.teams.forEach((team,id)=>{
+ if(team.parent==null)parent.add(new Option(nameOf(id)+(nameOf(id)===names[id]?'':' · '+names[id]),id))
+ })
+ parent.value=root
+ renderChoices()
+ }
+ $('ownershipButton').onclick=()=>{
+ selectOwner(ownerId(garageTeam))
  dialog.showModal()
  dialog.scrollTop=0
+ }
+ parent.onchange=renderChoices
+ $('mapClose').onclick=()=>dialog.close()
+ $('poolSave').onclick=()=>{
+ const root=Number(parent.value)
+ if(!setOwnership(root,checked()))return
+ showGarage(garageTeam)
+ selectOwner(root)
+ $('ownershipStatus').textContent='Links saved.'
+ }
 }
 
 </script><script>
@@ -18761,7 +19129,7 @@ function bindCosmetics(){
  const funds=wallet(id),price=stylePrices[slot][item]*100
  const wearing=equippedStyle(id)[slot]===item,owned=ownsStyle(id,slot,item)
  $('styleCash').textContent=money(funds.cash)+' AOM'
- $('styleWallet').textContent=membersOf(ownerId(id)).length>1?'Shared wallet':'Team wallet'
+ $('styleWallet').textContent=membersOf(ownerId(id)).length>1?'Shared wallet · '+nameOf(ownerId(id)):'Marble wallet'
  action.disabled=wearing||(!owned&&price>funds.cash)
  action.textContent=wearing?'Equipped':owned?'Equip for free':price>funds.cash?'Need '+money(price-funds.cash)+' more AOM':'Buy & equip · '+money(price)+' AOM'
  $('styleStatus').textContent=!storageOK?'Storage unavailable. Keep this tab open.':'Owned cosmetics can be swapped for free.'
@@ -18880,7 +19248,16 @@ const prizeTable=[1200,1000,900,800,700,600,500,400]
 function createTeams(){
  return Array.from({length:8},()=>({cash:0,prize:0,interest:0,place:null}))
 }
-if(!cup.teams)cup.teams=createTeams()
+function initTeamWallets(state){
+ if(!state.teams)state.teams=createTeams()
+ // Recombine balances from saves made while ownership used personal wallets.
+ for(const team of state.teams){
+ if(team.parent==null||!team.cash)continue
+ state.teams[team.parent].cash+=team.cash
+ team.cash=0
+ }
+}
+initTeamWallets(cup)
 function settleRace(){
  const race=cup.races.at(-1)
  if(!race||race.paid)return
@@ -18896,16 +19273,18 @@ function settleRace(){
  team.racePrize=result.payout
  wallet(result.id).cash+=result.payout
  })
- if(cup.races.length===8)cupScores().forEach(({id},place)=>{
+ if(cup.races.length===8)cupScores().forEach(({members},place)=>{
+ const prize=members.length===2?(prizeTable[place*2]+prizeTable[place*2+1])*50:prizeTable[place]*100
+ for(const id of members){
  const team=cup.teams[id]
  team.place=place+1
- team.prize=prizeTable[place]*100
- wallet(id).cash+=team.prize
+ team.prize=prize
+ wallet(id).cash+=prize
+ }
  })
  race.paid=true
 }
 const money=cents=>(cents/100).toLocaleString('en-US',{minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2})
-const ownershipOpen=()=>seasonMode&&(cup.races.length===0||cup.races.length===8)
 let garageTeam=0
 function showGarage(id){
  garageTeam=id
@@ -18929,14 +19308,16 @@ function showGarage(id){
  button.style.setProperty('--parent',colors[team.parent])
  label.lastChild.textContent='↳ '+nameOf(team.parent)
  }
- else if(membersOf(i).length>1)label.lastChild.textContent='Parent · '+membersOf(i).length+' teams'
- button.append(orb(i),label,textNode('strong',team.parent==null?money(team.cash):'Shared'))
+ else if(membersOf(i).length>1)label.lastChild.textContent='Owner · '+membersOf(i).length+' marbles'
+ const funds=textNode('strong',team.parent==null?money(team.cash):'Shared')
+ if(team.parent!=null)funds.title='AOM included in '+nameOf(team.parent)+'’s wallet'
+ button.append(orb(i),label,funds)
  button.onclick=()=>{showGarage(i);list.querySelector('[data-team="'+i+'"]').focus({preventScroll:true})}
  list.append(button)
  }
  $('garageTitle').textContent=nameOf(id)
- $('garageColor').textContent=names[id]+(group.length===1?' garage':id===root?' · Parent of '+(group.length-1):' · Parent: '+nameOf(root))
- $('fundLabel').textContent=group.length===1?'Available AOM':'Shared AOM · '+group.length+' teams'
+ $('garageColor').textContent=names[id]+(group.length===1?' garage':id===root?' · Owner of '+(group.length-1):' · Owned by '+nameOf(root))
+ $('fundLabel').textContent=group.length===1?'Available AOM':id===root?'Pooled AOM · '+group.length+' marbles':'Shared AOM · '+nameOf(root)
  $('garageHero').style.setProperty('--team',colors[id])
  $('garageHero').replaceChildren(orb(id))
  $('balance').textContent=money(selected.cash)
@@ -18974,7 +19355,7 @@ const startingChips=1,returnsByPlace=[10,5,2]
 const chips=n=>n.toLocaleString('en-US')
 const chipWord=n=>n===1?'chip':'chips'
 function bettingOpen(){
- return seasonMode&&!cup.races.length&&!cup.betsLocked&&phase==='lobby'
+ return seasonMode&&!!cup.format&&!cup.races.length&&!cup.betsLocked&&phase==='lobby'
 }
 function seasonBettors(){return cup.bettors??[]}
 function lockBets(){
@@ -18997,7 +19378,7 @@ function settleBets(){
  for(const person of seasonBettors()){
  const bet=person.bet
  if(!bet||bet.payout!=null)continue
- bet.place=1+scores.findIndex(row=>row.id===bet.id)
+ bet.place=1+scores.findIndex(row=>row.members.includes(bet.id))
  bet.payout=bet.stake*(returnsByPlace[bet.place-1]??0)
  person.balance+=bet.payout
  }
@@ -19030,11 +19411,12 @@ function bindCasino(){
  $('betSubmit').disabled=!valid||pick==null||!bettingOpen()
  $('betQuote').textContent=!selected?'Add a player to get started.':!valid?'Enter a whole stake within your balance.':pick==null?'Choose one team.':'1st '+chips(n*10)+'   ·   2nd '+chips(n*5)+'   ·   3rd '+chips(n*2)
  }
+ const entrantFor=id=>seasonEntrants().find(entry=>entry.members.includes(id))
  function render(){
  const open=bettingOpen(),final=cup.races.length===8,people=seasonBettors()
  $('casino').classList.toggle('viewOnly',!open)
  $('casinoTitle').textContent=open?'Season casino':final?'Casino payouts':'Season bets'
- $('casinoRule').textContent=open?'One team per player. Bets lock when race 1 starts.':final?'Final standings · Returns have been credited.':'Picks locked · Payouts follow race 8.'
+ $('casinoRule').textContent=open?(pairSeason()?'Pick a racing pair. Bets settle to its season placement.':'Pick a marble. Bets lock when race 1 starts.'):final?'Final standings · Returns have been credited.':'Picks locked · Payouts follow race 8.'
  $('betForm').hidden=$('addBettor').hidden=!open
  $('casinoFoot').textContent=storageOK?'Play chips only · New players start with 1 chip. Balances carry over. Empty wallets refill next season.':'Storage unavailable. Keep this tab open.'
  roster.replaceChildren()
@@ -19045,8 +19427,9 @@ function bindCasino(){
  info.append(textNode('b',person.name))
  funds.append(textNode('b',chips(person.balance)),textNode('small',chipWord(person.balance)))
  if(bet){
- row.append(orb(bet.id))
- info.append(textNode('small',nameOf(bet.id)+' · '+chips(bet.stake)+' staked'))
+ const entrant=entrantFor(bet.id)
+ row.append(teamMark(entrant.members))
+ info.append(textNode('small',entrant.name+' · '+chips(bet.stake)+' staked'))
  if(final){
  const paid=textNode('strong','#'+bet.place+' · '+(bet.payout?'+'+chips(bet.payout)+' returned':'No return'))
  paid.className=bet.payout?'won':'lost'
@@ -19066,12 +19449,12 @@ function bindCasino(){
  $('betPlayer').textContent=selected?.name??'Pick a team'
  $('betFunds').textContent=selected?chips(available)+' available':''
  $('betTeams').replaceChildren()
- for(let id=0;id<cup.teams.length;id++){
+ for(const {id,members,name} of seasonEntrants()){
  const btn=document.createElement('button')
  btn.type='button';btn.disabled=!selected
- btn.setAttribute('aria-pressed',String(id===pick))
+ btn.setAttribute('aria-pressed',String(members.includes(pick)))
  btn.style.setProperty('--paint',teamPaint(id))
- btn.append(orb(id),textNode('span',nameOf(id)))
+ btn.append(teamMark(members),textNode('span',name))
  btn.onclick=()=>{
  pick=id
  for(const other of $('betTeams').children)other.setAttribute('aria-pressed',String(other===btn))
@@ -19115,7 +19498,7 @@ function bindCasino(){
  e.preventDefault()
  if(placeBet(selected,pick,stake.valueAsNumber)){
  updateCasinoLinks();render()
- $('betQuote').textContent='Bet saved · '+nameOf(pick)+' · '+chips(selected.bet.stake)+' '+chipWord(selected.bet.stake)
+ $('betQuote').textContent='Bet saved · '+entrantFor(pick).name+' · '+chips(selected.bet.stake)+' '+chipWord(selected.bet.stake)
  raceAudio.ping(740,.14)
  }
  }
@@ -19212,10 +19595,10 @@ const titleGlints=(()=>{
  }
  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace
  const mat=new T.SpriteMaterial({map:texture,depthWrite:false})
- return Array.from({length:14},()=>{let star=new T.Sprite(mat);scene.add(star);return star})
+ return Array.from({length:2},()=>Array.from({length:14},()=>{let star=new T.Sprite(mat);scene.add(star);return star}))
 })()
 // A soft gold rim for repeat winners. Keep the centre clear so the team color reads.
-const titleRim=(()=>{
+const titleRims=(()=>{
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=128
  const ctx=canvas.getContext('2d'),ring=ctx.createRadialGradient(64,64,0,64,64,64)
@@ -19226,16 +19609,20 @@ const titleRim=(()=>{
  ring.addColorStop(1,'#ffab0000')
  ctx.fillStyle=ring;ctx.fillRect(0,0,128,128)
  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace
+ return Array.from({length:2},()=>{
  const rim=new T.Sprite(new T.SpriteMaterial({map:texture,depthWrite:false}))
  rim.scale.setScalar(1.7)
  scene.add(rim)
  return rim
+ })
 })()
-let glowTime=0,glintTier=0
+let glowTime=0,reigning=[]
 const stillGlints=matchMedia('(prefers-reduced-motion: reduce)')
 function sparkle(dt){
- const ball=balls[defendingMarble()],still=stillGlints.matches
+ const still=stillGlints.matches
  if(!paused)glowTime+=dt
+ titleGlints.forEach((stars,j)=>{
+ const champion=reigning[j],ball=champion&&balls[champion.id],glintTier=champion?.tier??0,titleRim=titleRims[j]
  const count=still?[0,2,4,6][glintTier]:[0,4,8,14][glintTier]
  const visible=!!ball?.visible&&phase!=='end'
  titleRim.visible=visible&&glintTier>=2
@@ -19243,7 +19630,7 @@ function sparkle(dt){
  titleRim.position.copy(ball.position)
  titleRim.material.opacity=glintTier===2?.48:still?.9:.85+.15*Math.sin(glowTime*4)
  }
- titleGlints.forEach((star,i)=>{
+ stars.forEach((star,i)=>{
  star.visible=visible&&i<count
  if(!star.visible)return
  // Stagger the outer stars in a counter-rotating band for consecutive titles.
@@ -19253,6 +19640,7 @@ function sparkle(dt){
  const r=outer?.72+u*.19:.49+u*.23
  star.position.set(Math.cos(a)*r,Math.sin(a)*r,.26).applyQuaternion(camera.quaternion).add(ball.position)
  star.scale.setScalar((outer?.32:i%2?.34:.46)*Math.sin(Math.PI*u)**2)
+ })
  })
 }
 function build(){
@@ -19309,8 +19697,8 @@ function sync(){
 const nameOf=id=>players.get(id)||names[id]
 function orb(id){
  let o=document.createElement('span');o.className='orb';o.style.setProperty('--c',teamPaint(id))
- if(id===defendingMarble()){
- const tier=defenderTier()
+ const tier=defenderTier(id)
+ if(tier){
  o.classList.add('defender')
  o.dataset.tier=tier
  o.title=['','Defending champion','Multiple-time champion','Back-to-back champion'][tier]
@@ -19318,7 +19706,7 @@ function orb(id){
  return o
 }
 function picker(){
- glintTier=defenderTier()
+ reigning=defendingMarbles().map(id=>({id,tier:defenderTier(id)}))
  $('options').replaceChildren()
  for(let id=0;id<COUNT;id++){
  let selected=players.has(id),p=document.createElement('div'),b=document.createElement('button')
@@ -19344,15 +19732,23 @@ function picker(){
  }
  seasonPanel()
 }
+function setRaceSpeed(speed,automatic=false){
+ rate=speed
+ const button=$('speed')
+ button.textContent=rate+'×'
+ button.className=rate===2?'fast':rate===.5?'slow':''
+ button.disabled=automatic
+ button.title=automatic?'Automatic 2× speed after the top three finish':'Cycle playback speed'
+}
 function ui(){
  for(let id of ['panel','course'])$(id).hidden=phase!=='lobby'
  for(let id of ['race','board','progress'])$(id).hidden=!['race','count'].includes(phase)
+ $('backupOpen').hidden=['race','count'].includes(phase)
  $('end').hidden=phase!=='end';$('count').hidden=phase!=='count'&&!paused
  $('count').textContent=paused?'Paused':Math.ceil(countdown)
  $('count').classList.toggle('stopped',paused)
  if(!['race','count'].includes(phase))renderRaceCue(null)
  $('pause').title=paused?'Resume':'Pause'
- $('speed').className=rate===2?'fast':rate===.5?'slow':''
  icon('pause',paused?'play':'pause')
 }
 function newMap(first,stored){
@@ -19372,7 +19768,7 @@ function newMap(first,stored){
  lobby()
 }
 function lobby(){
- editingTeams=false;phase='lobby';rate=1;hold=0;$('speed').textContent='1×';paused=false;follow=null;camZ=camX=accum=resultsDelay=flashTime=0;$('flash').hidden=true
+ editingTeams=false;phase='lobby';setRaceSpeed(1);hold=0;paused=false;follow=null;camZ=camX=accum=resultsDelay=flashTime=0;$('flash').hidden=true
  raceAudio.reset();sim=simulation(map,order);rank=sim.racers.slice()
  let lastSound=0
  for(let a of sim.racers)a.b.addEventListener('collide',e=>{
@@ -19384,6 +19780,8 @@ function lobby(){
  build();picker();ui()
 }
 function start(){
+ if(seasonMode&&!cup.format){openSeasonSetup();return}
+ if(seasonMode&&!cup.formatLocked){cup.formatLocked=true;saveCup()}
  lockBets()
  $('positions').dataset.order='';phase='count';countdown=3;prevSecond=3;raceAudio.unlock();raceAudio.ping(490,.25);ui();standings()
 }
@@ -19397,7 +19795,17 @@ function rows(dest,interactive){
  rank.forEach((a,i)=>{
  let id=a.id,r=document.createElement(interactive?'button':'div')
  r.className='row'+(players.has(id)?' mine':'')
- r.append(textNode('strong',i+1),orb(id),textNode('b',nameOf(id)),textNode('small',a.finish!=null?a.finish.toFixed(3)+'s':phase==='end'?'DNF':Math.max(0,Math.floor(a.b.position.z))+' m'))
+ r.append(textNode('strong',i+1),orb(id),textNode('b',nameOf(id)))
+ const partner=racePartner(id)
+ if(partner!=null){
+ const dot=document.createElement('span')
+ dot.className='partnerDot'
+ dot.style.backgroundColor=teamPaint(partner)
+ dot.title='Partner: '+nameOf(partner)
+ dot.setAttribute('aria-label',dot.title)
+ r.append(dot)
+ }
+ r.append(textNode('small',a.finish!=null?a.finish.toFixed(3)+'s':phase==='end'?'DNF':Math.max(0,Math.floor(a.b.position.z))+' m'))
  if(interactive){
  r.style.cursor='pointer';r.title='Follow '+nameOf(id);r.dataset.id=id
  r.style.setProperty('--marble',teamPaint(id))
@@ -19457,7 +19865,7 @@ function coursePreview(map){
  ].sort((a,b)=>a.z-b.z)
 }
 function raceCueFor(map,focus,time,winning){
- if(winning)return {title:'Winning time',detail:winning,state:'finish'}
+ if(winning)return {title:pairSeason()?'First across':'Winning time',detail:winning,state:'finish'}
  if(!focus)return null
  if(focus.wheelSeat||focus.waitingWheel)return {
  title:'Ferris wheel',detail:focus.wheelSeat?'Riding over the top':'Waiting to board'
@@ -19543,7 +19951,7 @@ function standings(){
  const focus=rank.find(r=>r.id===follow)||rank.find(r=>r.finish==null)
  const winning=hold>0&&sim.finished.length?raceClock(sim.finished[0].finish):''
  renderRaceCue(raceCueFor(map,focus,sim.time,winning))
- $('roundChip').textContent=seasonMode?'Race '+(cup.races.length+1)+' / 8':'Single race'
+ $('roundChip').textContent=seasonMode?(pairSeason()?'Teams ':'Race ')+(cup.races.length+1)+' / 8':'Single race'
  $('time').textContent=desktop?raceClock(sim.time):(seasonMode?'R'+(cup.races.length+1)+' · ':'')+sim.time.toFixed(2)+' s'
  $('distance').textContent=sim.finished.length+' / 8 finished'+(desktop?'':follow==null?' · Auto camera':' · Following '+nameOf(follow))
  for(let a of rank){
@@ -19585,7 +19993,8 @@ function advance(dt){
  while(accum>=STEP){sim.step();accum-=STEP}
  rank=sim.finished.concat(sim.racers.filter(a=>a.finish==null).sort((a,b)=>b.b.position.z-a.b.position.z))
  if(sim.finished.length>before){
- if(!before){if(follow==null||follow===rank[0].id)hold=1.5;burst();flash(nameOf(rank[0].id)+' wins!',2.6);raceAudio.win()}
+ if(before<3&&sim.finished.length>=3&&sim.finished.length<COUNT)setRaceSpeed(2,true)
+ if(!before){if(follow==null||follow===rank[0].id)hold=1.5;burst();flash(nameOf(rank[0].id)+(pairSeason()?' crosses first!':' wins!'),2.6);raceAudio.win()}
  else raceAudio.ping(720,.28)
  if(sim.finished.some(a=>a.id===follow))follow=null
  }
@@ -19667,7 +20076,7 @@ for(let [id,d] of districts.entries()){
 }
 $('track').onchange=()=>newMap(Number($('track').value),map.seed)
 $('shuffle').onclick=()=>newMap()
-$('speed').onclick=()=>{rate=rate===1?2:rate===2?.5:1;$('speed').className=rate===2?'fast':rate===.5?'slow':'';$('speed').textContent=rate+'×'}
+$('speed').onclick=()=>setRaceSpeed(rate===1?2:rate===2?.5:1)
 $('go').onclick=start;$('pause').onclick=pause;$('quit').onclick=lobby
 raceAudio.setup()
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
@@ -19678,6 +20087,7 @@ setupGallery()
 bindCasino()
 bindGarage()
 bindCosmetics()
+bindSaveBackup()
 bindCup()
 let last=performance.now()
 function frame(now){
