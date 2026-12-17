@@ -1,4 +1,4 @@
-# 🎱 Marble Rush
+# Marble Rush
 
 A physics-driven 3D marble racing sim that runs in a single HTML file. Pick your marbles, run an 8-race season, manage a garage economy, bet against your friends — no install, no build step, no server.
 
