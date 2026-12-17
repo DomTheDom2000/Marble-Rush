@@ -350,8 +350,9 @@ dialog p{text-align:left}
 #garageTeams .aomRank .groupNameInput{font:inherit;font-weight:700;color:inherit;flex:1 1 0;min-width:0;width:100%;padding:1px 3px;margin-left:-3px;border:1px solid transparent;border-radius:5px;background:transparent;text-overflow:ellipsis}
 #garageTeams .aomRank .groupNameInput:hover{border-color:#c5d5dc}
 #garageTeams .aomRank .groupNameInput:focus{outline:none;border-color:#1485b8;background:white}
-.aomRank span{background:#dce7ed;border-radius:6px;min-width:21px;padding:2px;text-align:center;font-size:11px}
-.aomGroup:first-child .aomRank span{background:#ffda76;color:#714000}
+.aomRank>span{background:#dce7ed;border-radius:6px;min-width:21px;padding:2px;text-align:center;font-size:11px}
+.aomGroup:first-child .aomRank>span{background:#ffda76;color:#714000}
+@media(max-width:760px){#garageTeams .groupTitle{flex:1;min-width:0}#garageTeams .groupTitle span{display:none}}
 #garageTeams .aomMembers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 #garageTeams .aomMembers button{padding:4px;font-size:12px;gap:5px;background:white;border-radius:9px}
 #garageTeams .aomMembers .orb{width:19px;height:19px}
@@ -381,7 +382,9 @@ dialog p{text-align:left}
 #garageName:read-only{cursor:default}
 #garageNameNote{display:block;margin-top:2px}
 #garageTop small{color:#c7e4f2;font-size:12px}
-#funds{text-align:right;margin-left:auto}
+#funds{display:block;text-align:right;margin-left:auto;background:none;padding:3px 6px;border-radius:3px;color:inherit}
+#funds:hover,#funds:focus-visible{background:#ffffff10;transform:none}
+#fundLabel:after{content:" ↗";color:currentColor}
 #balance{display:block;color:#ffdd79;font-size:25px;font-weight:950}
 #ledger{display:grid;grid-template-columns:repeat(2,1fr);padding:10px 0;background:#e6f1f3;border-radius:0 0 14px 14px;margin-bottom:5px}
 #ledger div{text-align:center;color:#476679;font-size:12px}
@@ -673,7 +676,7 @@ dialog p{text-align:left}
 #poolSave:disabled{opacity:.5;cursor:default}
 #garageTeams small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #garage header{flex-wrap:wrap;gap:10px}
-#wealthButton,#roomButton{background:#173951;color:white;border-radius:12px;padding:9px 13px;font-size:13px}
+#roomButton{background:#173951;color:white;border-radius:12px;padding:9px 13px;font-size:13px}
 #garage #roomButton{margin-left:auto}
 #roomButton svg{color:#ffda80;width:16px;height:16px}
 #wealthMap{width:min(780px,95vw);padding:0;text-align:left;background:#f5f8fa}
@@ -1201,10 +1204,6 @@ dialog p{text-align:left}
  #panel .seg,#end .seg{background:none;border-bottom:1px solid var(--rim);gap:7px;padding:0;border-radius:0;margin-bottom:clamp(12px,2.1vh,28px)}
  #panel .seg button,#end .seg button{border-radius:0;color:#a6a8b0;font-size:13px;font-weight:700;letter-spacing:.02em;background:none;box-shadow:none;padding-block:10px;border-bottom:3px solid transparent}
  #panel .seg .on,#end .seg .on{border-color:var(--mr-red);color:white}
-/* While the race results wait to hand over to season points, the tab underline fills left to right as the countdown. */
-#end #resultTabs #raceTab.counting{position:relative;border-bottom-color:#ffffff26}
-#end #resultTabs #raceTab.counting::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--mr-red);transform-origin:left;animation:resultsCountdown var(--countdown,3s) linear both}
-@keyframes resultsCountdown{from{transform:scaleX(0)}to{transform:scaleX(1)}}
  #panel .seg button:hover,#end .seg button:hover{color:white;background:var(--shade);transform:none}
  #panel .seg #cupOpen{color:white;flex:0 0 40px}
  #options{gap:clamp(5px,.82vh,11px) 10px}
@@ -1346,6 +1345,9 @@ dialog p{text-align:left}
  /* Track, save and championship controls */
  :is(#info,#cupInfo,#saveBackup,#prizePanel,#news,#tiebreakIntro){background:linear-gradient(130deg,#17191f,#090a0e 78%);color:white;
  box-shadow:0 16px 70px #0008;border:1px solid var(--rim);border-top:3px solid var(--mr-red);border-radius:4px;font:550 15px/1.35 var(--mr-copy);color-scheme:dark}
+ #news{border-radius:18px;overflow:auto}
+ #countryPick:not([hidden]){display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 13px var(--mr-copy)}
+ #countrySelect{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px 8px;max-width:100%;cursor:pointer}
  :is(#info,#cupInfo,#saveBackup,#prizePanel,#news,#tiebreakIntro)::backdrop{background:#050609ae;backdrop-filter:blur(8px)}
  :is(#info,#cupInfo,#saveBackup,#prizePanel,#news,#tiebreakIntro) h1{font:400 36px/1.15 var(--mr-display);color:white;text-transform:uppercase;letter-spacing:0;transform:skew(-9deg)}
  :is(#info,#cupInfo,#saveBackup,#prizePanel,#news,#tiebreakIntro) p,#cupInfo .history span,#mixPanel output{color:#c9cbd1}
@@ -1569,6 +1571,366 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  #championHistory #viewCup{bottom:-25px;right:50%;transform:translateX(50%);padding:4px 11px}
 }
 </style>
+<style>
+/* Desktop team garage — use the race broadcast type, colours and timing graphics. */
+@media(min-width:761px){
+ #garage,body.inRoom #garage{
+  --line:#ffffff24;--surface:#191b21;--sub:#b9bdc7;
+  --pad:clamp(12px,2vh,22px);--bar:clamp(60px,8vh,84px);--height:min(82dvh,850px);
+  width:min(1280px,88vw);max-height:var(--height);padding:0;
+  background:#0c0e13;color:#fafaf7;color-scheme:dark;font:600 14px var(--mr-copy);
+  border:1px solid #ffffff36;border-radius:18px;overflow:auto;box-shadow:0 20px 60px #000b;
+  scrollbar-color:#60636c transparent;scrollbar-width:thin
+ }
+ body.inRoom #garage::backdrop{background:#03040847}
+ #garage button{transform:none;filter:none;border-radius:3px;transition:background-color .15s,border-color .15s}
+ #garage header{
+  height:var(--bar);margin:0;padding:0 var(--pad);border-bottom:1px solid var(--line);
+  background:linear-gradient(115deg,#22242b 0%,#13151b 42%,#111319 100%)
+ }
+ #garageHeading{display:flex;align-items:center;gap:14px;font:400 clamp(30px,4.6vh,48px)/1 var(--mr-display);
+  text-transform:uppercase;letter-spacing:-.02em;transform:skew(-10deg);margin-left:5px}
+ #garageHeading:before{content:"";width:1em;height:.62em;transform:skew(-16deg);
+  background:linear-gradient(90deg,var(--mr-red) 61%,transparent 61% 68%,var(--mr-red) 68% 83%,transparent 83% 90%,var(--mr-red) 90%)}
+ #garage header button,#garage #editLinks,#garage #poolActions button,#garage #styleHead button{
+  background:#22252d;color:#f5f5f6;border:1px solid #ffffff30;box-shadow:none;
+  font:700 13px var(--mr-copy);padding:0 14px;min-height:34px;border-radius:3px
+ }
+ #garage #roomButton svg{color:inherit}
+ #garage #garageClose{font:400 24px/1 var(--mr-copy);padding:0;border-radius:50%;background:transparent;margin-left:6px}
+ #garageLayout{grid-template-columns:26% minmax(0,1fr);gap:var(--pad);padding:var(--pad);
+  min-height:calc(var(--height) - var(--bar) - 2px)}
+ #garageLayout>section:first-child{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-right:var(--pad)}
+ #garage .garageSub,#garage #garageColor,#garage #fundLabel,#garage #ledger div,#garage #styleBase{
+  color:var(--sub);text-transform:uppercase;letter-spacing:.085em;font:600 11px/1.35 var(--mr-mono)}
+ #garage .garageSub{color:white;padding:3px 2px 12px;font-size:12px}
+ #garage .garageSub span{color:var(--sub);font-size:10px;letter-spacing:.03em}
+ #garageTeams{display:flex;flex-direction:column;gap:4px;flex:1;max-height:calc(var(--height) - var(--bar) - 2 * var(--pad) - 33px);
+  overflow:auto;scrollbar-width:thin;scrollbar-color:#60636c transparent}
+ #garageTeams>button,#garageTeams>.aomGroup{flex:1 0 auto}
+ #garageTeams button,#garageTeams .aomGroup,#garageTeams .aomMembers button{
+  padding:6px 10px 6px 6px;gap:10px;border:1px solid transparent;
+  background:var(--surface);border-radius:3px;font-size:16px;font-weight:700
+ }
+ #garageTeams .aomSolo>span:first-child,#garageTeams .aomRank>span{
+  width:24px;flex:none;color:#c7c9d1;background:none;font:italic 800 16px var(--mr-copy);text-align:center;letter-spacing:-.04em}
+ #garageTeams .orb{width:clamp(23px,3.2vh,32px);height:auto;aspect-ratio:1}
+ #garageTeams strong{color:#d3d6df;font:700 14px var(--mr-mono);white-space:nowrap;flex:none}
+ #garageTeams button b{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+ #garageTeams .orb[data-titles],#garage #groupMembers .orb[data-titles]{margin-right:6px}
+ #garageTeams .aomGroup{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:6px;gap:5px}
+ #garageTeams .aomRank{padding:0 4px 0 0;gap:9px;font-size:16px}
+ /* Group AOM value: outranks the generic #garageTeams strong size at mid widths. */
+ #garageTeams .aomRank strong{font:700 14px var(--mr-mono);color:#e6e8ee}
+ /* The full group name wraps until its single-line editor receives focus. */
+ #garageTeams .groupTitle{flex:1;min-width:0;position:relative;cursor:text;overflow-wrap:anywhere}
+ #garageTeams .groupTitle .groupNameInput{position:absolute;inset:0;height:100%;width:100%;margin:0;opacity:0}
+ #garageTeams .groupTitle:hover{outline:1px dashed #ffffff50;outline-offset:2px}
+ #garageTeams .groupTitle:focus-within span{visibility:hidden}
+ #garageTeams .groupTitle .groupNameInput:focus{opacity:1}
+ #garageTeams .aomMembers button{padding:5px;gap:6px;font-size:12px;background:#282b33}
+ #garageTeams .aomMembers .orb{width:18px;height:18px}
+ #garageTeams .ownerRole,#groupMembers small{color:#ffcb78}
+ #garageTeams button:hover,#garageTeams .aomMembers button:hover{background:#30333c;border-color:var(--line)}
+ #garageTeams button[aria-pressed=true],#garageTeams .aomMembers button[aria-pressed=true],#garage #childTeams label:has(:checked){
+  border-color:color-mix(in srgb,var(--team) 80%,white);box-shadow:inset 3px 0 var(--team);
+  background:linear-gradient(105deg,color-mix(in srgb,var(--team) 32%,#12141a),#1c1e26);color:white
+ }
+ #garage #garageTeams .priorityDriver b:before,#garage:has(#steroidControl:not([hidden])) #garageTeams button.assisted b:before{color:#ffca66}
+
+ /* Driver identity and earnings share a single strip. */
+ #garageLayout>section:last-child{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 34%;grid-template-rows:auto auto 1fr auto}
+ #garageLayout>section:last-child>:not(#garageTop,#ledger){grid-column:1/-1}
+ #garageTop,#ledger{background:var(--surface);border-radius:0;margin:0;min-width:0;align-items:center}
+ #garageTop{padding:10px 16px;gap:12px;border-radius:3px 0 0 3px;background:linear-gradient(112deg,#272a32,var(--surface) 65%)}
+ #garageHero{min-width:48px;height:clamp(42px,6.1vh,62px);background:none}
+ #garageHero .orb{box-shadow:0 5px 9px #0008,inset -3px -4px 8px #0003}
+ #garageNameBlock{flex:1;container-type:inline-size;overflow-wrap:anywhere}
+ #garageTitle{font:800 italic clamp(20px,2.9vh,32px)/1.1 var(--mr-copy);letter-spacing:-.04em}
+ #garageTitle{font-size:min(clamp(20px,2.9vh,32px),7.6cqi)}
+ #garageName{letter-spacing:inherit;width:100%;border-radius:2px}
+ #garageName:not(:read-only):hover,#garageTeams .aomRank .groupNameInput:hover{border-color:#ffffff69}
+ #garageName:not(:read-only):focus,#garageTeams .aomRank .groupNameInput:focus{border-color:white;background:#101117;color:white}
+ #garage #garageNameNote{font-size:11px;color:#ffcb78}
+ #garage #funds{flex:none;max-width:40%;overflow-wrap:anywhere;min-width:0}
+ #garage #funds:hover #fundLabel,#garage #funds:focus-visible #fundLabel{color:white}
+ #balance{font:800 italic clamp(21px,3vh,32px) var(--mr-copy);color:white;letter-spacing:-.03em}
+ #ledger{border-radius:0 3px 3px 0}
+ #garage #ledger div{border-left:1px solid var(--line);padding:2px 4px}
+ #garage #ledger b{color:#fafafa;font:700 16px var(--mr-mono);margin-top:5px;letter-spacing:0;overflow-wrap:anywhere}
+ #garage #garageLinks{background:none;color:var(--sub);border:0;border-bottom:1px solid var(--line);
+  border-radius:0;margin:0;padding:7px 4px;font-size:12px}
+ #garage #garageActions{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+ #garage #groupLine{flex:1 1 270px;gap:8px}
+ #garage #groupMembers span{font-weight:500}
+ #garage #groupMembers button{background:#252830;color:white;border-radius:2px;padding:3px 6px;font-size:11px}
+ #garage #groupMembers button[aria-current=true]{outline:1px solid #ffffffa6}
+ #garage #editLinks{min-height:24px;font-size:11px;padding:0 8px;gap:4px;background:transparent;color:#d9dce4;border-color:var(--line)}
+ #garage #editLinks[aria-expanded=true]{background:#282b33;color:white}
+ #garage :is(#steroidControl,#driverControl){
+  position:relative;gap:5px;background:none;color:var(--sub);border:0;border-left:1px solid var(--line);
+  border-radius:0;margin:0;padding:0 0 0 12px;min-height:26px}
+ #garage :is(#steroidControl,#driverControl):is(:hover,:focus-within,.enabled){color:white}
+ #garage :is(#steroidControl,#driverControl) b{font:600 11px var(--mr-copy)}
+ #garage :is(#steroidControl,#driverControl) svg{fill:currentColor;width:14px;height:14px}
+ #garage :is(#steroidControl,#driverControl).enabled svg{color:#ffca66}
+ #garage :is(#steroidToggle,#driverToggle){padding:4px 0 4px 3px}
+ #garage :is(#steroidToggle,#driverToggle):after{content:"";position:absolute;inset:0}
+ #garage :is(#steroidToggle,#driverToggle) span{display:none}
+ #garage :is(#steroidToggle,#driverToggle) i{background:#50535e;width:29px;height:16px;padding:2px}
+ #garage :is(#steroidToggle,#driverToggle) i:after{width:12px;height:12px}
+ #garage :is(#steroidToggle,#driverToggle)[aria-checked=true] i{background:var(--mr-red)}
+ #garage :is(#steroidToggle,#driverToggle)[aria-checked=true] i:after{transform:translateX(13px)}
+ #garage :is(#steroidHint,#driverHint){visibility:hidden;pointer-events:none;position:absolute;z-index:3;top:100%;right:0;
+  width:260px;padding:9px 12px;background:#282b33;color:#f3f5fa;border:1px solid #ffffff38;
+  box-shadow:0 5px 16px #0008;border-radius:3px;font:500 12px/1.4 var(--mr-copy)}
+ #garage :is(#steroidControl,#driverControl):hover small,
+ #garage :is(#steroidControl,#driverControl):has(:focus-visible) small{visibility:visible}
+ #garage #ownershipEditor{font-size:13px;color:white;border-color:var(--line)}
+ #garage #childTeams :is(b,small){white-space:normal;overflow-wrap:anywhere}
+ #garage #ownershipEditor p:not(#ownershipStatus),#garage #childTeams small,#garage #payoutRows small{color:var(--sub)}
+ #garage #ownershipStatus,#garage #garageNote,#garage #styleStatus{color:#ffce85}
+ #garage #childTeams label,#garage #payoutRows label{border-radius:3px;background:#23262e;border:1px solid var(--line)}
+ #garage #childTeams input{accent-color:var(--mr-red)}
+ #garage #payoutRows input{background:#101116;color:white;border:1px solid #ffffff50;border-radius:2px}
+ #garage #payoutRows input[aria-invalid=true]{border-color:#ff594b}
+
+ /* Livery studio */
+ #garage #garageStyle{grid-row:3;display:flex;flex-direction:column;margin-top:var(--pad);padding:0;
+  border:none;border-radius:0;background:none;min-width:0}
+ #garage #styleHead{margin:0 0 11px;gap:7px}
+ #garage #styleHead #skinSwitch{border:1px solid #ffffff30;background:#101116;border-radius:3px;padding:0;gap:0}
+ #garage #styleHead #skinSwitch button{background:transparent;border:none;color:var(--sub);min-height:32px;border-radius:2px}
+ #garage #styleHead #skinSwitch button[aria-pressed=true]{color:#111318;background:#f3f4f6;box-shadow:none}
+ #garage #collectionCount{font:600 11px var(--mr-mono);color:var(--sub);margin-left:7px}
+ #garage #styleHead #caseOpen,#garage #poolActions #poolSave,#garage #capsuleNew{
+  background:var(--mr-red);color:white;text-transform:uppercase;font:800 italic 13px var(--mr-copy);border:none;
+  border-radius:2px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+ #garage #styleLayout{flex:1;grid-template-columns:39% minmax(0,1fr);gap:var(--pad)}
+ #garage #styleStage{container-type:inline-size;
+  --light:color-mix(in srgb,var(--paint) 78%,white);min-height:250px;min-width:0;border:1px solid var(--line);border-radius:3px;
+  padding:clamp(10px,1.9vh,22px) 12px;background:
+   radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--paint) 45%,transparent),transparent 66%),
+   linear-gradient(170deg,#222630,#101218 65%,#08090d)
+ }
+ #garage #styleStage:before{
+  inset:0;background:
+   linear-gradient(116deg,transparent 30%,var(--paint) 30% 51%,transparent 51% 53%,var(--paint) 53% 58%,transparent 58% 60%,var(--paint) 60% 62%,transparent 62%),
+   radial-gradient(#ffffff45 .7px,transparent 1px) 0 0/6px 6px;
+  opacity:.56;mask-image:linear-gradient(transparent,black 43%,transparent 80%)
+ }
+ #garage #styleStage:after{left:10%;width:80%;bottom:20%;height:11%;background:radial-gradient(ellipse,#000 20%,#292b33 66%,#555862);
+  box-shadow:0 0 0 1px var(--light),0 2px 0 var(--paint),0 9px 0 #090a0d,0 10px 0 #ffffff35,0 15px 24px #000c}
+ #garage #styleBase{color:#e4e6ed;letter-spacing:.14em;font-size:10px}
+ #garage #styleTeam{font:400 clamp(24px,3.5vh,38px)/1.05 var(--mr-display);transform:skew(-10deg);text-transform:uppercase}
+ #garage #styleTeam{font-size:min(clamp(24px,3.5vh,38px),9cqi)}
+ #garage #styleCanvas{max-width:100%;object-fit:contain;top:51%}
+ #garage #styleCaption{font-size:15px;bottom:4%}
+ #garage #styleCaption small{color:var(--sub);font-weight:500}
+ #garage #styleCaption small:before{content:"↔";margin-right:5px}
+ #garage #styleTabs{gap:0;border-bottom:1px solid var(--line)}
+ #garage #styleTabs button{background:transparent;color:var(--sub);border-radius:0;border-bottom:3px solid transparent;padding:8px 2px 10px}
+ #garage #styleTabs button[aria-pressed=true]{color:white;border-color:var(--mr-red);background:#ffffff09}
+ #garage #styleFilters{margin:12px 0;gap:6px}
+ #garage #styleFilters button{background:var(--wash,#22252d);color:var(--tone,#dde0e8);padding:6px 10px;font-weight:700}
+ #garage #styleFilters button[aria-pressed=true]{border-color:currentColor}
+ #garage #garageStyle [data-tier="0"]{--tone:#d1d6e0;--wash:#242831;--trim:#a8b2c4}
+ #garage #garageStyle [data-tier="1"]{--tone:#c7a6ff;--wash:#2a203e;--trim:#af7aff}
+ #garage #garageStyle [data-tier="2"]{--tone:#ffce75;--wash:#382a18;--trim:#ffbe47}
+ /* Keep the broadcast badge behind the tiles in a new collection. */
+ #garage #styleShop{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 26'%3E%3Cpath fill='%23ffffff0b' d='M0 25 13 1h33l-4 7H18L9 25zm13 0 8-14h8l-7 14zm13 0 8-14h16c4 0 5-3 2-3h-6l4-7h6c13 0 8 15-2 16l6 8H48l-5-8h-4l-4 8z'/%3E%3C/svg%3E") right bottom/min(32%,18vh) auto no-repeat}
+ #garage #styleCatalog{contain:size;height:0;min-height:150px;flex:1;padding:1px;scrollbar-color:#60636c transparent}
+ #garage #styleCatalog button{border:1px solid var(--line);border-radius:3px;color:white;background:linear-gradient(115deg,var(--wash),#181a20);grid-template-columns:45px minmax(0,1fr);gap:7px}
+ #garage #styleCatalog canvas{width:45px;height:45px;filter:drop-shadow(0 3px 4px #0005)}
+ #garage #styleCatalog button[aria-pressed=true]{border-color:var(--trim);box-shadow:inset 0 -2px var(--trim)}
+ #garage #styleCatalog button.worn:after{background:white;color:#101117;left:4px;top:4px}
+ #garage #styleCatalog button:only-child{grid-column:1/-1;padding:10px 26px 10px 12px;grid-template-columns:68px 1fr;gap:15px}
+ #garage #styleCatalog button:only-child canvas{width:68px;height:68px}
+ #garage #styleCatalog button:only-child b{font-size:17px}
+ #garage #styleCatalog button:only-child small{font-size:12px}
+ #garage #styleCatalog button:only-child.worn:after{left:auto;right:18px;top:calc(50% - 9px);width:18px;line-height:18px}
+ #garage #capsule{border-radius:3px;color:white;border-color:var(--line);background:var(--surface)}
+ #garage #capsule h3{color:white}
+ #garage #capsule p,#garage #capsuleList b{color:var(--sub)}
+ #garage #capsuleList div{background:#ffffff09;border-radius:2px}
+ #garage #capsuleList small{border-radius:2px}
+ #garage header button:hover,#garage #styleHead button:hover,#garage #styleHead #skinSwitch button:hover:not([aria-pressed=true]),
+ #garage #styleTabs button:hover:not([aria-pressed=true]),#garage #editLinks:hover,#garage #groupMembers button:hover,#garage #poolActions button:hover{
+  color:white;background:#363943;border-color:#ffffff60}
+ #garage #styleHead #caseOpen:hover,#garage #poolSave:enabled:hover,#garage #capsuleNew:hover{background:#ff523e}
+ #garage #styleCatalog button:hover,#garage #styleFilters button:hover{border-color:white}
+ #garage button:focus-visible,#garage #styleCatalog button:focus-visible{outline:2px solid white;outline-offset:-3px}
+}
+@media(min-width:761px) and (max-height:820px){
+ #garage #capsule{padding:10px 14px;gap:7px}
+ #garage #capsuleList{gap:4px}
+ #garage #capsuleList div{padding:4px 8px}
+ #garage #capsuleNew{padding:8px}
+ #garage #styleStage{padding-top:10px}
+ #garage #styleCaption{bottom:3%;font-size:14px}
+ #garage #garageStyle{margin-top:11px}
+ #garage #styleHead{margin-bottom:8px}
+}
+@media(min-width:761px) and (max-height:755px){
+ #garage,body.inRoom #garage{--bar:54px;--pad:10px}
+ #garage #garageTop{padding-block:5px}
+ #garage #garageLinks{padding-block:4px}
+ #garage #garageNameNote{margin:0}
+ #garage #capsule{gap:4px;padding-block:6px}
+ #garage #capsuleList div{padding-block:3px}
+ #garage #styleFilters{margin-block:8px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #garage,body.inRoom #garage{width:94vw;--pad:12px}
+ #garageLayout{grid-template-columns:minmax(192px,26%) minmax(0,1fr)}
+ #garageTeams button{padding-inline:3px 6px;gap:6px;font-size:14px}
+ #garageTeams strong{font-size:14px}
+ #garageTeams .aomMembers button{padding:4px;gap:4px}
+ #garage .garageSub{font-size:11px;letter-spacing:.03em}
+ #garage .garageSub span{font-size:9px}
+ #garage #garageTop{padding-inline:8px;gap:8px}
+ #garage #garageColor,#garage #fundLabel,#garage #ledger div{font-size:10px;letter-spacing:.03em}
+ #garage #styleHead button{padding-inline:9px}
+ #garage #styleFilters button{padding-inline:6px}
+ #garage #collectionCount{font-size:10px;margin-left:0}
+ #garage #styleCatalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:900px){
+ #garage #styleLayout{grid-template-columns:1fr}
+ #garage #styleStage{height:260px;padding-top:10px}
+ #garage #styleHead{gap:4px}
+ #garage #styleHead button{font-size:12px;padding-inline:6px}
+ #garage #styleCatalog{min-height:180px}
+ #garage #styleTeam{font-size:25px}
+ #garage #styleCaption{font-size:13px;bottom:3%}
+ #garage #ownershipEditor #childTeams{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Shared controls for the grid, help and race broadcast. */
+#info,#leaveRace{width:min(94vw,520px);max-height:88dvh;text-align:left;background:#101217;color:#fff;border:1px solid #ffffff36;border-top:3px solid var(--mr-red);border-radius:12px;padding:0 20px 14px;font-family:var(--mr-copy);overscroll-behavior:contain}
+#info::backdrop,#leaveRace::backdrop{background:#02040abe;backdrop-filter:blur(6px)}
+#info header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:15px 0 8px;background:#101217}
+#info #infoTitle,#leaveTitle{font:400 34px/1.1 var(--mr-display);text-transform:uppercase;letter-spacing:0;transform:skew(-8deg)}
+#info #close,#leaveRace button{background:#ffffff17;color:#fff;border:1px solid #ffffff38;border-radius:6px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700}
+#info #close{width:40px;font-size:23px}
+#info p,#leaveRace p{color:#d2d5dd;font-size:14px;line-height:1.55;margin:5px 0 14px}
+#info details{border-top:1px solid #ffffff26}
+#info summary{padding:13px 0;cursor:pointer;font-size:15px;font-weight:700}
+#info summary::marker{color:#ff644e}
+#info details[open] summary{color:#ff947d}
+#leaveRace{width:min(92vw,400px);padding:22px}
+#leaveRace p{margin:12px 0 20px}
+#leaveRace form{display:flex;gap:10px}
+#leaveRace button{flex:1}
+#leaveRace [value=leave]{background:#cf321e}
+#leaveRace button:hover,#info #close:hover{filter:brightness(1.25)}
+#setupQuick{width:100%;margin:8px 0 0;background:transparent;border:1px solid #ffffff45;border-radius:4px;color:inherit;min-height:39px;font:700 14px var(--mr-copy)}
+#setupQuick:hover{background:#ffffff18}
+#countrySelect{min-width:0}
+#panel .pick input:read-only{border:0;cursor:default}
+#panel .pick .release{min-width:24px;min-height:24px;flex:none}
+#time,#viewSpeed{white-space:nowrap;font-variant-numeric:tabular-nums}
+#count.stopped{z-index:6;pointer-events:auto;font-style:normal;text-align:center;line-height:1;background:#0d1017f7;border-radius:9px;padding:18px 26px;color:white;border-top:3px solid var(--mr-red);text-shadow:none}
+#count.stopped:after{display:none}
+#count.stopped button{margin:12px auto 0;width:100%;min-width:118px;min-height:40px;border-radius:4px;color:white;background:#d93522;font:800 14px var(--mr-copy)}
+#orderToggle{display:none}
+#end{z-index:8}
+#end .row em,#end .row small{white-space:nowrap}
+#end .row b{min-width:0}
+#panel,#end,#setupSheet{overscroll-behavior:contain}
+#panel #seasonFormatButton:after{margin-left:auto}
+#info :focus-visible,#leaveRace :focus-visible,#race :focus-visible,#orderToggle:focus-visible{outline:2px solid #ffbd51;outline-offset:1px}
+@media(min-width:761px){
+ #countrySelect{color-scheme:dark;min-height:32px}
+ #panel #seasonFormatButton{display:flex;align-items:center;min-height:34px}
+ #board #cameraMode{font-size:11px;gap:5px}
+ #board #cameraMode:disabled{opacity:.9;background:none;color:#d0d2db;padding-inline:0}
+ #board #cameraMode:disabled span{white-space:normal;text-wrap:balance;line-height:1.35}
+ #panel,#end{scroll-padding-bottom:62px}
+ #end #again{position:sticky;bottom:0;z-index:3}
+ #panel #go:disabled{opacity:1;background:#422923;color:#ffb4a9}
+}
+@media(max-width:760px){
+ #setupQuick{background:#e8edf2;color:#233649;border:0;border-radius:10px}
+ #panel,#end,#seasonSetup{border-radius:17px;border-top:3px solid var(--mr-red)}
+ #panel .go,#end .go,#seasonSetup .go{background:#d93420;box-shadow:none;border-radius:8px;font-weight:850;min-height:44px}
+ #panel .go:disabled{background:#e5e9ef;color:#536477;opacity:1}
+ #panel #panelTitle,#end #winner,#seasonSetupTitle{font:400 28px/1.1 var(--mr-display);text-transform:uppercase;letter-spacing:0;transform:skew(-7deg);overflow-wrap:anywhere}
+ #panel .seg button,#end .seg button{min-height:34px}
+ #panel .seg .on,#end .seg .on{background:#172536;color:white;border-radius:7px}
+ #countryPick:not([hidden]){display:flex;align-items:center;gap:9px;margin:6px 0 11px;font-size:13px;font-weight:750}
+ #countrySelect{flex:1;max-width:100%;font:inherit;color:#152940;border:1px solid #bac8d2;border-radius:8px;padding:7px;background:white;min-height:36px}
+ #panel #options{gap:7px}
+ #panel .pick{border-radius:9px}
+ #panel .pick .release{right:-5px;top:-6px;background:#182536;color:white;border-color:white}
+ #panel #seasonFormatButton{min-height:36px}
+ #end #again{position:sticky;bottom:0;z-index:3;box-shadow:0 5px 0 #fffef9}
+ #panel #summary{font-size:11px}
+ #panel:has(#countryPick:not([hidden])) #summary{display:none}
+ #end{top:calc(50% + 24px);max-height:calc(100dvh - 72px);padding:14px}
+ #end #results .row{padding-block:4px}
+ #end #results .row em{font-size:11px}
+ #resultTabs{display:flex;gap:3px}
+ #resultTabs button{flex:1;padding-inline:4px;white-space:nowrap}
+ #race{top:54px;height:42px;width:max-content;max-width:98vw;padding:3px 4px 3px 10px;gap:4px;background:#0e111af5;color:white;border-radius:9px}
+ #race #viewSpeed{color:#d4d7e2;border-color:#ffffff4a;min-width:auto}
+ #race button{width:36px;height:36px;background:#ffffff1a;border-radius:6px}
+ #race #speed.fast{background:#d93420}
+ #board{max-height:calc(100dvh - 208px);overscroll-behavior:contain;border-radius:9px;padding:4px;width:118px}
+ #board header{gap:2px;position:sticky;top:-4px;z-index:2;background:#fffef9;padding:2px 0}
+ #board #liveSeason,#orderToggle{display:flex;flex:1;min-height:28px;padding:3px;font-size:11px;border-radius:6px}
+ #orderToggle{background:#192838;color:white;font-weight:800;gap:4px}
+ #orderToggle:after{content:'−'}
+ #orderToggle[aria-expanded=false]:after{content:'+'}
+ #board.compact #positions,#board.compact #raceEffects{display:none}
+ #board #positions .row{min-height:27px}
+ #count.stopped{font-size:30px;top:49%}
+ #progress{background:#0e111af2;border-radius:9px;width:94vw}
+ #readout{font-size:10px}
+ #brand{font-size:clamp(15px,4.7vw,21px)}
+ #garage>header{position:sticky;top:-16px;z-index:4;background:#fffef9;padding:8px 0}
+ #casino #betLayout{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px}
+ #casino header{padding:16px 14px 31px}
+ #casinoTitle{font-size:23px}
+ #casinoClose{flex:none}
+ #casino #odds{margin-inline:12px;padding:8px 3px;gap:2px;font-size:12px}
+ #casino #odds b{font-size:16px}
+ #casino #betTeams button{padding:7px;min-height:44px;font-size:13px}
+ #casino #betTeams .orb{flex-shrink:0}
+ #casino #betTeams button:disabled{opacity:.72}
+ #casino #betName{width:0}
+ #casino input{font-size:16px}
+ #casino .betLine{flex-wrap:wrap}
+ #casino #betStake{width:42%}
+ #casino .bettor{font-size:13px}
+ #panel .pick input:focus{font-size:16px}
+}
+@media(max-width:375px){
+ #brand .oldBadge{display:none}
+ #brand{letter-spacing:-.7px}
+ #panel #menuLinks button{font-size:12px;padding-inline:4px}
+ #panel #menuLinks:has(#casinoButton:not([hidden])) button:before,#panel #menuLinks:has(#casinoButton:not([hidden])) svg{display:none}
+ #race{font-size:11px}
+}
+@media(max-width:340px){#race #viewSpeed{display:none}#panel .pick button:not(.release){font-size:10px}}
+@media(max-height:700px) and (max-width:760px){
+ #panel .pick{height:56px}
+ #panel #options{gap:5px}
+ #panel .orb{width:25px;height:25px}
+ #end .miniPodium{display:none}
+}
+@media(min-width:761px) and (max-height:540px){
+ #progress{left:calc(50% + 102px);width:min(52vw,620px)}
+ #board #positions .row{height:27px;min-height:27px}
+ #board #cameraMode{margin-top:3px}
+ #panel #options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #panel .pick{padding-inline:6px;gap:4px}
+ #panel .pick button:not(.release){gap:5px;font-size:12px}
+ #panel .pick input{font-size:12px}
+ #panel .pick .release{top:-6px;right:-4px}
+ #panel #lobbyEyebrow{display:none}
+ #panel #panelTitle{font-size:25px}
+}
+</style>
 <body><canvas id="scene"></canvas><canvas id="fireworks" aria-hidden="true"></canvas><div id="labels"></div>
 <div id="broadcast" aria-hidden="true"><canvas id="raceArt"></canvas></div>
 <dialog id="raceFilm" aria-labelledby="gpTitle" aria-describedby="gpDetail">
@@ -1612,8 +1974,13 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <label for="music">Music<output id="musicLevel"></output></label><input id="music" type="range" min="0" max="100">
 <label for="effects">Sound effects<output id="effectsLevel"></output></label><input id="effects" type="range" min="0" max="100">
 <button id="silence">Mute all</button></section>
-<section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><div id="lobbyEyebrow"></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><div id="tally"></div><div id="options"></div><div id="summary"></div><ul id="raceEffects" aria-label="News effects for this race" hidden></ul><button id="seasonFormatButton" aria-haspopup="dialog" hidden></button><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
-<div id="count" hidden></div><div id="race" hidden><b id="roundChip"></b><span id="time"></span><span id="viewSpeed" title="Viewed marble speed" hidden></span><button id="speed" style="width:44px" title="Cycle playback speed">1×</button><button id="pause" title="Pause"></button><button id="quit" title="Return to picks">×</button></div>
+<section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><div id="lobbyEyebrow"></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><label id="countryPick" hidden>Country <select id="countrySelect"></select></label><div id="tally"></div><div id="options"></div><div id="summary"></div><ul id="raceEffects" aria-label="News effects for this race" hidden></ul><button id="seasonFormatButton" aria-haspopup="dialog" hidden></button><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
+<div id="count" hidden></div><div id="race" hidden><b id="roundChip"></b><span id="time"></span><span id="viewSpeed" title="Viewed marble speed" hidden></span><button id="speed" style="width:44px" title="Cycle playback speed">1×</button><button id="pause" title="Pause"></button><button id="quit" title="Leave race" aria-label="Leave race" aria-haspopup="dialog">×</button></div>
+<dialog id="leaveRace" aria-labelledby="leaveTitle" aria-describedby="leaveNote">
+ <h1 id="leaveTitle">Leave this race?</h1>
+ <p id="leaveNote">You’ll return to the grid and lose progress in this race.</p>
+ <form method="dialog"><button value="stay" autofocus>Stay in race</button><button value="leave">Leave race</button></form>
+</dialog>
 <dialog id="tiebreakIntro" aria-labelledby="tiebreakIntroTitle" aria-describedby="tiebreakIntroCourse">
 <h1 id="tiebreakIntroTitle">Championship tiebreaker</h1>
 <p id="tiebreakIntroCourse"></p>
@@ -1621,7 +1988,7 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <div id="tiebreakIntroProgress" aria-hidden="true"><span></span></div>
 <button id="skipTiebreakIntro" type="button">Skip intro</button>
 </dialog>
-<section id="board" class="card" hidden><header><h2>Live standings</h2><button id="liveSeason" type="button" aria-pressed="false" aria-controls="liveSeasonProjection" title="Toggle projected season standings" hidden></button></header><div id="positions"></div><section id="liveSeasonProjection" aria-labelledby="liveProjectionTitle" hidden><p id="liveProjectionTitle" title="If the race ended in the current order">Projected season</p><div id="liveProjectionRows"></div></section><button id="cameraMode" title="Left-click to follow · Right-click to preview"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></svg><span>Right-click for a preview</span></button></section>
+<section id="board" class="card" hidden><header><h2>Live standings</h2><button id="orderToggle" aria-expanded="true" aria-controls="positions" aria-label="Toggle live standings">Order</button><button id="liveSeason" type="button" aria-pressed="false" aria-controls="liveSeasonProjection" title="Toggle projected season standings" hidden></button></header><div id="positions"></div><section id="liveSeasonProjection" aria-labelledby="liveProjectionTitle" hidden><p id="liveProjectionTitle" title="If the race ended in the current order">Projected season</p><div id="liveProjectionRows"></div></section><button id="cameraMode" title="Left-click to follow · Right-click to preview"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/></svg><span>Right-click for a preview</span></button></section>
 <section id="retirement" role="status" aria-live="polite" hidden>
 <header><b>DNF</b><span id="retiredName"></span><span id="retiredDistance"></span></header>
 <strong id="retiredFault"></strong><p id="retiredJoke"></p>
@@ -1647,14 +2014,26 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <footer>Returns include your stake. Teams outside the top three pay nothing.<br><span id="casinoFoot"></span></footer>
 </dialog>
 <dialog id="garage" aria-labelledby="garageHeading">
-<header><h1 id="garageHeading">Team garage</h1><button id="roomButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 14v6m-5 1h10"/></svg>Trophy room</button><button id="wealthButton" aria-haspopup="dialog">Wealth</button><button id="garageClose" aria-label="Close garage">×</button></header>
+<header><h1 id="garageHeading">Team garage</h1><button id="roomButton" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 14v6m-5 1h10"/></svg>Trophy room</button><button id="garageClose" aria-label="Close garage">×</button></header>
 <div id="garageLayout">
 <section><div class="garageSub">AOM ranking <span>Highest first</span></div><div id="garageTeams"></div></section>
 <section>
-<div id="garageTop"><div id="garageHero"></div><div id="garageNameBlock"><small id="garageColor"></small><h2 id="garageTitle"><input id="garageName" type="text" maxlength="13" autocomplete="off" aria-label="Marble name"></h2><small id="garageNameNote" hidden>Names lock when race 1 starts</small></div><div id="funds"><small id="fundLabel">Available AOM</small><strong id="balance"></strong></div></div>
+<div id="garageTop"><div id="garageHero"></div><div id="garageNameBlock"><small id="garageColor"></small><h2 id="garageTitle"><input id="garageName" type="text" maxlength="13" autocomplete="off" aria-label="Marble name"></h2><small id="garageNameNote" hidden>Names lock when race 1 starts</small></div><button id="funds" type="button" aria-haspopup="dialog" aria-controls="wealthMap"><small id="fundLabel">Available AOM</small><strong id="balance"></strong></button></div>
 <div id="ledger"><div>Last race<b id="lastRacePrize"></b></div><div>Season prize<b id="lastPrize"></b></div></div>
-<section id="garageLinks" aria-label="Garage ownership">
+<section id="garageLinks" aria-label="Garage ownership and driver settings">
+ <div id="garageActions">
  <div id="groupLine"><div id="groupMembers"></div><button id="editLinks" aria-expanded="false" aria-controls="ownershipEditor">Edit group</button></div>
+ <div id="driverControl" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l5 5 5-8 5 8 5-5-3 12H5zM5 19h14v2H5z"/></svg>
+  <div><b id="driverLabel">No. 1 driver</b><small id="driverHint"></small></div>
+  <button type="button" id="driverToggle" role="switch" aria-checked="false" aria-labelledby="driverLabel garageTitle" aria-describedby="driverHint"><span>Off</span><i></i></button>
+ </div>
+ <div id="steroidControl">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
+  <div><b id="steroidLabel">Steroid</b><small id="steroidHint">Guaranteed good start and no breakdowns. Steers around obstacles.</small></div>
+  <button type="button" id="steroidToggle" role="switch" aria-checked="false" aria-labelledby="steroidLabel garageTitle" aria-describedby="steroidHint"><span>Off</span><i></i></button>
+ </div>
+ </div>
  <div id="ownershipEditor" hidden>
   <b id="ownershipEditorTitle"></b>
   <p>Checked marbles share the owner’s AOM. Each departing marble takes the whole-AOM amount you set, starting at an equal share. The owner keeps any remainder. Season pairings stay the same.</p>
@@ -1663,16 +2042,6 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
   <div id="poolActions"><p id="ownershipStatus" role="status"></p><button id="cancelLinks">Cancel</button><button id="poolSave">Save links</button></div>
  </div>
 </section>
-<div id="driverControl" hidden>
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l5 5 5-8 5 8 5-5-3 12H5zM5 19h14v2H5z"/></svg>
- <div><b id="driverLabel">Number one driver</b><small id="driverHint"></small></div>
- <button type="button" id="driverToggle" role="switch" aria-checked="false" aria-labelledby="driverLabel garageTitle" aria-describedby="driverHint"><span>Off</span><i></i></button>
-</div>
-<div id="steroidControl">
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>
- <div><b id="steroidLabel">Steroid</b><small id="steroidHint">Guaranteed good start and no breakdowns. Steers around obstacles.</small></div>
- <button type="button" id="steroidToggle" role="switch" aria-checked="false" aria-labelledby="steroidLabel garageTitle" aria-describedby="steroidHint"><span>Off</span><i></i></button>
-</div>
 <div id="garageStyle">
  <div id="styleHead"><div id="skinSwitch" role="group" aria-label="Active skin"><button id="skinNew">New</button><button id="skinLegacy">Legacy</button></div><b id="collectionCount"></b>
  <button id="caseOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5v10H3zM3 10h7m4 0h7M8 4v5m8-5v5M10 9h4v5h-4z"/></svg>Cases</button>
@@ -1825,7 +2194,8 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <label id="seasonSizeRow"><span id="seasonSizeLabel">Marbles racing</span><select id="seasonSize"></select></label>
 <p id="seasonRosterHelp">Marbles outside this lineup sit out for the season. The lineup locks when race 1 starts.</p>
 <div id="setupPairs" hidden></div>
-<button class="go" id="saveSeasonFormat">Save season setup</button></div>
+<button class="go" id="saveSeasonFormat">Save season setup</button>
+<button id="setupQuick" type="button">Play a single race instead</button></div>
 </dialog>
 <dialog id="prizePanel" aria-labelledby="prizeTitle">
 <header><h1 id="prizeTitle">Prize payouts</h1><button id="prizeClose" type="button" aria-label="Close prize payouts">×</button></header>
@@ -1871,7 +2241,18 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <button id="storySkip" type="button" title="Next chapter (→)" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8-12 8z"/></svg></button>
 <span id="storyTime"></span><div id="storyChapter"><b></b><span></span></div>
 </div></dialog>
-<dialog id="info" class="card"><h1>How to race</h1><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Name your marbles before race 1, or rename them in the garage. Names lock when the season starts. Gold sparkles mark the defending champion for the selected season format. The floating numbers around a repeat champion show how many titles they have won. Both members of a champion pair display the pair’s total. Back-to-back champions get a wider halo and more stars. Tap the trophy for points and the schedule. If first place is tied on points after race 8, the tied leaders race again on the final course to decide the championship. Single races leave your season untouched.</p><p>In individual seasons, click the marble cards to pick at least two racers. Use × to remove a marble from the lineup or edit its name right on the card. Choose pairs in the team season setup. Single races use all ten colors.</p><p>Each finisher earns a share of its team’s combined AOM by finish place. Final standings pay a share of wealth to the season entrants. In a team season, each partner takes the full share of the pair’s combined wealth. Mix paint, finishes, liveries, hats and accessories in the team garage. New starts with basic items. Open cases for 5% of the current wallet to collect more. Legacy preserves each marble’s pre-case outfit. Only defending champions glow on the track. Owners share an AOM wallet with their linked marbles. Cosmetic collections belong to each marble. Single races use stock looks and earn no AOM.</p><p>The first marble across the line wins the race. The finisher with the highest recorded speed earns one bonus point. The finisher with the fastest single pit stop earns one bonus point. In a team season, that point goes to its pair. The camera follows the leader, then the remaining racers. Left-click a racer in the live standings to follow them on the main camera. Click the same racer again for automatic tracking. Right-click a racer to open or close a preview. You can keep up to three open. Drag a preview to move it or drag either bottom corner to resize it. Click the season number to show projected points below the race order.</p><p>In both season formats, select an owner in the garage and use Add marbles or Edit group to share AOM. Each ownership group can choose one Number one driver for free between races. The owner or any owned marble can take priority. In the final 5% of the course, a group member directly ahead of that driver by up to 5 m will slow down and make room. Rivals can pass too. Switch it off for equal treatment.</p><p>Every course has a four-bay pit wash. Three of the eight season races have two pit washes. Single races have two about 1 in 5 times. Marbles stop at both, with a separate service time at each. Service takes 1–7 seconds once a bay is free. Green means under 2 seconds, yellow under 4, red under 5, and pulsing red 5 or more. Each race stays in one landscape. Each season visits all eight countries once. View the calendar in Season standings. Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Watch the clockwork lift fill up before it crosses on overhead rails. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Breakaway Runs have glass and crate barriers. Swing and Spring Crossings mix swinging paddles and spring launches. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Boost lanes help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Themed scenery reacts as marbles roll through it, from tumbling fruit carts to spraying hydrants. Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone and get flung in a random direction. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Twin catapults launch marbles toward the middle.</p><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Use the speaker to change music and sound effects. Space pauses the race. Tap the speed button to cycle through double speed, slow motion and normal speed. After the first three marbles finish, the rest of the race runs at 2×. Each marble rolls independently for a breakdown. Single races and the first season race use 3% per starter. From race two, the top five in a full individual championship have a 1% risk, the middle two 3%, and the bottom three 5%. Smaller fields scale these groups to avoid overlap. In team seasons, both marbles use 1% for teams 1–2, 3% for team 3 and 5% for teams 4–5. Either teammate, both or neither can retire. A breakdown scores zero points. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p><button class="go" id="close">Got it</button></dialog>
+<dialog id="info" class="card" aria-labelledby="infoTitle">
+<header><h1 id="infoTitle">How to race</h1><button id="close" aria-label="Close help" autofocus>×</button></header>
+<p>Marbles race automatically. Pick your favorites and watch the first one across the line win.</p>
+<details open><summary>Start a race</summary><p>In Single race, pick a country. All ten marbles enter. Select a color to highlight it or choose Watch a race. Your season stays where you left it.</p><p>In Season, choose individual scoring or teams. Enter at least two racers or set your pairs, then start race 1. Your lineup locks at the start.</p></details>
+<details><summary>Camera, speed and pause</summary><p>Select a name in the live order to follow that racer. Select it again to follow the leader. On a phone, tap Order to hide or show the list. Tap Points during a season race to see projected standings.</p><p>Right-click a racer on desktop to open or close a preview. Keep up to three open. Drag to move, or resize from a bottom corner.</p><p>Use the speaker for sound. Pause with the pause button or Space. The speed control cycles through 1×, 2× and 0.5×. After three finishers, the rest of the race runs at 2×.</p></details>
+<details><summary>Points and championships</summary><p>The first marble across the line wins. Finishers can earn one bonus point for top speed and one for the fastest pit stop. Team points combine both partners’ scores.</p><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Name your marbles before race 1, or rename them in the garage. Names lock when the season starts. Gold sparkles mark the defending champion for the selected season format. The floating numbers around a repeat champion show how many titles they have won. Both members of a champion pair display the pair’s total. Back-to-back champions get a wider halo and more stars. Select the trophy for points and the schedule. If first place is tied on points after race 8, the tied leaders race again on the final course to decide the championship. Single races leave your season untouched.</p></details>
+<details><summary>Garage, AOM and cases</summary><p>Each finisher earns a share of its team’s combined AOM by finish place. Final standings pay a share of wealth to the season entrants. In a team season, each partner takes the full share of the pair’s combined wealth. Mix paint, finishes, liveries, hats and accessories in the team garage. New starts with basic items. Each case costs 5% of the wallet, with a minimum of 1,000 AOM. Legacy preserves each marble’s pre-case outfit. Only defending champions glow on the track. Owners share an AOM wallet with their linked marbles. Cosmetic collections belong to each marble. Single races use stock looks and earn no AOM.</p></details>
+<details><summary>Ownership and team orders</summary><p>In both season formats, select an owner in the garage and use Add marbles or Edit group to share AOM. Each ownership group can choose one Number one driver for free between races. The owner or any owned marble can take priority. In the final 5% of the course, a group member directly ahead of that driver by up to 5 m will slow down and make room. Rivals can pass too. Switch it off for equal treatment.</p></details>
+<details><summary>Pit stops and course features</summary><p>Every course has a four-bay pit wash. Three of the eight season races have two pit washes. Single races have two about 1 in 5 times. Marbles stop at both, with a separate service time at each. Service takes 1–7 seconds once a bay is free. Green means under 2 seconds, yellow under 4, red under 5, and pulsing red 5 or more. Each race stays in one landscape. Each season visits eight venues. View the calendar in Season standings.</p><p>Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Watch the clockwork lift fill up before it crosses on overhead rails. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p></details>
+<details><summary>Obstacles and boosts</summary><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Breakaway Runs have glass and crate barriers. Swing and Spring Crossings mix swinging paddles and spring launches. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Boost lanes help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Themed scenery reacts as marbles roll through it, from tumbling fruit carts to spraying hydrants. Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone and get flung in a random direction. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Twin catapults launch marbles toward the middle.</p></details>
+<details><summary>Breakdowns and time limits</summary><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Each marble rolls independently for a breakdown. Single races and the first season race use 3% per starter. From race two, the top five in a full individual championship have a 1% risk, the middle two 3%, and the bottom three 5%. Smaller fields scale these groups to avoid overlap. In team seasons, both marbles use 1% for teams 1–2, 3% for team 3 and 5% for teams 4–5. Either teammate, both or neither can retire. A breakdown scores zero points. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p></details>
+</dialog>
 <script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -17263,6 +17644,7 @@ function cityLot(z,side){
 // Small dioramas alternate along the two banks. Choose clear stretches without
 // touching course generation, the simulation random stream or collision shapes.
 function buildCitySites(id){
+ singaporeFlyers.length=0
  map.landmarks=[];map.citySites=[]
  const sites=[
  ['Statue of Liberty','Empire State Building','Yellow cabs'],
@@ -17281,14 +17663,12 @@ function buildCitySites(id){
  const x=bank(z,side,7.5)+side*4.25
  cityModel(id,kind,x,z,side)
  }
- if(id===7){
- // Existing riverside palaces have their own lots at six and 54 metres.
- for(let z=30,i=0;z<map.length-14;z+=48,i++)add(z,i%2?-1:1,i%3)
- return
- }
- add(6,1,0);add(18,-1,1);add(30,1,2)
+ // The moving tram occupies the positive bank for 19 m either side of its centre.
+ const danube=id===7
+ if(danube)add(30,-1,0)
+ else{add(6,1,0);add(18,-1,1);add(30,1,2)}
  // Score both verges. Rides often occupy the centre of an otherwise clear street.
- for(let target=84,i=0;target<map.length-38;target+=54,i++){
+ for(let target=danube?78:84,i=0;target<map.length-38;target+=danube?48:54,i++){
  let best=null
  for(let z=target-21;z<=target+21;z+=3){
  if(map.pits.some(p=>z>p.start-9&&z<p.end+9)||map.lifts.some(l=>z>l.z-8&&z<l.z+l.len+20)||
@@ -17296,15 +17676,22 @@ function buildCitySites(id){
  const grade=Math.max(...[-6,0,6].map(d=>Math.abs(map.heightAt(z+d))))
  if(grade>2.6)continue
  for(const side of [-1,1]){
+ if(danube){
+ const dz=z-(side<0?54:6)
+ if(Math.abs(dz-96*Math.round(dz/96))<18)continue
+ if(side===map.districtEvent?.side&&Math.abs(z-map.districtEvent.z)<27)continue
+ }
  const near=map.rides.filter(r=>Math.abs(r.z-z)<11&&(!r.sign||side===r.sign))
+ // Tall rides can hide the opposite bank as well, especially on approach.
+ if(danube&&(near.length||map.rides.some(r=>(r.kind==='mill'||r.kind==='fort')&&Math.abs(r.z-z)<16)))continue
  const setback=side*(bank(z,side,7.5)-map.at(z).x)-map.at(z).w
  const cost=grade+setback+near.length*4+Math.abs(z-target)*.065+(side===(i%2?1:-1)?0:1.75)
  if(!best||best.cost>cost)best={z,side,cost}
  }
  }
- if(best)add(best.z,best.side,(i+1)%3)
+ if(best)add(best.z,best.side,danube?map.citySites.length%3:(i+1)%3)
  }
- add(map.length-8,-1,0)
+ if(!danube)add(map.length-8,-1,0)
 }
 // Reusable architectural pieces. Shapes are instanced with the surrounding landscape.
 const spireRoof=new THREE.ConeGeometry(1,1,4,1,false,Math.PI/4)
@@ -17321,6 +17708,61 @@ const harbourShell=(()=>{
  return g.toNonIndexed()
 })()
 harbourShell.computeVertexNormals()
+// A continuous curved outline keeps the cantilever and pool legible from above.
+const skyParkDeck=(()=>{
+ const outline=new THREE.Shape()
+ outline.moveTo(0,-7.55)
+ outline.bezierCurveTo(2.6,-7.55,2.1,-3.4,1.98,3.8)
+ outline.quadraticCurveTo(1.94,6.65,0,6.88)
+ outline.quadraticCurveTo(-1.94,6.65,-1.98,3.8)
+ outline.bezierCurveTo(-2.1,-3.4,-2.6,-7.55,0,-7.55)
+ return new THREE.ExtrudeGeometry(outline,{depth:1,bevelEnabled:false,curveSegments:9}).rotateX(-PI/2)
+})()
+const bayRing=new THREE.TorusGeometry(1,.019,6,56)
+// Rounded, rising petals for the small ArtScience Museum pavilions.
+const lotusPetal=(()=>{
+ const outline=new THREE.Shape()
+ outline.moveTo(0,0)
+ outline.lineTo(.79,-2.16)
+ outline.quadraticCurveTo(.83,-2.82,0,-2.85)
+ outline.quadraticCurveTo(-.83,-2.82,-.79,-2.16)
+ outline.closePath()
+ const g=new THREE.ExtrudeGeometry(outline,{depth:.38,bevelEnabled:false,curveSegments:4}).rotateX(-PI/2)
+ const p=g.attributes.position
+ for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+.13*p.getZ(i)**2)
+ g.computeVertexNormals()
+ return g
+})()
+const singaporeFlyers=[]
+function buildFlyer(x,y,z){
+ const wheel=group(root,x,y,z)
+ singaporeFlyers.push(wheel)
+ // Two trussed rims. The circular cabin ends turn around the same axis as the wheel.
+ const point=(a,r,t)=>new T.Vector3(a,r*Math.sin(t),r*Math.cos(t))
+ function strut(c,p,q,w){
+ const mid=p.clone().lerp(q,.5)
+ const bar=part(wheel,cube,c,mid.x,mid.y,mid.z,w,w,p.distanceTo(q))
+ bar.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),q.sub(p).normalize())
+ }
+ function axle(c,p,r,width){
+ part(wheel,cyl,c,p.x,p.y,p.z,r,width,r).rotation.z=PI/2
+ }
+ for(const s of [-1,1]){
+ for(const r of [4.06,4.32])part(wheel,bayRing,r<4.2?0x808dff:0x68ffff,s*.36,0,0,r,r,r).rotation.y=PI/2
+ for(let i=0;i<28;i++){
+ const t=i*PI/14,lug=point(s*.36,4.32,t)
+ strut(0xc8ddff,point(s*.76,0,0),point(s*.36,4.06,t),.039)
+ strut(0xd0ffff,lug,point(s*.36,4.06,t+PI/14),.064)
+ axle(0xff558d,point(s*.63,4.39,t),.319,.15)
+ axle(0xacffff,point(s*.72,4.39,t),.224,.064)
+ if(s===1)axle(0x285989,point(0,4.39,t),.29,1.24)
+ }
+ axle(0xffb13e,point(s*1.14,0,0),.55,.22)
+ axle(0xfff8dd,point(s*1.29,0,0),.33,.13)
+ }
+ axle(0x4974a7,point(0,0,0),.38,2.25)
+ batchFixture(wheel)
+}
 function cityModel(id,kind,x,z,side){
  const cream=0xfff0cc,glass=0x28455d,slate=0x394659,gold=0xfcc342,red=0xc5392b,teal=0x37998f,green=0x50854b
  const b=(c,a,h,d,w,H,l,angle=0)=>box(c,x+a,h,z+d,w,H,l,angle)
@@ -17352,59 +17794,152 @@ function cityModel(id,kind,x,z,side){
  }
  const water=(id===3||id===2&&kind===1||id===7&&kind===0||id===6&&kind===2||id===0&&kind===0)
  const floor=water?-3.3:-1.85
- b(water?0x87989c:0x967c64,0,(floor-5)/2,0,7.1,5+floor,13.8)
- b(water?0xbfc6bf:0xe9cf9f,0,floor,0,7.26,.24,14)
+ b(id===8?0x193458:water?0x87989c:0x967c64,0,(floor-5)/2,0,7.1,5+floor,13.8)
+ b(id===8?0x298ba7:water?0xbfc6bf:0xe9cf9f,0,floor,0,7.26,.24,14)
  if(z>10&&z<map.length-10){
  const pole=-side*3.1
  d(slate,pole,(floor+1.9)/2,5.75,.067,1.9-floor)
  d(gold,pole,1.93,5.75,.116,.15)
  nationalFlag(x+pole,side,1.85,z+5.75,2.0)
  }
+ if(id===1){
+ // Snow-capped quay and harbour lamps.
+ b(0xceddec,0,-1.69,0,7.24,.15,13.97)
+ for(const s of [-1,1]){
+ b(white,side*3.23,-1.54,s*3.43,.68,.23,6.83)
+ d(navy,-side*2.88,-.36,s*5.31,.09,2.55)
+ d(0xffcb61,-side*2.88,1.08,s*5.31,.26,.56)
+ cap(navy,-side*2.88,1.52,s*5.31,.4,.34)
+ }
+ }
  if(id===8){
- const aqua=0x5fffff,pink=0xff62bd,ink=0x20274c
+ const aqua=0x68ffff,pink=0xff62bd,ink=0x20274c,amber=0xffc460
+ const front=-side,deck=floor+.29
  b(ink,0,floor+.15,0,7.3,.24,14)
- b(aqua,-side*3.6,floor+.29,0,.1,.08,14)
+ b(aqua,front*3.6,deck,0,.1,.08,14)
+ // Raised planters, path lights and stepped quay.
+ for(const s of [-1,1]){
+ b(0x42436a,0,deck,s*6.79,7.25,.25,.42)
+ b(amber,0,deck+.14,s*6.79,7.25,.065,.09)
+ for(const a of [-2.7,2.7]){
+ d(0x656285,a,deck+.15,s*5.87,.76,.32)
+ orb(0x167965,a,deck+.45,s*5.87,.77,.53,.73)
+ orb(0x65c66b,a+.23,deck+.66,s*5.69,.55,.44,.46)
+ }
+ }
  if(kind===0){
- // Three glazed hotel towers underneath the projecting SkyPark.
- for(const q of [-4,0,4]){
- b(0x235281,0,2.1,q,3.2,7.6,2.85)
- for(let i=0;i<16;i++){
- b(i%3?aqua:cream,0,-1.34+i*.46,q,3.25,.085,2.9)
+ // Three curved, splayed hotel facades. Each floor narrows toward the SkyPark.
+ for(const q of [-3.78,0,3.78]){
+ const reach=u=>1.14+1.23*(1-u)**3
+ for(let i=0;i<17;i++){
+ const y=-1.52+i*.48,r=reach(i/17),a=front*(r-1.42)/2
+ b(i%4===0?0x205684:0x18446e,a,y+.24,q,r+1.42,.49,2.64)
+ b(0x6ab8da,a,y+.045,q,r+1.49,.082,2.72)
+ for(let j=-2;j<=2;j++){
+ const lit=(i*7+j*3+Math.round(q))%5===0
+ b(lit?0xffd689:(i+j)%3?0x3494bc:0x63d9ef,front*(r+.02),y+.27,q+j*.48,.06,.24,.39)
  }
- for(const v of [-1,1])b(cream,0,2.1,q+v*1.41,3.3,7.6,.15)
+ for(const s of [-1,1]){
+ b(i%3?0x71b5e3:amber,a,y+.26,q+s*1.33,r+.8,.18,.04)
+ b(cream,a,y+.24,q+s*1.22,r+1.56,.49,.15)
  }
- b(cream,0,5.97,0,3.8,.4,12)
- b(cream,0,6.23,0,4,.26,13.3)
- orb(cream,0,6.26,6.45,2,.16,1.12)
- b(aqua,0,6.52,0,2.92,.1,10.8)
- for(let i=-4;i<=4;i++){
- d(slate,1.63,6.68,i*1.08,.05,.6)
- orb(green,1.63,7.02,i*1.08,.37)
+ }
+ for(const s of [-1,1])for(let i=0;i<5;i++){
+ const u=i/5,v=(i+1)/5
+ beam(cream,front*reach(u),-1.52+u*8.16,q+s*1.3,front*reach(v),-1.52+v*8.16,q+s*1.3,.19)
+ }
+ }
+ b(0x304c77,0,-.96,0,4.9,1.15,11.38)
+ b(amber,0,-.32,0,5.08,.14,11.62)
+ b(cream,0,-.18,0,5.31,.16,11.86)
+ for(let j=-8;j<=8;j++)b(cream,front*2.49,-.91,j*.65,.18,1.18,.12)
+ for(const [color,y,w,h,l] of [[0xb47542,6.53,.81,.21,.85],[amber,6.73,.94,.13,.95],
+ [cream,6.85,1,.26,1],[0x2d4972,7.1,.98,.14,.99],[cream,7.23,1,.09,1]]){
+ shape(skyParkDeck,color,0,y,0,w,h,l)
+ }
+ // Infinity pool, glints on the water, loungers and a planted observation deck.
+ b(0x128cc2,front*.87,7.35,-.18,1.79,.08,10.48)
+ b(0x36edf3,front*.87,7.4,-.18,1.61,.045,10.32)
+ b(white,front*1.76,7.43,-.18,.09,.09,10.55)
+ for(let j=-5;j<=5;j++){
+ b(0xbaffff,front*(.78+.36*Math.sin(7*j)),7.43,j*.89,.48,.022,.058)
+ b(0xffdf96,side*.44,7.39,j*.86,.64,.12,.38)
+ }
+ for(let j=-4;j<=4;j++){
+ const h=j%2?.62:.87
+ d(0x955537,side*1.27,7.3+h/2,j*1.14,.067,h)
+ orb(j%2?0x219467:0x5fbe63,side*1.27,7.32+h,j*1.14,.46,.39,.45)
+ }
+ for(const q of [-5.7,6.04]){
+ d(0x295784,0,7.55,q,.88,.44)
+ d(amber,0,7.78,q,.96,.095)
+ d(cream,0,7.89,q,.85,.16)
  }
  }else if(kind===1){
- for(const [a,q,h] of [[0,0,6],[1,-4.3,3.6],[-1,4.1,3]]){
- d(0x5a316e,a,(h-3.5)/2,q,.47,h+.1)
- for(let i=0;i<14;i++){
- const u=i*Math.PI/7,v=Math.cos(u),k=Math.sin(u)
- beam(i%2?pink:0x9b78fc,a+.42*v,h-2,q+.42*k,a+2.2*v,h,q+2.2*k,.105)
+ // Open flowers of branching steel around planted cores, linked by a golden skyway.
+ const trees=[[side*.32,0,6.25,2.66,pink],[side*.92,-4.55,3.84,1.97,aqua],[front*.76,4.42,3.44,2.03,0xff8a56]]
+ for(const [a,q,h,r,tint] of trees){
+ const neck=h-r*1.14
+ d(0x523373,a,(neck+deck)/2,q,.43,neck-deck)
+ d(0x243961,a,deck+.18,q,1.29,.34)
+ d(0x2a906d,a,deck+.37,q,1.15,.12)
+ for(let i=0;i<12;i++){
+ const t=i*PI/6
+ const pt=(radius,y,angle=t)=>[a+radius*Math.cos(angle),y,q+radius*Math.sin(angle)]
+ const fork=pt(r*.43,h-r*.44,t+.15)
+ beam(0x9b54ad,...pt(.76,deck+.33),...pt(.41,neck,t+.3),.115)
+ beam(i%2?tint:0xd375ff,...pt(.41,neck,t+.3),...fork,.115)
+ for(const sign of [-1,1])beam(sign>0?tint:0x9e66f9,...fork,...pt(r,h,t+.15+sign*PI/12),.086)
+ beam(0x8c4ed2,...pt(.48,h-.55),...pt(r,h,t+.15+PI/12),.064)
+ orb(tint,...pt(r,h,t+.15+PI/12),.124)
+ orb(i%2?0x2cab85:0x57c95f,...pt(.54,deck+.77+(neck-deck-.77)*(i%4)/4),.33,.61,.35)
  }
- d(pink,a,h,q,2.24,.15);d(teal,a,h+.19,q,2.04,.24)
+ for(const [radius,y,color] of [[r,h,tint],[r*.79,h-.19,0xc96bfe],[r*.43,h-r*.44,tint],[.59,h-.48,cream]]){
+ batch(bayRing,color,x+a,y,z+q,radius,radius,radius,0,PI/2)
+ }
+ d(0x743c99,a,h-r*.54,q,.45,r*1.08)
+ d(tint,a,h+.035,q,.52,.11)
+ d(0xffefac,a,h+.14,q,.29,.12)
+ }
+ for(const [a,q,h,r] of trees.slice(1)){
+ const path=u=>[mix(trees[0][0],a,u)+front*(.58+1.19*Math.sin(u*PI)),2.22-.92*u-.39*Math.sin(PI*u),q*u]
+ for(let i=0;i<9;i++){
+ const p=path(i/9),v=path((i+1)/9)
+ beam(0xbd632f,...p,...v,.38)
+ beam(amber,p[0],p[1]+.2,p[2],v[0],v[1]+.2,v[2],.22)
+ if(i%2){
+ const anchor=i<5?[trees[0][0],5.14,0]:[a,h-r*.44,q]
+ beam(cream,...p,...anchor,.048)
+ }
+ }
  }
  }else{
- for(const a of [-1,1])for(const q of [-2,2])beam(cream,a,floor,q,a,3,0,.24)
- for(let i=0;i<24;i++){
- const u=i*Math.PI/12,v=u+Math.PI/12
- const y=3+4*Math.sin(u),q=4*Math.cos(u)
- beam(aqua,0,y,q,0,3+4*Math.sin(v),4*Math.cos(v),.16)
- beam(cream,0,3,0,0,y,q,.045)
- if(i%2===0)orb(pink,0,y,q,.74,.34,.43)
+ // Splayed legs and a glazed boarding hall beneath the Flyer.
+ for(const s of [-1,1])for(const q of [-2.66,2.66]){
+ beam(cream,s*1.86,deck,q,s*1.02,3.57,0,.27)
+ beam(aqua,s*2.01,deck,q,s*1.17,3.57,0,.08)
+ d(0x537490,s*1.86,-1.03,q,.48,1.06)
+ d(amber,s*1.86,-.47,q,.51,.1)
  }
- b(gold,0,3,0,2.6,.5,.5)
+ b(0x226498,0,-1.27,0,3.24,.57,9.3)
+ b(amber,0,-.96,0,3.42,.09,9.5)
+ for(const s of [-1,1]){
+ b(0x25648c,0,-.53,s*4.25,3.24,1.59,2.33)
+ b(cream,0,.35,s*4.25,3.59,.18,2.59)
+ for(let i=-1;i<=1;i++)b(aqua,front*1.63,-.43,s*4.25+i*.7,.06,.76,.49)
+ }
+ buildFlyer(x,3.84,z)
  }
  return
  }
  if(id===0&&kind===0){
  // Liberty Island's stepped pedestal, copper robe, tablet, crown and torch.
+ b(0x2989ad,0,-3.11,0,7.36,.24,14.18)
+ b(0x74a664,0,-2.91,0,6.62,.26,10.48)
+ for(let j=-2;j<=2;j++){
+ b(0xaffeef,j*1.29,-2.94,5.84+.32*Math.sin(j),.92,.055,.13)
+ b(0x80e4f6,j*1.16,-2.94,-5.84+.32*Math.cos(j),.73,.055,.12)
+ }
  for(let i=0;i<4;i++)b(i%2?0xc1aa87:0xe6cf9c,0,-2.86+i*.65,0,4.7-i*.75,.7,4.7-i*.75)
  b(cream,0,-.52,0,2.95,.25,2.95)
  shape(towerStone,teal,0,1.1,0,1.16,3.15,1.06)
@@ -17422,6 +17957,13 @@ function cityModel(id,kind,x,z,side){
  beam(teal,.78,2.46,0,.98,1.89,.8,.44);b(0x285e5a,.78,2.36,.84,.83,1.15,.22,-.31)
  for(const q of [-4,4])for(const a of [-2,0,2])orb(green,a,-2.96,q,.72,.6)
  }else if(id===0&&kind===1){
+ b(0x9ea6ae,0,-1.69,0,7.23,.19,13.97)
+ for(const s of [-1,1]){
+ b(0x38445b,0,-1.08,s*3.48,5.8,1.14,2.38)
+ b(cream,0,-.44,s*3.48,6,.16,2.58)
+ for(let j=-3;j<=3;j++)b(0xf6c165,j*.74,-1.05,s*4.68,.46,.88,.08)
+ for(let j=-2;j<=2;j++)b(cream,j*1.02,-1.54,s*5.79,.51,.08,1.74)
+ }
  for(const [y,w,h] of [[-.36,4.7,3],[2.5,3.5,3],[4.56,2.63,1.3],[5.53,1.65,.72]]){
  b(0xdac6a7,0,y,0,w,h,w)
  for(let i=-2;i<=2;i++){
@@ -17432,7 +17974,19 @@ function cityModel(id,kind,x,z,side){
  }
  d(slate,0,6.42,0,.42,1.18);d(cream,0,7.32,0,.14,1.45);d(red,0,8.07,0,.11,.2)
  }else if(id===0){
- b(0x414753,0,-1.68,0,5.5,.23,13.8)
+ b(0xadb4b5,0,-1.71,0,7.24,.19,14)
+ b(0x414753,0,-1.65,0,5.5,.22,14)
+ for(const q of [-3.34,3.34]){
+ const a=side*3.34
+ b(0xd29262,a,.07,q,.64,3.42,5.42)
+ b(0x263e53,a-side*.34,-.42,q,.09,1.96,4.96)
+ b(0xff7543,a-side*.65,.75,q,1.04,.18,5.17)
+ for(let j=-2;j<=2;j++)b(white,a-side*.65,.78,q+j,.99,.19,.38)
+ b(cream,a,1.82,q,.84,.21,5.53)
+ d(slate,-side*3.04,.22,q*.51,.081,3.68)
+ b(navy,-side*3.04,1.78,q*.51,.51,1.29,.44)
+ for(let j=-1;j<=1;j++)orb([0x36db81,gold,red][j+1],-side*2.78,1.78+j*.39,q*.51,.15)
+ }
  for(let i=-3;i<=3;i++)b(white,i*.72,-1.54,0,.36,.04,1.72)
  for(let s of [-1,1]){
  const a=s*1.34,q=s*3
@@ -17462,6 +18016,9 @@ function cityModel(id,kind,x,z,side){
  d(gold,a,y+r*1.12,q,.056,r*.57);b(gold,a,y+r*1.23,q,r*.37,.07,.07)
  }
  }else if(id===1&&kind===1){
+ b(0x793524,-side*2.21,-.57,0,.24,2.12,1.28)
+ b(0xffbf55,-side*2.31,.7,0,1.27,.14,2.35)
+ for(let j=-2;j<=2;j++)b(cream,-side*2.31,.8,j*.46,1.28,.09,.18)
  for(let i=-1;i<=1;i++){
  const h=i?1.1:1.9
  b(0xbb5434,0,(h-1.8)/2,i*3.2,4.25,h+1.8,3.2)
@@ -17474,8 +18031,11 @@ function cityModel(id,kind,x,z,side){
  const q=i*3.4,a=s*1.6
  b(0xb28158,a,-1.16,q,2,1.2,1.65)
  for(let v of [-1,1])d(cream,a+v*.85,-.03,q,.07,1.45)
- roof(i===0?0xff8a26:0xeb582b,a,1,q,2.68,.98,2.5)
- for(let j=-1;j<=1;j++)orb(j?gold:red,a+j*.48,-.4,q,.27)
+ const cloth=i===0?0xf08a23:s*i>0?0xc9362d:0x167b80
+ for(let j=-3;j<=3;j++)for(const v of [-1,1])
+ batch(cube,j%2?cloth:white,x+a+j*.36,1,z+q+v*.63,.36,.15,1.36,0,v*.36)
+ b(0x78462e,a,-.53,q,1.94,.18,1.64)
+ for(let j=-1;j<=1;j++)for(const v of [-1,1])orb([gold,red,green][j+1],a+j*.55,-.28,q+v*.52,.24)
  }
  }else if(id===2&&kind===0){
  // Parliament Hill: limestone wings, clock faces, green spire and maple flag.
@@ -17500,7 +18060,14 @@ function cityModel(id,kind,x,z,side){
  d(slate,0,7.77,0,.05,1.18);nationalFlag(x,1,8.35,z,1.43)
  }else if(id===2){
  if(kind===1){
- b(0x388baf,0,-3.02,0,4.5,.32,13.93)
+ b(0x388baf,0,-2.62,0,4.5,1.13,13.93)
+ for(const s of [-1,1]){
+ b(0xb19478,s*2.89,-1.01,0,1.45,.31,13.94)
+ b(cream,s*2.22,-.79,0,.16,.17,13.94)
+ b(slate,0,.16,-2+s*.54,5.89,.09,.08)
+ for(let j=-4;j<=4;j++)b(slate,j*.7,-.34,-2+s*.54,.075,1.05,.075)
+ }
+ for(let j=-4;j<=4;j++)b(0xad6135,0,-.8,-2+j*.13,5.94,.17,.121)
  for(let i=-1;i<=1;i++){
  for(const s of [-1,1]){
  b(0xb7b5a2,s*2.7,-2.17,i*4.4,1.19,2.17,4.4)
@@ -17508,10 +18075,22 @@ function cityModel(id,kind,x,z,side){
  d(navy,s*2.7,-.99,i*4.4,.16,.54)
  }
  }
- b(red,0,-2.6,2,1.26,.59,2.25);b(white,0,-2.12,2,1.04,.45,1.36)
+ b(red,0,-1.82,2.27,1.55,.65,2.61)
+ b(white,0,-1.35,2.27,1.61,.3,2.51)
+ b(glass,0,-.81,2.44,1.26,.82,1.48)
+ b(white,0,-.34,2.44,1.54,.18,1.77)
+ d(gold,0,-.05,2.44,.14,.42)
  }else{
  b(0x99392a,0,-.36,0,3.32,2.84,4.39);roof(0x5a2322,0,2.11,0,4.26,2.26,5.32)
- b(cream,0,-.4,2.25,1.24,2.38,.13)
+ b(cream,-side*1.7,-.4,0,.13,2.38,1.24)
+ b(0x6a3729,-side*1.79,-.47,0,.09,2.11,.94)
+ b(0xd89655,-side*2.41,-1.47,0,1.67,.35,3.8)
+ b(0x823328,-side*2.35,1.06,0,1.92,.17,3.93)
+ for(let s of [-1,1]){
+ d(cream,-side*3,-.13,s*1.68,.11,2.45)
+ b(0xffc558,-side*1.7,.04,s*1.35,.1,.76,.62)
+ for(let j=0;j<3;j++)batch(cyl,0xbe824c,x-side*2.24,-1.44+j*.38,z+s*2.48,.21,1.96,.21,PI/2,PI/2)
+ }
  b(slate,1,2.33,-1,.59,2.38,.58)
  for(let i of [-1,1])for(let j of [-1,1]){
  d(0x773f22,i*2.4,-.25,j*3.65,.21,3.2)
@@ -17522,12 +18101,21 @@ function cityModel(id,kind,x,z,side){
  }else if(id===3&&kind===0){
  // Interlocking white shells of the Opera House on the harbour steps.
  for(let j=0;j<4;j++)b(0xd6945e,0,-3.05+j*.32,0,7.4-j*.33,.37,12.5-j*.6)
+ b(0x367791,0,-1.49,0,5.88,1.09,9.76)
+ for(let j=-9;j<=9;j++)b(cream,0,-1.43,j*.51,6.02,1.12,.071)
+ b(cream,0,-.91,0,6.08,.16,9.88)
  for(let s of [-1,1]){
  const a=s*1.42
  b(0x244355,a,-1.48,0,2.57,1.18,7.2)
  for(let j=0;j<3;j++){
  const h=(j===1?5.67:j===0?4.25:3.58)*(s>0?1:.8)
  shape(harbourShell,j===1?0xfffdf1:0xe8ecf1,a,-1.33,-2.65+2.35*j,1.53,h,3.86,j===2?PI:0)
+ // Follow the sail surface with thin ribs converging at the peak.
+ for(const t of [-.65,-.32,0,.32,.65]){
+ const dir=j===2?-1:1
+ const rib=u=>[a+dir*1.53*t*(1-u*u),-1.3+h*(Math.sin(u*1.57)*(1-t*t*.32)+.28*(1-t*t)*(1-u)),-2.65+2.35*j+dir*3.86*(u-.5-.22*t*t)]
+ for(let k=0;k<8;k++)beam(0xc8d7dc,...rib(k/8),...rib((k+1)/8),.048)
+ }
  }
  }
  shape(harbourShell,white,0,-1.84,4.67,1.97,2.55,2.15,PI)
@@ -17539,6 +18127,12 @@ function cityModel(id,kind,x,z,side){
  b(gold,j,-2.13,j*4,4.3,.52,1.5)
  b(glass,j,-1.69,j*4,4.1,.42,1.52)
  b(white,j,-1.39,j*4,4.44,.19,1.73)
+ b(gold,j,-1.19,j*4,3.72,.23,1.52)
+ b(0x19566a,j-side*.58,-.78,j*4,1.74,.65,1.32)
+ b(white,j-side*.58,-.42,j*4,1.94,.16,1.54)
+ d(0x247451,j+side*.88,-.73,j*4,.31,.89)
+ d(gold,j+side*.88,-.26,j*4,.32,.16)
+ for(const v of [-1,1])b(0xb9ffff,j+side*2.28,-2.91,j*4+v*.93,1.49,.08,.14,-v*side*.31)
  for(let k=-2;k<=2;k++)b(cream,j+k*.62,-1.71,j*4,.09,.55,1.56)
  }
  }else{
@@ -17600,14 +18194,29 @@ function cityModel(id,kind,x,z,side){
  roof(cream,0,2.94,2.48,3.61,1.48,1.51)
  shape(domeRoof,0x437a80,0,2.28,-1.45,1.79,1.9,1.9)
  }else{
+ // Arcades face the fountain on both sides of the square.
+ b(0xce8461,0,-1.69,0,7.18,.15,13.85)
+ for(let i=-3;i<=3;i++)b(cream,i,-1.6,0,.066,.04,5.45)
+ for(const a of [-2.8,2.8])for(const q of [-1.76,1.76]){
+ d(0x9d5033,a,-1.35,q,.49,.59)
+ orb(0x50854b,a,-.76,q,.67,.67,.67)
+ }
  for(let q of [-4,4]){
  b(0xf5b635,0,.04,q,6.6,3.72,2.7)
  windows(0,.1,q,6.62,2.72)
  b(cream,0,1.92,q,6.9,.26,2.98)
- for(const a of [-1.6,1.6]){
- b(0x603825,a,.75,q+1.41,1.84,1.63,.69)
- for(let j=-2;j<=2;j++)b(0xeba768,a+j*.31,.91,q+1.77,.16,.71,.12)
+ const face=-Math.sign(q)
+ for(let j=-2;j<=2;j++){
+ const a=j*1.25
+ b(0x66392b,a,-1.03,q+face*1.38,.9,1.27,.14)
+ orb(0x66392b,a,-.42,q+face*1.38,.46,.54,.08)
  }
+ for(const a of [-1.6,1.6]){
+ b(0x603825,a,.93,q+face*1.41,1.84,1.24,.69)
+ for(let j=-2;j<=2;j++)b(0xeba768,a+j*.31,.96,q+face*1.77,.16,.71,.12)
+ }
+ b(0xb6492e,0,2.15,q,6.44,.27,2.5)
+ for(let i=-4;i<=4;i++)b(0xe58448,i*.72,2.31,q,.12,.1,2.49)
  }
  d(cream,0,-1.36,0,1.84,.53);d(0x44aec6,0,-1.07,0,1.68,.06)
  d(teal,0,-.17,0,.25,1.78);d(teal,0,.42,0,.89,.13);orb(gold,0,1,0,.24)
@@ -17631,7 +18240,15 @@ function cityModel(id,kind,x,z,side){
  for(let j=0;j<6;j++)d(j%2?white:red,0,5.46+j*.42,0,.26-.03*j,.46)
  orb(red,0,7.88,0,.17)
  }else if(id===5){
+ b(0x79905f,0,-1.7,0,7.2,.19,13.91)
+ for(let j=-6;j<=6;j++)for(let k=-1;k<=1;k++)b((j+k)%2?0xa9a5a1:0xccc6bc,k*1.12,-1.56,j*1.04,1.09,.14,1.01)
  if(kind===1){
+ for(const a of [-2.54,2.54])for(const q of [-4.25,4.25]){
+ d(slate,a,-.86,q,.23,1.38)
+ b(0xffcf72,a,.02,q,.63,.54,.63)
+ roof(slate,a,.51,q,1.16,.5,1.16)
+ orb(green,a,-1.21,q+1,.75,.59,.78)
+ }
  for(let i=0;i<5;i++){
  const w=4.96-.47*i,y=-1.12+i*1.36
  b(red,0,y,0,w*.66,1.31,w*.66);windows(0,y+.05,0,w*.66,w*.66,4)
@@ -17642,6 +18259,14 @@ function cityModel(id,kind,x,z,side){
  d(gold,0,6.41,0,.066,2.46)
  for(let j=0;j<6;j++)d(gold,0,5.9+j*.21,0,.36-j*.035,.1)
  }else{
+ for(const q of [-4.45,0,4.45]){
+ const a=side*2.84
+ b(0x804332,a,-.41,q,1.46,2.51,3.89)
+ b(0xffcb83,a-side*.76,-.38,q,.084,1.76,3.31)
+ for(let j=-3;j<=3;j++)b(0x492e31,a-side*.83,-.38,q+j*.48,.12,1.92,.09)
+ roof(0x30374c,a,1.18,q,2.28,1.13,4.39)
+ for(let v of [-1,1])orb(0xff6131,a-side*1.13,.14,q+v*1.63,.24,.37,.24)
+ }
  for(let q=-4;q<=4;q+=4){
  for(let a of [-2,2]){
  d(red,a,.21,q,.21,4.16);d(slate,a,-1.21,q,.25,.88)
@@ -17672,23 +18297,49 @@ function cityModel(id,kind,x,z,side){
  }
  }else if(id===6){
  if(kind===1){
+ b(0x36536c,0,-1.06,0,5.2,1.42,8.5)
+ b(0xf8cf81,0,-.32,0,5.5,.18,8.84)
+ for(let j=-4;j<=4;j++)b(cream,-side*2.6,-1.02,j*.94,.21,1.35,.17)
  for(let s of [-1,1]){
  const h=s>0?8.23:5.68,q=s*1.87
- b(0x467c94,0,h/2-1.72,q,3.44,h,3.18)
+ b(s>0?0x205d84:0x328c9c,0,h/2-1.72,q,3.44,h,3.18)
  for(let i=.28;i<h;i+=.57)b(0x98c1cb,0,i-1.7,q,3.51,.1,3.26)
+ for(let i=-1;i<=1;i++)b(s>0?cream:0x93d9cb,-side*1.81,h/2-1.6,q+i*1.23,.17,h,.12)
  for(let a of [-1.35,1.35])b(0xebd2ae,a,h/2-1.45,q, .35,h+.64,3.41)
  b(cream,0,h-1.59,q,3.85,.22,3.53)
+ if(s>0){
+ for(let i=0;i<3;i++)b(i===1?gold:glass,0,h-1.25+i*.29,q,2.95-i*.64,.31,2.76-i*.56)
+ d(slate,0,h-.19,q,.074,.98)
+ }else{
+ b(0x429765,0,h-1.42,q,3.45,.16,3.14)
+ b(0x5ee6ff,0,h-1.31,q,2.76,.08,1.68)
+ }
  }
  }else{
- b(0x489eaa,0,-3.11,0,7.24,.22,13.87)
- b(0xe1b765,0,-2.62,0,7.24,.68,5.6)
- for(let a of [-2.4,1.7]){
- d(0x674532,a,-.53,0,.26,3.61)
- for(let i of [-1,1]){
- beam(0x68422b,a,.18,0,a+i*1.16,1.62,.31,.23)
- orb(0x7d9835,a+i*.89,1.8,.29,1.62,.57,1.48)
+ // Curved crest with a raised reservoir and three spillways facing the track.
+ b(0x269da6,0,-3.02,0,7.24,.37,13.94)
+ for(let j=-5;j<=5;j++){
+ const q=j*1.22,a=side*(.66-.046*j*j)
+ b(0x277f95,(side*3.58+a)/2,-1.49,q,3.58-side*a,3.06,1.22)
+ b(0x51c4cd,(side*3.58+a)/2,.05,q,3.58-side*a,.08,1.22)
+ b(0xb7aa91,a,-1.35,q,1.24,3.74,1.32)
+ b(slate,a,.54,q,1.36,.16,1.32)
+ b(cream,a+side*.61,.75,q,.13,.37,1.33)
+ b(gold,a,.64,q,.084,.04,.68)
+ if(Math.abs(j)>1){
+ b(cream,a-side*.61,.75,q,.14,.37,1.33)
+ b(0x958a79,a-side*.74,-1.21,q,.46,3.41,.29)
+ continue
  }
- orb(green,a,2.19,0,1.61,.71,1.75)
+ b(glass,a-side*.63,-.26,q,.12,1.31,1.06)
+ batch(cube,0x68dbf0,x+a-side*1.89,-1.48,z+q,1.01,.22,3.8,-side*PI/2,.84)
+ for(let k=-1;k<=1;k++)orb(k?white:0xb1faff,a-side*3.13,-2.63,q+k*.39,.64,k?.33:.51,.4)
+ }
+ for(const s of [-1,1]){
+ orb(0xc69d56,-side*1.9,-1.62,s*5.4,1.69,1.85,1.68)
+ d(0x704627,-side*1.95,.99,s*5.4,.15,2.28)
+ orb(0x869b35,-side*1.95,2.18,s*5.4,1.49,.56,1.4)
+ for(let j=0;j<3;j++)b(0xacf1e2,side*(1.71+j*.47),.11,s*(2.5+j*.75),.18,.05,.97)
  }
  }
  }else if(kind===1){
@@ -17705,11 +18356,133 @@ function cityModel(id,kind,x,z,side){
  }else{
  b(0xeebe56,0,.1,-4,6.9,3.87,3.48)
  windows(0,.01,-4,6.94,3.51)
+ b(cream,0,1.92,-4,7.12,.25,3.84)
+ for(let j=-2;j<=2;j++){
+ b(0x315061,j*1.27,-.67,-2.23,.88,1.71,.12)
+ orb(0x315061,j*1.27,.17,-2.22,.46,.54,.085)
+ }
+ for(let j=-3;j<=3;j++)b(0xe3aa6a,j,-1.69,2,.07,.09,8.29)
  shape(domeRoof,teal,0,2,-4,1.63,1.7,1.61)
  for(let q of [1,4.6]){
  d(cream,0,-1.39,q,1.86,.68);d(0x61d6e5,0,-1.04,q,1.73,.11)
  d(cream,0,-.42,q,.16,1.14);d(white,0,.02,q,.6,.11)
  }
+ }
+}
+
+function singaporeBay(z,s,random){
+ const setback=map.section(z)&&map.heightAt(z)<0?3.5:0
+ const edge=bank(z,s,3),X=d=>edge+s*(d+setback)
+ const pick=values=>values[Math.floor(random()*values.length)]
+ const ink=0x17234b,aqua=0x59fcff,warm=0xffd690
+ const tint=pick([0x4cdcd9,0xa28bff,0xff649d,0xffbc57])
+ const lot=cityLot(z,s)
+ // Keep the skyline continuous across the water, even behind landmark lots.
+ const x=X((lot?21:16)+random()*4),w=3.1+random()*2,h=lot?1+random()*4:4+random()*10
+ const facade=pick([0x26366c,0x145071,0x392c65,0x1b3860])
+ const style=Math.floor(random()*3)
+ const far=X(32+random()*6),height=8+random()*15
+ box(0x282956,far,height/2-5,z,6,height,5.9)
+ box(0x41417c,far,height-4.4,z,4.6,1.3,4.6)
+ for(let j=0;j<3;j++)box(j===0?tint:0x5b76a4,far,height-5-j*1.6,z,6.06,.14,5.96)
+ box(facade,x,(h-5)/2,z,w,h+5,4.66)
+ for(let y=-4;y<h-.5;y+=1.35){
+ const lit=lot?0x5282ae:pick([tint,0x4984bb,0x4480a6,warm])
+ for(let j=-1;j<=1;j++){
+ box(random()<.36?lit:0x35577e,x-s*w/2,y,z+j*1.38,.054,.48,1.08)
+ box(random()<.34?lit:0x35577e,x+j*w*.29,y,z+2.33,w*.23,.47,.06)
+ }
+ }
+ box(ink,x,h,z,w+.2,.43,4.84)
+ box(tint,x,h+.24,z,w+.24,.14,4.88)
+ if(style===0){
+ for(let i=0;i<3;i++){
+ const size=1-i*.25
+ box(facade,x,h+.76+i*.92,z,w*.8*size,.96,3.8*size)
+ box(tint,x,h+1.23+i*.92,z,w*.82*size,.12,3.92*size)
+ }
+ box(0xb9c9e8,x,h+4.19,z,.09,2.4,.09)
+ box(0xff4664,x,h+5.4,z,.18,.19,.18)
+ }else if(style===1){
+ for(const a of [-1,1]){
+ box(ink,x+a*w*.31,h+.94,z,w*.32,1.45,4.37)
+ box(tint,x+a*w*.31,h+1.73,z,w*.33,.16,4.42)
+ box(tint,x-s*w*.505,(h-4)/2,z+a*2.22,.13,h+4,.12)
+ }
+ }else{
+ disc(ink,x,h+.51,z,w*.41,.6)
+ disc(tint,x,h+.85,z,w*.39,.13)
+ disc(0x2d5876,x,h+1,z,w*.32,.24)
+ for(let j=1;j<=2;j++)box(tint,x,h-2.33*j,z,w+.09,.15,4.75)
+ }
+ // Broken reflections in the same colour as the crown across the bay.
+ for(let j=0;j<11;j++){
+ const c=j%3?pick([0x245d88,0x227999,0x2b4d7b]):tint
+ box(c,X(6+random()*8),-4.98,z+random()*5.6-2.8,.34+random()*1.8,.035,.075+random()*.13)
+ }
+ if(lot)return
+ // Lamp-lined quay and palms, with smaller pavilions and river boats offshore.
+ const level=-2.36
+ box(0x233d68,X(2),-3.68,z,4.7,2.64,6)
+ box(0x505079,X(2),level,z,4.72,.15,6)
+ box(aqua,X(4.3),level+.1,z,.1,.115,6)
+ box(warm,X(1.37),level+.1,z,.076,.1,6)
+ disc(ink,X(3.82),-1.08,z+2.24,.093,2.62)
+ disc(warm,X(3.82),.29,z+2.24,.206,.47)
+ disc(0x4d72a9,X(3.82),.58,z+2.24,.27,.12)
+ const berth=(Math.floor(z/6)+s+8)%8
+ const px=X(2.49),pz=z-.7,top=.54+random()*1.13
+ if(berth%4===1){
+ // A hawker stall under a striped awning.
+ box(ink,px,level+.5,pz,1.76,.94,3.06)
+ box(warm,px,level+1,pz,1.92,.13,3.17)
+ for(const a of [-.79,.79])for(const q of [-1.34,1.34])box(ink,px+a,level+1.6,pz+q,.095,1.55,.095)
+ for(let j=-3;j<=3;j++){
+ box(j%2?0xffefe0:0xe5465a,px,level+2.42,pz+j*.46,2.38,.22,.46)
+ box(j%2?0xffefe0:0xe5465a,px-s*1.12,level+2.25,pz+j*.46,.14,.29,.46)
+ }
+ }else{
+ box(ink,px,level+.29,pz,1.7,.48,3.4)
+ box(0x20816c,px,level+.61,pz,1.56,.31,3.27)
+ disc(0x9e6646,px,(top+level)/2,pz,.14,top-level)
+ for(let j=0;j<8;j++){
+ const angle=j*PI/4+z*.2
+ batch(stone,j%2?0x2bb48a:0x72d776,px+.73*Math.cos(angle),top+j%2*.22,pz-.73*Math.sin(angle),1.21,.19,.41,angle)
+ }
+ }
+ if(berth%4===0){
+ const bx=X(8.7)
+ batch(stone,0x2188a5,bx,-4.97,z,1.77,.12,3.28)
+ batch(stone,0xb64c2a,bx,-4.59,z,1.28,.65,2.91)
+ box(warm,bx,-4.1,z,1.96,.14,4.05)
+ box(0x204777,bx,-3.64,z,1.63,.88,3.18)
+ for(let j=-2;j<=2;j++)box(j%2?warm:0xfff0cc,bx,-3.61,z+j*.59,1.68,.56,.45)
+ box(0xf46d3e,bx,-3.09,z,1.99,.23,3.49)
+ box(warm,bx,-2.93,z,1.57,.14,2.87)
+ box(ink,bx,-2.78,z-.88,.53,.27,.54)
+ for(const a of [-1,1])box(0xfff0cc,bx+a*.69,-2.82,z+.32,.1,.12,1.82)
+ }else if(berth===6){
+ // White lotus galleries on the bay, fanning up around a circular skylight.
+ const bx=X(8.85)
+ disc(0x28578a,bx,-4.62,z,2.8,.78)
+ disc(aqua,bx,-4.2,z,2.75,.12)
+ disc(ink,bx,-3.55,z,1.26,1.24)
+ for(let j=0;j<10;j++){
+ const t=j*PI/5,h=1.15+.68*Math.cos(t)
+ batch(lotusPetal,j%2?0xfff7dc:0xc2e8ff,bx,-3.22,z,1,h,1,t)
+ }
+ disc(0x6ba6c2,bx,-2.87,z,1.03,.82)
+ disc(aqua,bx,-2.42,z,.77,.1)
+ }else if(berth===2){
+ const bx=X(9.63),n=3+Math.floor(random()*4)
+ box(ink,bx,-2.88,z,4.85,4.28,5.18)
+ for(let j=0;j<n;j++){
+ const y=-.48+j*.86
+ box(0x235380,bx,y,z,4.24,.91,4.53)
+ box(j%3?tint:warm,bx,y+.32,z,4.61,.14,4.89)
+ }
+ box(0x26857a,bx,n*.86-.86,z,3.96,.14,4.2)
+ box(0x6fdcff,bx,n*.86-.76,z,2.15,.095,3.28)
  }
 }
 
@@ -17750,25 +18523,57 @@ function landscape(random){
  for(let z=start+3;z<end;z+=6){
  let {x,w}=map.at(z)
  for(let s of [-1,1]){
- if(cityLot(z,s))continue
- let edge=x+s*(w+(map.section(z)&&map.heightAt(z)<0?3.5:0)),X=n=>edge+s*n
  if(t===8){
- // Waterfront promenade, light trails on the bay and distant glass towers.
- box(0x20244c,X(2),-3.88,z,4.7,.45,6.1)
- box(0x50f6ff,X(4),-3.62,z,.13,.11,6)
- const tint=pick([0xff538e,0x5bffff,0xffcf68,0x9b85fa])
- disc(0x394467,X(2.6),-1.6,z,.11,4.4)
- disc(0xfff6dc,X(2.6),.66,z,.3,.34)
- for(let i=0;i<6;i++)box(tint,X(5+random()*8),-4.98,z+random()*6,random()*2+.28,.04,.13)
- const h=7+random()*12,tx=X(17+random()*4)
- box(pick([0x212653,0x203660,0x29214d]),tx,h/2-5,z,4,h,4.8)
- box(tint,tx,h-5,z,4.08,.22,4.88)
- for(let y=-4;y<h-6;y+=1.1){
- box(random()<.4?tint:0x4272a1,tx-s*2,y,z,.06,.22,4.2)
- box(random()<.4?tint:0x4272a1,tx,y,z+2.42,3.8,.22,.06)
- }
+ singaporeBay(z,s,random)
  continue
  }
+ const lot=cityLot(z,s)
+ if(lot&&(t===1||t===2||t===5)){
+ const edge=bank(z,s,9),far=n=>edge+s*n
+ if(t===1){
+ box(0x34789b,far(7.7),-4.1,z,15.4,1.95,6.02)
+ box(0x8e704f,far(4.23),-2.67,z,7.34,1.09,6.02)
+ box(white,far(4.23),-2.08,z,7.38,.18,6.02)
+ if(z%24===3){
+ box(0xa7342b,far(10.49),-2.71,z,2.37,1.21,4.98)
+ box(white,far(10.49),-1.82,z,2.61,.69,4.36)
+ box(0x244662,far(10.49),-1.15,z,2.09,.83,2.45)
+ box(white,far(10.49),-.67,z,2.37,.19,2.72)
+ }
+ }
+ const n=t===1?19:14
+ rock(t===1?0xedf8ff:t===2?0xe4ab52:0x8ac56b,far(n),-4.9,z,6.58,3.67,6.31)
+ for(let j=-1;j<=1;j++){
+ const xx=far(n+random()*3-2),q=z+j*2
+ if(t!==5)tree(xx,-2,q,.85+random()*.62,t===1)
+ else{
+ disc(0x633f44,xx,-.39,q,.27,4.4)
+ rock(pick([0xff90b8,0xffc7d7,0xffabc8]),xx,1.19+random()*1.84,q,2.68,1.68,2.23)
+ }
+ }
+ }
+ if(t===0&&lot){
+ const edge=bank(z,s,10),island=map.citySites.some(p=>p.side===s&&p.name==='Statue of Liberty'&&Math.abs(z-p.z)<10)
+ box(island?0x318eaf:0x697987,edge+s*6,-4.43,z,12,1.08,6.04)
+ box(0x354557,edge+s*11,-3.94,z,5,.22,6.04)
+ box(0xffda73,edge+s*10,-3.8,z,.14,.04,2.9)
+ city(edge+s*16,z,s,true)
+ const h=10+random()*11
+ box(0x48677f,edge+s*23,h/2-5,z,6,h,5.83)
+ box(0x7197a7,edge+s*23,h-4.22,z,4.91,1.62,4.92)
+ for(let j=0;j<4;j++)box(0x9dcee2,edge+s*23,h-5.3-j*1.6,z,6.04,.21,5.9)
+ continue
+ }
+ if(t===3){
+ const far=bank(z,s,3)+s*27,h=1.6+random()*6.4
+ rock(0xc89361,far,-4.65,z,6.2,3.8,6.25)
+ rock(0x6da979,far,-3.46,z,5.98,3.48,6.08)
+ box(0x6997ad,far,h/2,z,4.12,h,4.47)
+ for(let j=0;j<h;j+=1.36)box(0xd0e6ea,far,h-j,z,4.32,.21,4.61)
+ if(lot)for(let i=0;i<7;i++)box(0x9af5ed,far-s*(9+random()*9),-4.98,z+random()*6-3,random()*2+.54,.05,.14)
+ }
+ if(lot)continue
+ let edge=x+s*(w+(map.section(z)&&map.heightAt(z)<0?3.5:0)),X=n=>edge+s*n
  if(t===0){
  box(0x354557,X(3),-3.98,z,9,.23,6.1)
  box(0xffda73,X(3),-3.84,z,.14,.04,2.9)
@@ -17806,7 +18611,7 @@ function landscape(random){
  // Lima's painted hillside houses and wooden balconies.
  if((Math.floor(z/42)+(s>0?1:0))%3!==0){
  for(let j=0;j<3;j++){
- const xx=X(4.2+j*4.75),h=1+j*1.56+random()*1.7
+ const xx=X(4.35+j*4.75+random()*.32),h=1+j*1.56+random()*2.2
  const wall=pick([0xd76b40,0xffcb52,0xa9ceb2,0xe68c76,0xf5ebca,0x589cc3])
  box(wall,xx,h/2-1.6,z,4.52,h+3,5.75)
  box(0x996149,xx,h,z,4.66,.25,5.96)
@@ -17814,7 +18619,22 @@ function landscape(random){
  box(0x573f39,xx-s*2.35,h-1.02,z+q,.47,1.32,1.83)
  for(let p of [-.54,0,.54])box(0xeeb26f,xx-s*2.61,h-.93,z+q+p,.12,.87,.27)
  }
- box(0x863e2e,xx,h+.38,z,4.5,.57,4.8)
+ const roof=pick([0xc76140,0x964132,0xe68c54,0xf5d8a2,0xbc4930])
+ if(random()<.45){
+ for(const sign of [-1,1])batch(cube,roof,xx,h+.53,z+sign*1.39,4.65,.23,2.95,0,sign*.29)
+ box(0xffbd76,xx,h+.97,z,4.75,.16,.22)
+ box(wall,xx+s*1.27,h+1.01,z-.93,.56,1.29,.62)
+ }else{
+ box(0xefd1a1,xx,h+.17,z,4.57,.14,5.8)
+ for(const sign of [-1,1]){
+ box(roof,xx+sign*2.15,h+.41,z,.19,.53,5.83)
+ box(roof,xx,h+.41,z+sign*2.8,4.44,.53,.17)
+ }
+ box(wall,xx+s*.99,h+.91,z-.93,1.95,1.42,2.98)
+ box(roof,xx+s*.99,h+1.69,z-.93,2.16,.19,3.23)
+ for(let k=0;k<4;k++)box(0xbb8763,xx-s*.48,h+.33+.16*k,z-1.79+.41*k,.76,.19+.32*k,.43)
+ for(let k=-1;k<=1;k++)rock(k?0x59934d:0x8db85d,xx+k*1.26,h+.57,z+1.96,.6,.54,.56)
+ }
  }
  continue
  }
@@ -18506,8 +19326,9 @@ function bindSeasonSetup(){
  team.setAttribute('aria-pressed',String(paired))
  $('seasonSizeRow').hidden=!paired
  pairList.hidden=!paired
+ $('saveSeasonFormat').textContent=paired?'Save teams':'Choose racers'
  $('seasonRosterHelp').textContent=paired?'Marbles outside this lineup sit out for the season. The lineup and team names lock when race 1 starts.':
- 'Pick at least two marbles from the main screen after saving. The lineup locks when race 1 starts.'
+ 'Choose at least two marbles next. Your lineup locks when race 1 starts.'
  if(!paired)return
  $('seasonSizeLabel').textContent='Teams racing'
  size.replaceChildren()
@@ -18550,6 +19371,7 @@ function bindSeasonSetup(){
  openSeasonSetup=()=>{
  if(!canSetFormat()||dialog.open)return
  $('setupEyebrow').textContent=seasonLabel(cup.champions.length+1)+'   /   8 races'
+ $('setupQuick').hidden=!!cup.format
  format=cup.format??cup.lastFormat??'individual'
  const pairs=cup.pairs??cup.lastTeamPairs??defaultPairs
  draft=completeLineup(pairs.flat(),cup.teamDraft)
@@ -18557,6 +19379,7 @@ function bindSeasonSetup(){
  teamNames=(cup.teamNames??cup.lastTeamNames??[]).slice()
  render()
  dialog.showModal()
+ $('setupSheet').scrollTop=dialog.scrollTop=0
  }
  individual.onclick=()=>{format='individual';render()}
  team.onclick=()=>{format='pairs';render()}
@@ -18583,6 +19406,7 @@ function bindSeasonSetup(){
  newMap(map.biome,map.seed)
  }
  $('closeSeasonSetup').onclick=()=>dialog.close()
+ $('setupQuick').onclick=()=>{dialog.close();$('quickTab').click()}
  $('seasonFormatButton').onclick=openSeasonSetup
 }
 let openSeasonSetup=()=>{}
@@ -20622,21 +21446,26 @@ function celebrateWinner(final){
 }
 function seasonPanel(){
  updateCasinoLinks()
+ $('countryPick').hidden=seasonMode;$('countrySelect').value=String(map.biome)
  updateNewsButton()
  // Names can only change before race 1; once the season has started they stay locked.
  let n=cup.races.length,mid=seasonMode&&n>0,locked=mid
  const solo=individualSeason(),selecting=solo&&canSetFormat()
  $('garageButton').hidden=!seasonMode
- $('seasonFormatButton').hidden=!canSetFormat()
+ const needsFormat=seasonMode&&!cup.format
+ $('seasonFormatButton').hidden=needsFormat||!canSetFormat()
  const entries=entrantGroups(cup).length
  $('seasonFormatButton').textContent=cup.format?(pairSeason()?'Team season · '+entries+' teams':'Individual season · '+entries+' marbles'):'Choose season format'
  $('cupTab').classList.toggle('on',seasonMode);$('quickTab').classList.toggle('on',!seasonMode)
+ $('cupTab').setAttribute('aria-pressed',String(seasonMode))
+ $('quickTab').setAttribute('aria-pressed',String(!seasonMode))
  $('cupOpen').hidden=!seasonMode
  $('lobbyEyebrow').textContent=seasonMode?seasonLabel(cup.champions.length+1)+'   /   '+(map.tiebreak?'Tiebreaker':pairSeason()?'Teams':'Starting grid'):'Single race   /   Starting grid'
- $('panelTitle').textContent=locked?'Season standings':selecting?'Pick the racers':solo?'Marble names':'Pick your marble'
+ $('panelTitle').textContent=needsFormat?'Start a season':locked?'Season standings':selecting?'Pick the racers':solo?'Starting grid':pairSeason()?'Team grid':'Single race'
  $('pickHelp').textContent=locked?'Round '+(n+1)+' of 8 · '+map.title:selecting?
- 'Select a marble to enter it. Click its name to edit.':solo?'Select a name to edit it.':'Choose a color. Use × to release it.'
- $('options').hidden=locked;$('tally').hidden=!locked
+ 'Pick at least two racers. Select a name to edit it.':solo?'The lineup is locked.':pairSeason()?'Teams are set. Choose a color to highlight it.':'All ten race. Choose a color to highlight it, or just watch.'
+ if(needsFormat)$('pickHelp').textContent='Choose individual or team scoring, then set your lineup for eight races.'
+ $('options').hidden=locked||needsFormat;$('tally').hidden=!locked
  if(locked)cupTable('tally')
  $('summary').textContent=(seasonMode?(pairSeason()?'Team race ':'Race ')+Math.min(n+1,8)+' / 8':'Single race')+' · '+map.title
  if(locked&&!pairSeason())$('summary').textContent=map.description
@@ -20711,6 +21540,7 @@ function displayResult(podium=false){
  podium=podium&&final&&finalLeaders.length>0
  $('podiumTab').hidden=!final||!finalLeaders.length
  $('podiumTab').classList.toggle('on',podium)
+ for(const [id,active] of [['podiumTab',podium],['raceTab',!showTable&&!podium],['totalTab',showTable&&!podium]])$(id).setAttribute('aria-pressed',String(active))
  $('podium').hidden=!podium
  $('results').hidden=podium
  $('raceTab').classList.toggle('on',!showTable&&!podium)
@@ -20838,8 +21668,11 @@ function bindCup(){
  $('cupOpen').onclick=openCup
  $('cupClose').onclick=()=>$('cupInfo').close()
  $('resetCup').onclick=()=>{if(confirm('Clear the current season’s scores and start again?')){$('cupInfo').close();resetCup()}}
- $('cupTab').onclick=()=>{if(!seasonMode)resumeCup();else openCup()}
- $('quickTab').onclick=()=>{if(seasonMode){seasonMode=false;newMap()}}
+ $('cupTab').onclick=()=>{if(!seasonMode)resumeCup();else if(!cup.format)openSeasonSetup();else openCup()}
+ $('quickTab').onclick=()=>{if(seasonMode){seasonMode=false;newMap();$('panel').scrollTop=0}}
+ // Single race venue picker. Keeps the same seed, so the course and grid stay put and only the venue changes.
+ $('countrySelect').replaceChildren(...districts.map((d,i)=>new Option(d.flag+' '+d.country+' · '+d.city,i)))
+ $('countrySelect').onchange=()=>{if(!seasonMode&&phase==='lobby')newMap(Number($('countrySelect').value),map.seed)}
  $('podiumTab').onclick=()=>{cancelResultSwitch();displayResult(true)}
  $('raceTab').onclick=()=>switchResults(false)
  $('totalTab').onclick=()=>switchResults(true)
@@ -23814,13 +24647,27 @@ function panorama(id){
  let svg='<svg aria-hidden="true" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky'+id+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient></defs>'
  svg+=rect(0,0,220,92,'url(#sky'+id+')')+circle(151,29,17,'#fff2bb')+poly('0 60 39 34 68 56 105 27 147 61 199 35 220 56 220 80 0 80',far)+rect(0,66,220,26,water)
  if(id===8){
- for(let x=0;x<220;x+=12)svg+=rect(x,42+(x%17),10,29,land)
- for(const x of [18,43,68]){
- svg+=rect(x,24,17,45,'#174071')
- for(let y=27;y<68;y+=4)svg+=rect(x,y,16,1,'#73eeee')
+ for(let x=0;x<220;x+=12){
+ const top=39+(x%18)
+ svg+=rect(x,top,10,69-top,land)+rect(x,top,10,1.5,'#ffb579')
+ for(let y=top+4;y<65;y+=5)svg+=rect(x+2,y,6,1.4,'#6273ba')
  }
- svg+=poly('6 18 98 18 89 25 15 25','#ffdda4')
- for(const x of [137,163,195])svg+=rect(x,46,5,23,land)+poly([x-13,35,x+17,35,x+4,58,x,58].join(' '),'#942eb8')+rect(x-13,34,30,3,'#ff93db')
+ for(const x of [18,43,68]){
+ svg+=rect(x-2,24,20,45,'#ffe2ac')+rect(x,24,15,45,'#174071')
+ for(let y=27;y<68;y+=4)svg+=rect(x,y,15,1.45,y%3?'#73eeee':'#ffd072')
+ }
+ svg+=poly('4 17 99 17 94 23 85 25 14 25','#ffdda4')+rect(12,15,74,2,'#50ffff')
+ for(let x=22;x<84;x+=10)svg+=circle(x,13,3,'#62ce87')
+ svg+='<circle cx="123" cy="40" r="23" fill="none" stroke="#88ffff" stroke-width="2.6"/>'
+ for(let j=0;j<14;j++){
+ const x=123+23*Math.cos(j*PI/7),y=40+23*Math.sin(j*PI/7)
+ svg+=poly([122,40,x,y,124,41].join(' '),'#ffecc5')+circle(x,y,2.1,'#ff91ca')
+ }
+ svg+=poly('111 69 123 37 135 69 131 69 123 47 115 69','#fff0c9')+circle(123,40,4,'#ffbf57')
+ for(const [x,h,c] of [[158,35,'#6dffff'],[181,49,'#ff7ac7'],[204,31,'#ffb871']]){
+ svg+=at(x,69,h/44,rect(-3,-25,6,25,'#613a84')+poly('-17 -44 0 -19 17 -44 0 -33','#a344ba')+rect(-18,-45,36,3,c))
+ }
+ svg+=rect(0,68,220,2,'#ffcb78')
  for(let i=0;i<20;i++)svg+=rect(i*11,71+(i*7)%18,8,1,i%2?'#ff8ed4':'#48fcff')
  }else if(id===0){
  for(let i=0;i<13;i++){
@@ -26882,6 +27729,13 @@ function settleRace(){
  cup.seasonPaid=true
 }
 const money=cents=>Math.round(cents/100).toLocaleString('en-US')
+// Only the garage overview uses abbreviated AOM. Transactions and Wealth retain full figures.
+const garageNumber=new Intl.NumberFormat('en-US',{notation:'compact',maximumSignificantDigits:3})
+const garageMoney=cents=>garageNumber.format(Math.round(cents/100))
+function showGaragePrize(element,cents){
+ element.textContent=cents==null?'—':'+'+garageMoney(cents)
+ element.title=cents==null?'':'+'+money(cents)+' AOM'
+}
 let garageTeam=0
 function renderDriverOrder(){
  const root=ownerId(garageTeam),members=membersOf(root)
@@ -26911,7 +27765,8 @@ function garageRanking(){
  const groups=[]
  // Keep every marble accessible and group them by wallet.
  for(const root of marbleIds.filter(i=>ownerId(i)===i)){
- const members=membersOf(root)
+ // The owner always leads the group, so it takes the top-left slot.
+ const members=[root,...membersOf(root).filter(i=>i!==root)]
  if(members.length)groups.push({members,root:members.length>1?root:null,name:members.length>1?groupNameOf(root):nameOf(members[0])})
  }
  for(const g of groups)g.balance=teamWealth(g.members)
@@ -26927,11 +27782,12 @@ function showGarage(id){
  const block=document.createElement('section'),heading=document.createElement('div')
  block.className='aomGroup'
  heading.className='aomRank'
- let title=textNode('b',entry.name)
  if(entry.root!=null){
  // Ownership groups rename in place. Blank or the owner's own name clears the custom name.
  const root=entry.root
- title=document.createElement('input')
+ const title=document.createElement('input'),label=document.createElement('label')
+ label.className='groupTitle'
+ label.append(textNode('span',entry.name),title)
  title.type='text';title.maxLength=16;title.className='groupNameInput'
  title.value=groupNameOf(root);title.setAttribute('aria-label','Group name')
  title.onkeydown=e=>{if(e.key==='Enter')title.blur()}
@@ -26943,9 +27799,9 @@ function showGarage(id){
  saveCup()
  showGarage(garageTeam)
  }
- }
- heading.append(textNode('span',index+1),title,textNode('strong',money(entry.balance)))
+ heading.append(textNode('span',index+1),label,textNode('strong',garageMoney(entry.balance)))
  heading.title=entry.name+' · '+money(entry.balance)+' AOM'
+ }
  const members=document.createElement('div')
  members.className='aomMembers'
  for(const i of entry.members){
@@ -26965,7 +27821,7 @@ function showGarage(id){
  button.append(orb(i),label)
  button.onclick=()=>{showGarage(i);list.querySelector('[data-team="'+i+'"]').focus({preventScroll:true})}
  if(entry.members.length===1){
- button.append(textNode('strong',money(entry.balance)))
+ button.append(textNode('strong',garageMoney(entry.balance)))
  button.prepend(textNode('span',index+1))
  button.classList.add('aomSolo')
  list.append(button)
@@ -26985,9 +27841,11 @@ function showGarage(id){
  $('fundLabel').textContent=group.length===1?'Available AOM':id===root?'Pooled AOM · '+group.length+' marbles':'Shared AOM · '+groupNameOf(root)
  $('garageHero').style.setProperty('--team',colors[id])
  $('garageHero').replaceChildren(orb(id))
- $('balance').textContent=money(selected.cash)
- $('lastRacePrize').textContent=individual.racePrize==null?'—':'+'+money(individual.racePrize)
- $('lastPrize').textContent=individual.place?'+'+money(individual.prize):'—'
+ $('balance').textContent=garageMoney(selected.cash)
+ $('funds').title='View wealth · '+money(selected.cash)+' AOM'
+ $('funds').setAttribute('aria-label',$('fundLabel').textContent+' · '+money(selected.cash)+' AOM · View wealth')
+ showGaragePrize($('lastRacePrize'),individual.racePrize)
+ showGaragePrize($('lastPrize'),individual.place?individual.prize:null)
  $('garageNote').hidden=storageOK
  $('garageNote').textContent=storageOK?'':'Storage unavailable. Keep this tab open.'
  if(!$('garage').open)$('garage').showModal()
@@ -27046,7 +27904,7 @@ function bindGarage(){
  }
  bindOwnership()
  $('roomButton').onclick=()=>openTrophyRoom()
- $('wealthButton').onclick=()=>showWealth(garageTeam)
+ $('funds').onclick=()=>showWealth(garageTeam)
  $('wealthClose').onclick=()=>$('wealthMap').close()
  $('garageButton').onclick=$('garageResults').onclick=()=>showGarage(garageRanking()[0].members[0])
  $('garageClose').onclick=()=>$('garage').close()
@@ -27395,6 +28253,7 @@ const stillGlints=matchMedia('(prefers-reduced-motion: reduce)')
 function sparkle(dt){
  const still=stillGlints.matches
  if(!paused)glowTime+=dt
+ for(const wheel of singaporeFlyers)wheel.rotation.x=still?0:glowTime*.095
  titleGlints.forEach((stars,j)=>{
  const ball=balls[reigning?.ids[j]],tier=reigning?.tier??0,backToBack=tier===3
  const titleRim=titleRims[j],halo=streakHalos[j]
@@ -28117,7 +28976,9 @@ function picker(){
  p.append(b)
  if(selected){
  let input=document.createElement('input');input.value=nameOf(id);input.maxLength=13;input.setAttribute('aria-label',names[id]+(solo?' marble name':' player name'))
+ input.readOnly=marbleNamesLocked()
  input.oninput=()=>{
+ if(input.readOnly)return
  players.set(id,input.value.trim()||names[id]);setMarbleName(id,input.value.trim());tags[id].textContent=nameOf(id)
  if(solo)b.setAttribute('aria-label',nameOf(id))
  saveCup()
@@ -28142,10 +29003,11 @@ function setRaceSpeed(speed,automatic=false){
  const button=$('speed')
  button.textContent=rate+'×'
  button.className=rate===2?'fast':rate===.5?'slow':''
+ button.setAttribute('aria-label',(automatic?'Automatic speed ':'Race speed ')+rate+'×')
  button.disabled=automatic
  button.title=automatic?'Automatic 2× speed after the top three finish':'Cycle playback speed'
 }
-// The projected season table starts hidden during season races. The season button opens it, and the toggle remembers the choice.
+// The Points toggle remembers the projected table preference between races.
 let projectionOpen=false
 function ui(){
  if(phase!=='intro'&&$('tiebreakIntro').open)$('tiebreakIntro').close()
@@ -28155,15 +29017,23 @@ function ui(){
  for(let id of ['race','board','progress'])$(id).hidden=!live
  const liveSeason=$('liveSeason')
  liveSeason.hidden=!seasonMode
- liveSeason.textContent=seasonMode?seasonLabel(cup.champions.length+(cup.recorded?0:1)):''
+ liveSeason.textContent=seasonMode?'Points':''
+ liveSeason.setAttribute('aria-label','Projected season points')
  setLiveProjection(!!seasonMode&&live&&projectionOpen)
  $('newsOpen').hidden=$('backupOpen').hidden=['intro','race','count'].includes(phase)
+ if(phase==='end')$('end').scrollTop=0
  $('end').hidden=phase!=='end';$('count').hidden=phase!=='count'&&!paused
  renderRaceEffects()
  $('count').textContent=paused?'Paused':Math.ceil(countdown)
  $('count').classList.toggle('stopped',paused)
- if(!live){clearRetirement();shownRetirements=0;followedRacer=null;followZoom=0;clearPreviews()}
+ if(paused){
+ const resume=textNode('button','Resume')
+ resume.onclick=pause
+ $('count').append(resume)
+ }
+ if(!live){setBoardCompact(false);clearRetirement();shownRetirements=0;followedRacer=null;followZoom=0;clearPreviews()}
  $('pause').title=paused?'Resume':'Pause'
+ $('pause').setAttribute('aria-label',$('pause').title)
  icon('pause',paused?'play':'pause')
 }
 function renderRaceEffects(){
@@ -28227,8 +29097,8 @@ function newMap(first,stored,replay=false){
  lobby()
 }
 function lobby(){
- // Open the lobby scrolled to the bottom so Start race, Garage and Champions are in view.
- requestAnimationFrame(()=>{const panel=$('panel');panel.scrollTop=panel.scrollHeight})
+ // Keep the mode switch visible on short screens. Preserve scroll during lineup edits.
+ if(phase!=='lobby')$('panel').scrollTop=0
  cancelResultSwitch()
  phase='lobby';setRaceSpeed(1);hold=0;paused=false;camZ=camX=accum=resultsDelay=flashTime=lobbyClock=lobbyZoom=0;$('flash').hidden=true
  raceAudio.reset();sim=simulation(map,order);rank=sim.racers.slice()
@@ -28392,7 +29262,7 @@ function drawRaceFilm(dt,now){
  }else{
  const u=f.reduced?.5:t/.6,focus=bank(6,1,7.5)+(map.biome===7?3.47:4.25)
  // Keep the taller spires in frame and show the full width of the river frontage.
- const [height,radius]=[[2.3,14],[1.6,14],[3.1,16.9],[.9,14],[0,13],[3.1,16],[.75,13],[.8,17],[2.35,21]][map.biome]
+ const [height,radius]=[[2.3,14],[1.6,14],[3.1,16.9],[.55,20],[0,13],[3.1,16],[.75,13],[.8,17],[2.35,21]][map.biome]
  const angle=(map.biome===7?1.38:map.biome===8?1.29:1.04)-.57*u
  camera.position.set(focus-radius*Math.sin(angle),height+7.8-4.1*u,6+radius*Math.cos(angle))
  camera.lookAt(focus,height,6)
@@ -28671,7 +29541,11 @@ $('positions').oncontextmenu=e=>{
  e.preventDefault()
  if(!row.disabled)togglePreview(+row.dataset.id)
 }
-$('cameraMode').onclick=()=>{clearPreviews();standings()}
+$('cameraMode').onclick=()=>{
+ if(feeds.size)clearPreviews()
+ else followedRacer=null
+ standings()
+}
 function cameraInRange(start,end){
  if(camZ>=start&&camZ<=end)return true
  for(const {racer} of feeds.values()){
@@ -28868,10 +29742,10 @@ function updateRacePositions(target){
  })
  const button=$('cameraMode')
  button.classList.toggle('active',!!feeds.size)
- const hint=feeds.size?'Close previews · '+feeds.size+' / '+maxFeeds:'Right-click for a preview'
+ const hint=feeds.size?'Close previews · '+feeds.size+' / '+maxFeeds:followedRacer?'Follow leader':'Click to follow · Right-click to preview'
  if(button.lastElementChild.textContent!==hint)button.lastElementChild.textContent=hint
- button.disabled=!feeds.size
- button.title=feeds.size?'Close all racer previews':'Left-click to follow · Right-click for up to three previews'
+ button.disabled=!feeds.size&&!followedRacer
+ button.title=feeds.size?'Close all racer previews':followedRacer?'Return to automatic tracking':'Select a racer to follow · Right-click for a preview'
  }
  Array.from(board.children).forEach((row,i)=>{
  const a=rank[i]
@@ -28910,11 +29784,9 @@ function standings(){
  dots[a.id].style.top=profileY(z)+'px'
  }
 }
-// The countdown and manual tab changes share one interruptible transition.
-const resultsHoldMs=3000
+// A new tab selection can interrupt an earlier transition.
 const resultsMotion=new Set()
 const resultEase='cubic-bezier(.22,.75,.22,1)'
-let resultsSwitch=0
 function resultMotion(target,keys,duration,delay=0,easing=resultEase,finish){
  const motion=target.animate(keys,{duration,delay,easing,fill:'backwards'})
  resultsMotion.add(motion)
@@ -28924,8 +29796,6 @@ function resultMotion(target,keys,duration,delay=0,easing=resultEase,finish){
  return motion
 }
 function cancelResultSwitch(){
- clearTimeout(resultsSwitch)
- $('raceTab').classList.remove('counting')
  for(const motion of resultsMotion)motion.cancel()
  resultsMotion.clear()
  $('end').querySelectorAll('.previousResults,.tabLine,.oldScore').forEach(el=>el.remove())
@@ -29006,7 +29876,7 @@ function switchResults(points){
  cancelResultSwitch()
  const active=$('resultTabs').querySelector('.on'),next=$(points?'totalTab':'raceTab')
  if(active===next)return
- if(stillGlints.matches||!$('podium').hidden){
+ if(!broadcastDesktop.matches||stillGlints.matches||!$('podium').hidden){
  showTable=points;displayResult();return
  }
  const summary=$('resultSummary'),table=$('results'),dir=points?1:-1
@@ -29060,15 +29930,7 @@ function results(){
  cancelResultSwitch()
  displayResult(final)
  celebrateWinner(final)
- if(seasonMode&&!showTable){
- // The race tab's underline fills over the hold, then season points take over.
- if(!stillGlints.matches){
-  const tab=$('raceTab')
-  tab.style.setProperty('--countdown',resultsHoldMs+'ms')
-  tab.classList.add('counting')
- }
- resultsSwitch=setTimeout(()=>switchResults(true),resultsHoldMs)
- }
+
 }
 function flash(s,t){$('flash').textContent=s;$('flash').hidden=false;flashTime=t}
 function burst(){
@@ -29308,7 +30170,11 @@ function frameCamera(dt){
  let occupied=[]
  for(let a of rank){
  let id=a.id,t=tags[id]
- t.hidden=!!retirement||phase==='end'||a.finish!=null||a.destroyed||(!individualSeason()&&!players.has(id)&&!(phase==='race'&&a===target))
+ // A full grid of labels can hide the start lights and the pack on phones.
+ const crowded=mobile||h<540
+ const marked=individualSeason()||players.has(id)
+ const showName=phase==='race'&&a===target||marked&&(!crowded||phase==='race'&&(individualSeason()?order.length:players.size)<=2)
+ t.hidden=!!retirement||phase==='end'||a.finish!=null||a.destroyed||!showName
  if(t.hidden)continue
  const ball=balls[id],p=ball.position.clone()
  if(ball.userData.gear?.userData.hat)p.addScaledVector(camera.up.clone().applyQuaternion(camera.quaternion),1.26)
@@ -29325,8 +30191,29 @@ for(let id=0;id<COUNT;id++){
  let dot=orb(id);dot.classList.remove('defender');dot.removeAttribute('title');dots.push(dot);$('rail').append(dot)
 }
 $('speed').onclick=()=>setRaceSpeed(rate===1?2:rate===2?.5:1)
-$('go').onclick=start;$('pause').onclick=pause;$('quit').onclick=lobby
+$('go').onclick=start;$('pause').onclick=pause
+const leaveRace=$('leaveRace')
+$('quit').onclick=()=>{
+ const resume=!paused
+ if(resume)pause()
+ leaveRace.returnValue='stay'
+ leaveRace.onclose=()=>{
+ if(leaveRace.returnValue==='leave')lobby()
+ else if(resume&&paused)pause()
+ }
+ leaveRace.showModal()
+}
+function setBoardCompact(compact){
+ $('board').classList.toggle('compact',compact)
+ $('orderToggle').setAttribute('aria-expanded',String(!compact))
+}
+$('orderToggle').onclick=()=>{
+ const compact=!$('board').classList.contains('compact')
+ if(compact&&projectionOpen){projectionOpen=false;setLiveProjection(false)}
+ setBoardCompact(compact)
+}
 $('liveSeason').onclick=()=>{
+ setBoardCompact(false)
  if(!seasonMode||phase!=='race'&&phase!=='count')return
  projectionOpen=$('liveSeasonProjection').hidden
  setLiveProjection(projectionOpen)
@@ -29336,9 +30223,20 @@ $('skipTiebreakIntro').onclick=skipTiebreakIntro
 $('tiebreakIntro').oncancel=e=>{e.preventDefault();skipTiebreakIntro()}
 raceAudio.setup()
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
-$('help').onclick=()=>{let resume=!paused&&['race','count'].includes(phase);if(resume)pause();$('info').onclose=()=>{if(resume&&paused)pause()};$('info').showModal()}
+$('help').setAttribute('aria-label','How to play')
+$('help').onclick=()=>{
+ const resume=!paused&&['race','count'].includes(phase),info=$('info')
+ if(resume)pause()
+ info.onclose=()=>{if(resume&&paused)pause()}
+ info.showModal()
+ info.scrollTop=0
+}
 $('close').onclick=()=>$('info').close()
-window.onkeydown=e=>{if(e.key===' '&&['race','count'].includes(phase)&&!$('info').open&&e.target.tagName!=='INPUT'&&!e.target.closest?.('#board button,#previews button')){e.preventDefault();if(!e.repeat)pause()}}
+window.onkeydown=e=>{
+ if(e.key!==' '||!['race','count'].includes(phase)||document.querySelector('dialog[open]'))return
+ if(e.target.closest?.('input,textarea,select,button,a,[contenteditable]'))return
+ e.preventDefault();if(!e.repeat)pause()
+}
 // Enter presses the big orange button: Start race in the lobby, Next race after a race.
 // Typing in a field or focusing a button keeps its normal Enter behaviour.
 // Typing "admin" outside a text field toggles 1,000 AOM cases.
